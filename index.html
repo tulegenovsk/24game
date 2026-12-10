@@ -138,9 +138,7 @@ input,select{background:var(--panel2);color:var(--txt);border:1px solid var(--li
 .hd .c.s{transform:translateY(-14px) rotate(0)!important;z-index:3}
 .row .c{width:calc(var(--tcw)*.9);height:calc(var(--tch)*.9);font-size:calc(var(--tcw)*.28);margin-left:0}
 
-/* ОК батырмасы және діріл анимациясы */
-.ok-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;font-size:12px;color:var(--acc2);font-weight:600}
-.ok-btn{min-height:28px;padding:3px 14px;font-size:12px;border-radius:9px;background:var(--acc2);color:#000;font-weight:700}
+/* Жүріс уақыты біткенде тек жүріс батырмаларына анимация */
 @keyframes btnShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-4px) rotate(-2deg)}40%{transform:translateX(4px) rotate(2deg)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
 .nudge{animation:btnShake .48s ease infinite;box-shadow:0 0 12px rgba(48,209,88,.55)}
 .turn-nudge{border-color:rgba(255,214,10,.65);box-shadow:0 0 18px rgba(255,214,10,.22)}
@@ -254,12 +252,12 @@ function coverCards(S,p,ids){if(S.phase!=='respond'||p!==actor(S))return{err:'Қ
 function putDown(S,p,ids){if(S.phase!=='respond'||p!==actor(S))return{err:'Қазір сіздің кезегіңіз емес.'};
  const n=S.T.target.length;if(CFG.MUST_COVER&&findValidCutAssignment(S.T.target,S.players[p].hand,S.trumpSuit))return{err:'Сізде кесуге болатын карталар бар — кесу керек.'};
  const cs=take(S,p,ids);if(!cs||cs.length!==n)return{err:`Жабық қою үшін дәл ${n} карта таңдаңыз.`};
- remove(S,p,cs);S.table.push({p,kind:'down',cards:cs});S.T.qi++;log(S,`${S.players[p].name} кесе алмады, ${n} картаны жабық қойды`);return after(S)}
+ cs.forEach(c=>c.hidden=true);remove(S,p,cs);S.table.push({p,kind:'down',cards:cs});S.T.qi++;log(S,`${S.players[p].name} кесе алмады, ${n} картаны жабық қойды`);return after(S)}
 function visibleTable(S,viewer){return S.table.map(t=>t.kind==='down'?{p:t.p,kind:'down',n:t.cards.length}:{p:t.p,kind:t.kind,cards:t.cards})}
 function after(S){if(S.T.qi>=S.T.queue.length)resolveTrick(S);validateState(S);return{ok:true}}
 function resolveTrick(S){const col=S.T.lastCutter!==null?S.T.lastCutter:S.T.leader,pile=S.table.flatMap(t=>t.cards);
  S.trickId=(S.trickId||0)+1;S.lastTrick={id:S.trickId,col,items:S.table.map(t=>({p:t.p,kind:t.kind,cards:t.cards}))};
- S.players[col].won.push(...pile);log(S,`${S.players[col].name} ${pile.length} картаны жинады (жабық карталар ашылды: ${S.table.filter(t=>t.kind==='down').flatMap(t=>t.cards).map(cn).join(' ')||'жоқ'})`);
+ S.players[col].won.push(...pile);log(S,`${S.players[col].name} ${pile.length} картаны жинады`);
  S.table=[];drawCards(S,col);
  const nx=order(S,col).find(i=>S.players[i].hand.length>0);
  if(nx===undefined)return finishRound(S);S.T={leader:nx};S.phase='lead'}
@@ -295,10 +293,16 @@ function answerSeka(S,join){const d=S.pending;if(S.phase!=='sekaAsk')return;cons
  if(!join)S.players[gi].sit=true;log(S,`${S.players[gi].name}: келесі секаға ${join?'қосылады':'қосылмайды (раундты өткізеді, қосымша айып жоқ)'}`);d.i++;
  if(d.i>=d.list.length){S.pending=null;S.phase='roundEnd';startNextRound(S)}}
 
-function viewFor(S,seat){const V=JSON.parse(JSON.stringify(S)),ph=()=>({id:'?',s:'S',r:0}),reveal=S.phase==='roundEnd'||S.phase==='sekaAsk'||S.phase==='gameEnd';
- V.players.forEach((p,i)=>{if(i!==seat){p.hand=p.hand.map(ph);if(!reveal)p.won=p.won.map(ph)}});
+function viewFor(S,seat){const V=JSON.parse(JSON.stringify(S)),ph=()=>({id:'?',s:'S',r:0,hidden:true}),reveal=S.phase==='roundEnd'||S.phase==='sekaAsk'||S.phase==='gameEnd';
+ V.players.forEach((p,i)=>{
+  if(i!==seat)p.hand=p.hand.map(ph);
+  // Жабық қойылған карталар ешкімге, тіпті раунд соңында да ашылмайды.
+  p.won=p.won.map(c=>c.hidden?ph():(!reveal&&i!==seat?ph():c));
+ });
  V.trumpIn=S.trumpId?((S.deck.findIndex(c=>c.id===S.trumpId)+1)||0):0;delete V.trumpId;V.deck=S.deck.map(ph);
- V.table.forEach(t=>{if(t.kind==='down')t.cards=t.cards.map(ph)});V.me=seat;delete V.uids;return V}
+ V.table.forEach(t=>{if(t.kind==='down')t.cards=t.cards.map(ph)});
+ if(V.lastTrick&&Array.isArray(V.lastTrick.items))V.lastTrick.items.forEach(t=>{if(t.kind==='down')t.cards=t.cards.map(ph)});
+ V.me=seat;delete V.uids;return V}
 function applyAction(S,seat,a){try{const ids=Array.isArray(a.ids)?a.ids.slice(0,4).map(String):[];let r;
  if(a.action==='play')r=playCards(S,seat,ids);else if(a.action==='cover')r=coverCards(S,seat,ids);else if(a.action==='putdown')r=putDown(S,seat,ids);
  else if(a.action==='seka'){if(S.phase!=='sekaAsk'||!S.pending||S.pending.list[S.pending.i]!==seat)return{err:'Қазір сіздің кезегіңіз емес.'};answerSeka(S,!!a.join);r={ok:true}}
@@ -500,8 +504,8 @@ const ON={};
 const tin=()=>S.trumpIn!==undefined?S.trumpIn:(S.trumpId?S.deck.findIndex(c=>c.id===S.trumpId)+1:0);
 let S=null,sel=new Set(),msg='',shown=-1,pairs={},holding=null,anim='',prevDeck=0,setupN=2,localCfg=false,prevTin=0,prevTrump='',trumpBanner='',prevTblLen=0,prevHandIds=new Set(),prevWon=[],busy=false;
 let profOpen=false,chatOpen=false,chatMsgs=[],chatLastId=0,chatUnread=0,chatReady=false,chatToast='',toastT=null;
-let holdTrick=null,seenTrickId=0,okT1=null,okT2=null,okNudge=false,turnT=null,activeTurnKey='',turnNudge=false;
-function clearHold(){clearTimeout(okT1);clearTimeout(okT2);holdTrick=null;okNudge=false}
+let holdTrick=null,seenTrickId=0,holdTimer=null,turnT=null,activeTurnKey='',turnNudge=false;
+function clearHold(){clearTimeout(holdTimer);holdTimer=null;holdTrick=null}
 function clearTurn(){clearTimeout(turnT);activeTurnKey='';turnNudge=false}
 
 const P=(()=>{try{return JSON.parse(localStorage.getItem('k24p'))}catch(e){}})()||[0,1,2,3].map(i=>({name:'Ойыншы '+(i+1),av:''}));
@@ -547,7 +551,7 @@ function startDrag(ev,id,el){ev.preventDefault();document.querySelectorAll('.dra
   if(tg&&mv>2)assign(id,tg.dataset.tid||tg.dataset.id);else{sel.has(id)?sel.delete(id):sel.add(id);holding=sel.has(id)?id:null;vibe(8);render()}};
  addEventListener('pointermove',m);addEventListener('pointerup',up);addEventListener('pointercancel',up)}
 const $=document.getElementById('app'),OV=document.getElementById('ovl');
-const cardH=(c,x='')=>`<div class="c ${isRed(c)?'r':''} ${x}" data-id="${c.id}"><span class="k">${rk(c)}<i>${SUITS[c.s]}</i></span><span class="m">${SUITS[c.s]}</span></div>`;
+const cardH=(c,x='')=>c.hidden||c.id==='?'?`<div class="c b ${x}" data-id="${c.id}"></div>`:`<div class="c ${isRed(c)?'r':''} ${x}" data-id="${c.id}"><span class="k">${rk(c)}<i>${SUITS[c.s]}</i></span><span class="m">${SUITS[c.s]}</span></div>`;
 function resetAnim(){prevTblLen=0;prevHandIds=new Set();prevWon=[]}
 function showToast(txt){chatToast=txt;clearTimeout(toastT);toastT=setTimeout(()=>{chatToast='';renderOvl()},3200);renderOvl()}
 
@@ -653,11 +657,9 @@ function render(){document.querySelectorAll('.drag-g').forEach(x=>x.remove());if
  if(S.table.length>0&&holdTrick)clearHold();
  if(S.lastTrick&&S.lastTrick.id!==seenTrickId&&S.table.length===0){
   seenTrickId=S.lastTrick.id;
-  if(ON.me!==undefined){
-   holdTrick=S.lastTrick;okNudge=false;clearTimeout(okT1);clearTimeout(okT2);
-   okT1=setTimeout(()=>{if(holdTrick&&S){okNudge=true;vibe([25,40,25]);sfx('nudge');const b=document.getElementById('ok-btn');if(b)b.classList.add('nudge')}},3000);
-   okT2=setTimeout(()=>{clearHold();if(S)render()},6000);
-  }
+  holdTrick=S.lastTrick;
+  clearTimeout(holdTimer);
+  holdTimer=setTimeout(()=>{clearHold();if(S)render()},5000);
  }
  const myAction=(S.phase==='lead'||S.phase==='respond')&&mine&&(ON.me!==undefined||shown===a);
  const tk=myAction?`${S.round}_${S.phase}_${S.seq||0}_${a}_${S.table.length}`:'';
@@ -670,7 +672,7 @@ function render(){document.querySelectorAll('.drag-g').forEach(x=>x.remove());if
  const tblHtml=tblItems.length
   ? tblItems.map((tb,ti)=>`<div class="t tbl-row ${ti===newTbl?'new':''}"><span>${esc(S.players[tb.p].name)} ${tb.kind==='lead'?t.lead:tb.kind==='cover'?t.cover:t.down}:</span>${tb.kind==='down'?[...Array(tb.n)].map(()=>'<div class="c b"></div>').join(''):tb.cards.map(c=>cardH(c)).join('')}</div>`).join('')
   : showHold
-   ? `<div class="ok-row"><span>✓ ${esc(S.players[holdTrick.col].name)} ${t.tookCards}</span><button type="button" id="ok-btn" class="ok-btn ${okNudge?'nudge':''}">ОК</button></div>`+holdTrick.items.map(tb=>`<div class="t tbl-row"><span>${esc(S.players[tb.p].name)} ${tb.kind==='lead'?t.lead:tb.kind==='cover'?t.cover:t.down}:</span>${tb.cards.map(c=>cardH(c,tb.kind==='down'?'dim':'')).join('')}</div>`).join('')
+   ? `<div class="tbl-row" style="font-weight:600;color:var(--acc2);margin-bottom:6px">✓ ${esc(S.players[holdTrick.col].name)} ${t.tookCards}</div>`+holdTrick.items.map(tb=>`<div class="t tbl-row"><span>${esc(S.players[tb.p].name)} ${tb.kind==='lead'?t.lead:tb.kind==='cover'?t.cover:t.down}:</span>${tb.kind==='down'?[...Array(tb.cards.length)].map(()=>'<div class="c b"></div>').join(''):tb.cards.map(c=>cardH(c)).join('')}</div>`).join('')
    : `<span style="color:var(--mut);font-size:13px">${t.emptyTbl}</span>`;
 
  let h=`<div class="bar box"><span><b>Р${S.round}</b></span><span class="tr">${t.trump}: <span class="${S.trumpSuit==='H'||S.trumpSuit==='D'?'red':''}">${SUITS[S.trumpSuit]} ${sName(S.trumpSuit)}</span></span><span>${t.deck}: ${S.deck.length}${tin()?` (${tin()})`:` · ${t.changed}`}</span>${S.doublePending?'<span class="red">×2</span>':''}<span class="pi">${ON.me!==undefined?chatBtnH():''}<button id="rs">${ON.me!==undefined?t.leave:t.end}</button></span></div>
@@ -686,14 +688,13 @@ ${trumpBanner?`<div class="tban" id="tb">${trumpBanner} ✕</div>`:''}
  else if(S.phase==='sekaAsk'){const d=S.pending,q=d.list[d.i];h+=`<div class="box res-box"><b>СЕКА!</b><p style="font-size:14px;margin:6px 0"><b>${esc(S.players[q].name)}</b>, ${t.sekaQ}<br><small style="color:var(--mut)">${t.sekaSub}</small></p>${ON.me===undefined||q===ON.me?`<div class="util-row"><button id="yes" ${dis}>${t.join}</button><button id="no" ${dis}>${t.no}</button></div>`:`<i>${t.waitAns}</i>`}</div>`}
  else{const res=S.phase==='gameEnd';if(res&&prevTblLen!==-1){vibe([30,50,30]);sfx('win')}
   const canRematch=ON.me===undefined||(usr&&(S.host===usr.id||(!S.host&&ON.me===0)));
-  h+=`<div class="box ${res?'res-win':'res-box'}"><b>${res?t.gameEnd+esc(S.champ.name):t.roundEnd}</b><table><tr><th>${t.thPl}</th><th>${t.thPts}</th><th>${t.thPen}</th><th>${t.thTot}</th><th>${t.thWin}</th></tr>${S.players.map(p=>`<tr><td>${esc(p.name)}${p.out?' ('+t.out+')':''}</td><td>${p.played?p.roundPts:'—'}</td><td>${p.played?p.roundPen:'—'}${p.bonus?' '+t.acesBonus:''}</td><td>${p.pen}</td><td>${p.wins}</td></tr>`).join('')}</table>${S.players.filter(p=>p.played).map(p=>`<div style="margin-top:8px;font-size:13px"><b>${esc(p.name)}</b>: ${t.cardsCnt(p.won.length,p.won.reduce((a,c)=>a+pts(c),0))}<div class="row" style="margin-top:4px">${p.won.slice().sort((x,y)=>x.s.localeCompare(y.s)||x.r-y.r).map(c=>cardH(c)).join('')||'—'}</div></div>`).join('')}<br>${!res?`<button id="nx" ${dis} style="width:100%">${t.nextR}</button>`:(canRematch?`<button id="rm" ${dis} style="width:100%">${t.rematch}</button>`:`<div style="color:var(--mut);font-size:13px;text-align:center">${t.waitRematch}</div>`)}</div>`}
+  h+=`<div class="box ${res?'res-win':'res-box'}"><b>${res?t.gameEnd+esc(S.champ.name):t.roundEnd}</b><table><tr><th>${t.thPl}</th><th>${t.thPts}</th><th>${t.thPen}</th><th>${t.thTot}</th><th>${t.thWin}</th></tr>${S.players.map(p=>`<tr><td>${esc(p.name)}${p.out?' ('+t.out+')':''}</td><td>${p.played?p.roundPts:'—'}</td><td>${p.played?p.roundPen:'—'}${p.bonus?' '+t.acesBonus:''}</td><td>${p.pen}</td><td>${p.wins}</td></tr>`).join('')}</table>${S.players.filter(p=>p.played).map(p=>`<div style="margin-top:8px;font-size:13px"><b>${esc(p.name)}</b>: ${t.cardsCnt(p.won.length,p.roundPts)}<div class="row" style="margin-top:4px">${p.won.slice().sort((x,y)=>x.s.localeCompare(y.s)||x.r-y.r).map(c=>cardH(c)).join('')||'—'}</div></div>`).join('')}<br>${!res?`<button id="nx" ${dis} style="width:100%">${t.nextR}</button>`:(canRematch?`<button id="rm" ${dis} style="width:100%">${t.rematch}</button>`:`<div style="color:var(--mut);font-size:13px;text-align:center">${t.waitRematch}</div>`)}</div>`}
  h+=`<details class="log-det"><summary>${t.logHdr} (${S.log.length})</summary><div id="log">${S.log.map(x=>'<div>'+esc(trLog(x))+'</div>').join('')}</div></details>`;$.innerHTML=h;
  prevTblLen=S.table.length;prevWon=S.players.map(p=>p.won.length);if(shown===a||ON.me!==undefined)prevHandIds=new Set(curHand.map(c=>c.id));
  $.querySelectorAll('.hd .c.new').forEach((el,i)=>{el.style.animationDelay=(i*0.04)+'s'});
  const L=$.querySelector('#log');if(L)L.scrollTop=L.scrollHeight;
  const b=id=>$.querySelector(id);
  b('#rs').onclick=()=>{if(ON.me!==undefined)return leaveRoom();clearHold();clearTurn();S=null;localCfg=false;render()};
- if(b('#ok-btn'))b('#ok-btn').onclick=()=>{clearHold();render()};
  if(b('#ch-btn'))b('#ch-btn').onclick=openChat;
  if(b('#tb'))b('#tb').onclick=()=>{trumpBanner='';render()};
  if(b('#show'))b('#show').onclick=()=>{shown=a;msg='';prevHandIds=new Set();render()};
