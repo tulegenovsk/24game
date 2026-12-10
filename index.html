@@ -726,7 +726,15 @@ const um=()=>(usr&&usr.user_metadata)||{};
 const myNick=()=>esc(nick0()||um().name||um().full_name||(usr&&usr.email&&usr.email.split('@')[0])||T().guestDef);
 const saveRoom=()=>{try{roomCode?localStorage.setItem('k24room',roomCode):localStorage.removeItem('k24room')}catch(e){}};
 const resetChat=()=>{chatMsgs=[];chatLastId=0;chatUnread=0;chatReady=false;chatOpen=false;chatToast=''};
-async function call(b){try{const r=await sb.functions.invoke('game',{body:{nick:myNick(),...b}});if(r.error)return{error:'Байланыс қатесі. Қайталаңыз.'};return r.data||{error:'Бос жауап'}}catch(e){return{error:'Байланыс қатесі'}}}
+async function call(payload){
+ if(!sb)return{error:'Supabase қосылмаған. config.js файлын тексеріңіз.'};
+ if(!usr)return{error:'Алдымен қонақ ретінде кіріңіз.'};
+ try{
+  const r=await sb.functions.invoke('game',{body:{nick:myNick(),...payload}});
+  if(r.error){let detail=r.error.message||'Байланыс қатесі';try{const body=await r.error.context.json();if(body&&(body.error||body.message))detail=body.error||body.message}catch{}return{error:detail}}
+  return r.data||{error:'Сервер бос жауап қайтарды'}
+ }catch(e){return{error:e&&e.message?e.message:'Байланыс қатесі'}}
+}
 async function initOnline(){if(!cfgOk())return;sb=supabase.createClient(K24.url,K24.key);const r=await sb.auth.getSession();usr=r.data.session?r.data.session.user:null;
  sb.auth.onAuthStateChange((ev,ses)=>{const prev=usr&&usr.id,u=ses?ses.user:null;usr=u;if(profOpen)renderOvl();if((u&&u.id)!==prev){if(mode==='online')boot();else if(!S)setup()}});
  const L=location.hash.includes('access_token')||location.search.includes('code=');
@@ -775,7 +783,13 @@ function showOnline(){mode='online';busy=false;clearHold();clearTurn();try{local
  if(b('#g'))b('#g').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
  if(b('#ml'))b('#ml').onclick=async()=>{const e=b('#em').value.trim();if(!e)return;const r=await sb.auth.signInWithOtp({email:e,options:{emailRedirectTo:location.origin+location.pathname}});msg=r.error?r.error.message:t.otpSent;showOnline()};
  if(b('#gs'))b('#gs').onclick=async()=>{const n=esc(b('#gn').value.trim())||t.guestDef;try{localStorage.setItem('k24nick',n)}catch(e){}const r=await sb.auth.signInAnonymously({options:{data:{name:n}}});if(r.error){msg=r.error.message;showOnline()}};
- if(b('#cr'))b('#cr').onclick=async()=>{msg='';const r=await call({action:'create'});if(r.code){roomCode=r.code;saveRoom();resetChat();seenTrickId=0;setRec({code:r.code,r:0,end:false});wait=[];startSync()}else msg=r.error||'Қате';showOnline()};
+ if(b('#cr'))b('#cr').onclick=async()=>{
+  const btn=b('#cr');if(btn.disabled)return;btn.disabled=true;btn.textContent=lang==='ru'?'Создаём комнату…':'Бөлме ашылуда…';
+  msg='';const m=b('#msg');if(m)m.textContent=lang==='ru'?'Подключение к серверу…':'Серверге қосылуда…';
+  let r;try{r=await Promise.race([call({action:'create'}),new Promise(resolve=>setTimeout(()=>resolve({error:'Сервер 15 секунд ішінде жауап бермеді. Интернет пен Supabase Edge Function күйін тексеріңіз.'}),15000))])}catch(e){r={error:e&&e.message?e.message:'Қате'}}
+  if(r.code){roomCode=r.code;saveRoom();resetChat();seenTrickId=0;setRec({code:r.code,r:0,end:false});wait=[];startSync();showOnline()}
+  else{msg=r.error||'Бөлме ашылмады';showOnline()}
+ };
  if(b('#jn'))b('#jn').onclick=async()=>{msg='';const r=await call({action:'join',code:b('#cd').value.trim().toUpperCase()});if(r.code){roomCode=r.code;saveRoom();resetChat();seenTrickId=0;wait=[];startSync()}else msg=r.error||'Қате';showOnline()};
  if(b('#st'))b('#st').onclick=async()=>{msg='';const r=await call({action:'start',code:roomCode});if(r.error){msg=r.error;showOnline()}else sync()};
  if(b('#lv'))b('#lv').onclick=leaveRoom;
