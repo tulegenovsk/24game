@@ -3,7 +3,7 @@
 <meta name="theme-color" content="#000000"><script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="24"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>«24» карта ойыны</title>
+<title>«24»</title>
 <style>
 :root{
   --bg:#000000;--panel:#1c1c1e;--panel2:#2c2c2e;--line:rgba(255,255,255,.1);
@@ -28,8 +28,13 @@ h2{margin:6px 0 10px;font-weight:700;letter-spacing:-.4px;font-size:24px}
 .bar{font-size:12px;justify-content:space-between;padding:7px 10px}
 .t{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}
 
-/* iOS Басты экран */
-.hero{text-align:center;padding:8px 0 4px}
+/* Тіл ауыстырғыш және басты экран */
+.top-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.lang-sw{display:inline-flex;background:var(--panel2);padding:3px;border-radius:10px;gap:2px}
+.lang-sw button{min-height:28px;padding:4px 10px;border-radius:8px;background:transparent;color:var(--mut);font-size:12px;font-weight:600;border:0}
+.lang-sw button.on{background:#636366;color:#fff;box-shadow:0 2px 5px rgba(0,0,0,.35)}
+
+.hero{text-align:center;padding:4px 0}
 .app-icon{
   width:60px;height:60px;margin:0 auto 8px;border-radius:16px;
   background:linear-gradient(160deg,#1c3b2b 0%,#0d1f17 100%);
@@ -39,7 +44,7 @@ h2{margin:6px 0 10px;font-weight:700;letter-spacing:-.4px;font-size:24px}
 }
 .app-icon span{font-size:24px;color:#fff}
 .app-icon b{font-size:12px;color:var(--gold);letter-spacing:1px;margin-top:2px}
-.hero h1{margin:0;font-size:27px;font-weight:700;letter-spacing:-.6px}
+.hero h1{margin:0;font-size:26px;font-weight:700;letter-spacing:-.6px}
 .hero p{margin:3px 0 0;font-size:13px;color:var(--mut)}
 
 .sec-lbl{font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.4px;text-transform:uppercase;margin:12px 4px 5px}
@@ -57,8 +62,8 @@ h2{margin:6px 0 10px;font-weight:700;letter-spacing:-.4px;font-size:24px}
 .coin-pill{display:inline-flex;align-items:center;gap:4px;background:rgba(255,214,10,.12);color:var(--gold);padding:4px 9px;border-radius:999px;font-size:13px;font-weight:600;flex:none}
 .coin-ico{width:13px;height:13px;flex:none;vertical-align:-2px}
 
-button{background:var(--acc);color:#fff;border:0;border-radius:13px;padding:10px 16px;font-size:15px;font-weight:600;min-height:44px;cursor:pointer;font-family:inherit;transition:opacity .15s,transform .1s}
-button:active{transform:scale(.98);opacity:.88}
+button{background:var(--acc);color:#fff;border:0;border-radius:13px;padding:10px 16px;font-size:15px;font-weight:600;min-height:44px;cursor:pointer;font-family:inherit;transition:opacity .15s,transform .12s cubic-bezier(.22,1,.36,1)}
+button:active{transform:scale(.96);opacity:.88}
 button:disabled{opacity:.35;transform:none}
 .btn-stack{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .btn-primary{width:100%;min-height:48px;font-size:16px;background:var(--acc);color:#fff;box-shadow:0 6px 20px rgba(10,132,255,.28)}
@@ -70,12 +75,12 @@ button:disabled{opacity:.35;transform:none}
 input,select{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:16px;min-height:38px;font-family:inherit}
 .t input{flex:1;min-width:0}
 
-/* Аватар және ойыншылар (ықшам) */
+/* Аватар және ойыншылар */
 .av{width:34px;height:34px;border-radius:50%;object-fit:cover;background:var(--panel2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:var(--acc);flex:none}
 .avw{cursor:pointer}
 .pi{display:flex;gap:8px;align-items:center}
 .pl{display:flex;gap:5px;flex-wrap:nowrap}
-.pl>div{flex:1 1 0;min-width:0;flex-direction:column;text-align:center;font-size:11px;padding:5px 4px;line-height:1.25;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.pl>div{flex:1 1 0;min-width:0;flex-direction:column;text-align:center;font-size:11px;padding:5px 4px;line-height:1.25;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:14px;transition:border-color .2s,box-shadow .2s}
 .pl .on{border-color:var(--acc);box-shadow:0 0 0 2px rgba(10,132,255,.28)}
 .pl .out{opacity:.4}
 .pi-h{display:flex;align-items:center;justify-content:center;gap:6px;width:100%}
@@ -84,17 +89,15 @@ input,select{background:var(--panel2);color:var(--txt);border:1px solid var(--li
 .pi-s{color:var(--mut);font-size:10px;white-space:nowrap}
 .pi-c{color:var(--gold);font-size:10px;font-weight:600}
 
-/* Үстел және колода (ықшам) */
+/* Үстел және колода */
 .mid{display:flex;gap:22px;align-items:center;justify-content:center;padding:8px 14px;background:radial-gradient(90% 120% at 50% 0%,#123d2a 0%,#091f16 80%);border:1px solid rgba(48,209,88,.2);box-shadow:inset 0 0 28px rgba(0,0,0,.45)}
 .dk{position:relative;width:36px;height:50px}
-.tc{text-align:center;font-size:12px;color:#b8e6cc;display:flex;align-items:center;gap:8px}.tc b{font-size:24px;line-height:1}
+.tc{text-align:center;font-size:12px;color:#b8e6cc;display:flex;align-items:center;gap:8px}.tc b{font-size:24px;line-height:1;display:inline-block}
 .pile{position:relative;width:18px;height:24px;flex:none}.pile:empty{display:none}
 .pile i,.dk i{position:absolute;inset:0;border-radius:5px;border:1.5px solid #fbfbfd;background:repeating-linear-gradient(45deg,#1d3557,#1d3557 4px,#2b4c7e 4px,#2b4c7e 8px)}
 .pile i:nth-child(2),.dk i:nth-child(2){transform:translate(1.5px,-1.5px)}.pile i:nth-child(3),.dk i:nth-child(3){transform:translate(3px,-3px)}
 .pile span,.dk span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;text-shadow:0 1px 4px #000;z-index:2}
 .dk span{font-size:14px}
-@keyframes sh{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg) translateX(-8px)}75%{transform:rotate(10deg) translateX(8px)}}.dk.sh{animation:sh .6s 3}
-@keyframes fl{from{transform:translate(0,0);opacity:1}to{transform:translate(0,80px) scale(.7);opacity:0}}.dk i.fl{animation:fl .6s forwards;z-index:3}
 
 /* Карталар */
 .c{width:var(--cw);height:var(--ch);display:block;position:relative;background:#fbfbfd;color:#111827;border:0;border-radius:calc(var(--cw)*.14);box-shadow:0 0 0 1px rgba(0,0,0,.1),0 4px 10px rgba(0,0,0,.42);font-weight:600;flex:none;cursor:pointer;user-select:none}
@@ -105,7 +108,6 @@ input,select{background:var(--panel2);color:var(--txt);border:1px solid var(--li
 .c.b{background:repeating-linear-gradient(45deg,#1d3557,#1d3557 5px,#2b4c7e 5px,#2b4c7e 10px);box-shadow:0 0 0 2px #fbfbfd,0 3px 8px rgba(0,0,0,.4);cursor:default}
 .c.s{transform:translateY(-14px);box-shadow:0 0 0 2.5px var(--acc),0 10px 20px rgba(0,0,0,.5)}
 
-/* Үстел мен кесу карталары (ықшам биіктік) */
 .tbl .c,.tgw .c{width:var(--tcw);height:var(--tch);border-radius:calc(var(--tcw)*.14)}
 .tbl .c .k,.tgw .c .k{left:calc(var(--tcw)*.1);top:calc(var(--tcw)*.06);font-size:calc(var(--tcw)*.3)}
 .tbl .c .m,.tgw .c .m{font-size:calc(var(--tcw)*.6);padding:calc(var(--tcw)*.16) 0 0 calc(var(--tcw)*.12)}
@@ -115,14 +117,30 @@ input,select{background:var(--panel2);color:var(--txt);border:1px solid var(--li
 .ov{position:absolute;left:calc(var(--tcw)*.28);top:calc(var(--tcw)*.26);z-index:2;box-shadow:0 4px 12px rgba(0,0,0,.55)}
 
 .hd{flex-wrap:nowrap;justify-content:center;padding-left:calc(var(--cw)*.1);gap:0;margin-top:20px;margin-bottom:6px}
-.hd .c{touch-action:none;margin-left:calc(var(--cw)*-.1);transition:transform .15s}
+.hd .c{touch-action:none;margin-left:calc(var(--cw)*-.1);transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .18s}
 .hd .c:nth-child(1){transform:rotate(-8deg) translateY(5px)}.hd .c:nth-child(2){transform:rotate(-3deg)}.hd .c:nth-child(3){transform:rotate(3deg)}.hd .c:nth-child(4){transform:rotate(8deg) translateY(5px)}
 .hd .c.s{transform:translateY(-14px) rotate(0)!important;z-index:3}
 .row .c{width:calc(var(--tcw)*.9);height:calc(var(--tch)*.9);font-size:calc(var(--tcw)*.28);margin-left:0}
 
+/* Анимациялар */
+@keyframes sh{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg) translateX(-8px)}75%{transform:rotate(10deg) translateX(8px)}}.dk.sh{animation:sh .5s 2}
+@keyframes fl{from{transform:translate(0,0);opacity:1}to{transform:translate(0,75px) scale(.7);opacity:0}}.dk i.fl{animation:fl .55s cubic-bezier(.22,1,.36,1) forwards;z-index:3}
+@keyframes cardIn{0%{opacity:0;transform:translateY(12px) scale(.84)}70%{transform:translateY(-2px) scale(1.04)}100%{opacity:1;transform:none}}
+.tbl-row.new .c,.ov.pop{animation:cardIn .28s cubic-bezier(.22,1,.36,1)}
+@keyframes handIn{0%{opacity:0;transform:translateY(26px) scale(.82)}100%{opacity:1}}
+.hd .c.new{animation:handIn .32s cubic-bezier(.22,1,.36,1) backwards}
+@keyframes pilePop{0%{transform:scale(1)}45%{transform:scale(1.32)}100%{transform:scale(1)}}
+.pile.pop{animation:pilePop .4s cubic-bezier(.22,1,.36,1)}
+@keyframes trumpSpin{0%{transform:scale(.6) rotateY(90deg);opacity:.3}65%{transform:scale(1.22) rotateY(0);opacity:1}100%{transform:scale(1)}}
+.tc.flip b{animation:trumpSpin .55s cubic-bezier(.22,1,.36,1)}
+@keyframes resPop{0%{opacity:0;transform:translateY(10px) scale(.97)}100%{opacity:1;transform:none}}
+.res-box{animation:resPop .32s cubic-bezier(.22,1,.36,1)}
+@keyframes winPulse{0%,100%{box-shadow:0 0 0 1px rgba(255,214,10,.35)}50%{box-shadow:0 0 22px rgba(255,214,10,.35)}}
+.res-win{border-color:rgba(255,214,10,.45);animation:resPop .35s ease,winPulse 2s ease-in-out 2}
+
 /* Мәтін, жиналмалы лог, кесте */
 .tr{color:var(--acc2);font-weight:600;font-size:13px}.red{color:var(--red)}
-.tban{background:rgba(255,214,10,.14);border:1px solid rgba(255,214,10,.35);color:var(--gold);border-radius:12px;padding:7px 12px;font-size:13px;font-weight:600;text-align:center;margin:5px 0;cursor:pointer}
+.tban{background:rgba(255,214,10,.14);border:1px solid rgba(255,214,10,.35);color:var(--gold);border-radius:12px;padding:7px 12px;font-size:13px;font-weight:600;text-align:center;margin:5px 0;cursor:pointer;animation:cardIn .3s ease}
 .inst{background:var(--panel);display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:13px}
 .inst button{min-height:34px;padding:5px 12px;font-size:13px;border-radius:10px}
 .code{font-size:38px;letter-spacing:8px;font-weight:700;color:var(--acc2);text-align:center;margin:4px 0}
@@ -296,45 +314,151 @@ return T.map(([n,f],i)=>{let ok=false,e='';try{ok=!!f()}catch(x){e=x.message}ret
 
 /* ===== ИНТЕРФЕЙС ===== */
 if(typeof document!=='undefined'){
+let lang=localStorage.getItem('k24lang')==='ru'?'ru':'kk';
+const setLang=l=>{lang=l;try{localStorage.setItem('k24lang',l)}catch(e){};S?render():(mode==='online'?showOnline():setup())};
+const langH=()=>`<div class="lang-sw"><button type="button" data-lg="kk" class="${lang==='kk'?'on':''}">ҚАЗ</button><button type="button" data-lg="ru" class="${lang==='ru'?'on':''}">РУС</button></div>`;
+const bindLang=()=>$.querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>setLang(b.dataset.lg));
+const SN_L={kk:SN,ru:{S:'Пики',H:'Черви',D:'Бубны',C:'Трефы'}};
+const sName=s=>SN_L[lang][s]||SN[s];
+const rk=c=>(lang==='ru'&&c.r===5)?'Т':RANKS[c.r];
+const vibe=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+const TX={
+ kk:{title:'«24» карта ойыны',sub:'Қазақтың дәстүрлі карта ойыны',inst:'Телефонға орнатуға болады',instBtn:'Орнату',iosInst:'iPhone: Safari → «Бөлісу» ⬆ → «Басты экранға қосу»',
+  setLbl:'Ойын баптаулары',plCnt:'Ойыншы',stake:'Тігу',noStake:'Жоқ',plLbl:'Ойыншылар',
+  foot:'Фотоны ауыстыру үшін дөңгелек белгішені басыңыз. Ұпай осы құрылғыда сақталады.',
+  start:'Ойынды бастау',online:'Онлайн ойнау',rules:'Ережелер',tests:'Тестілер',
+  noCoins:': монета жетпейді, тігуді азайтыңыз.',testsHdr:'Тестілер',
+  trump:'Козыр',changed:'ауысты',deck:'Колода',leave:'Шығу',end:'Аяқтау',
+  tChg:(s)=>`Козыр ауысты! Жаңа козыр: ${SUITS[s]} ${sName(s)}`,
+  tSame:(s)=>`Козыр картасы алынды — козыр ${SUITS[s]} ${sName(s)} болып қалды`,
+  hand:'қол',pen:'айып',out:'шықты',sit:'өткізеді',pileTitle:'жиналған карталар',
+  emptyTbl:'Үстел бос',lead:'жүрді',cover:'кесті',down:'жабық',
+  passDev:'Құрылғыны беріңіз:',showCards:'Карталарымды көру',
+  yourLead:(n)=>`жүріңіз (1–${n} карта)`,yourCut:(n)=>`${n} картаны кесіңіз`,waitTurn:(n)=>`Күтіңіз: <b>${n}</b> ойнап жатыр`,
+  play:'Жүру',cut:'Кесу',putDown:'Жабық қою',needAll:'Әр карта үшін кесетін картаны апарып қойыңыз.',
+  cantBeat:(a,b)=>`${a} картасы ${b} картасын баса алмайды.`,
+  sekaQ:'келесі раундтағы секаға қосыласыз ба?',sekaSub:'Қосылсаңыз, айып ×2 болады. Бас тартсаңыз, раундты өткізесіз.',
+  join:'Қосыламын',no:'Жоқ',waitAns:'Жауапты күтіңіз…',
+  gameEnd:'Ойын аяқталды. Жеңімпаз: ',roundEnd:'Раунд нәтижесі',
+  thPl:'Ойыншы',thPts:'Ұпай',thPen:'Айып',thTot:'Жалпы',thWin:'Жеңіс',
+  acesBonus:'(−2 туз)',cardsCnt:(n,p)=>`${n} карта, ${p} ұпай`,nextR:'Келесі раунд',logHdr:'Жүріс тарихы',
+  back:'← Бастапқы бет',onlTitle:'Онлайн ойын',notCfg:'Онлайн режим әлі бапталмаған: <b>config.js</b> ішіне Supabase мекенжайы мен кілтін жазыңыз.',
+  gLogin:'Google арқылы кіру',sendLink:'Сілтеме жіберу',nick:'Ник',guest:'Қонақ ретінде',guestDef:'Қонақ',
+  signOut:'Шығу',createRm:'Бөлме құру',rmCode:'Бөлме коды',joinRm:'Қосылу',share:'Сілтемені бөлісу',
+  startOnl:'Ойынды бастау',waitHost:'Бөлме иесі бастауын күтіңіз…',linkCopied:'Сілтеме көшірілді',
+  otpSent:'Поштаңызға сілтеме жіберілді. Оны осы телефонда ашыңыз.',ruleTitle:'Ойын ережесі',backBtn:'← Артқа'},
+ ru:{title:'Карточная игра «24»',sub:'Казахская народная карточная игра',inst:'Можно установить на телефон',instBtn:'Установить',iosInst:'iPhone: Safari → «Поделиться» ⬆ → «На экран «Домой»»',
+  setLbl:'Настройки игры',plCnt:'Игроки',stake:'Ставка',noStake:'Нет',plLbl:'Игроки',
+  foot:'Нажмите на кружок, чтобы выбрать фото. Монеты сохраняются на этом устройстве.',
+  start:'Начать игру',online:'Играть онлайн',rules:'Правила',tests:'Тесты',
+  noCoins:': недостаточно монет, уменьшите ставку.',testsHdr:'Тесты',
+  trump:'Козырь',changed:'сменился',deck:'Колода',leave:'Выйти',end:'Завершить',
+  tChg:(s)=>`Козырь сменился! Новый козырь: ${SUITS[s]} ${sName(s)}`,
+  tSame:(s)=>`Вытянута карта козыря — козырь остался ${SUITS[s]} ${sName(s)}`,
+  hand:'карт',pen:'штраф',out:'выбыл',sit:'пропуск',pileTitle:'собранные карты',
+  emptyTbl:'Стол пуст',lead:'походил',cover:'побил',down:'втёмную',
+  passDev:'Передайте устройство:',showCards:'Показать мои карты',
+  yourLead:(n)=>`ваш ход (1–${n} карт)`,yourCut:(n)=>`побейте ${n} карт(ы)`,waitTurn:(n)=>`Ждите: <b>${n}</b> ходит`,
+  play:'Походить',cut:'Побить',putDown:'Положить втёмную',needAll:'Выберите или перетащите карту для каждой карты на столе.',
+  cantBeat:(a,b)=>`${a} не может побить ${b}.`,
+  sekaQ:'присоединитесь к следующей секе?',sekaSub:'Если согласитесь, штрафы будут ×2. Если откажетесь — пропустите раунд.',
+  join:'Присоединиться',no:'Нет',waitAns:'Ждём ответа…',
+  gameEnd:'Игра окончена. Победитель: ',roundEnd:'Итоги раунда',
+  thPl:'Игрок',thPts:'Очки',thPen:'Штраф',thTot:'Всего',thWin:'Побед',
+  acesBonus:'(−2 тузы)',cardsCnt:(n,p)=>`${n} карт, ${p} очков`,nextR:'Следующий раунд',logHdr:'История ходов',
+  back:'← Главная',onlTitle:'Онлайн-игра',notCfg:'Онлайн-режим не настроен: укажите URL и ключ Supabase в <b>config.js</b>.',
+  gLogin:'Войти через Google',sendLink:'Отправить ссылку',nick:'Никнейм',guest:'Войти как гость',guestDef:'Гость',
+  signOut:'Выйти',createRm:'Создать комнату',rmCode:'Код комнаты',joinRm:'Войти',share:'Поделиться ссылкой',
+  startOnl:'Начать игру',waitHost:'Ждём, пока создатель начнёт игру…',linkCopied:'Ссылка скопирована',
+  otpSent:'Ссылка отправлена на почту. Откройте её на этом телефоне.',ruleTitle:'Правила игры',backBtn:'← Назад'}
+};
+const T=()=>TX[lang];
+const pName=(p,i)=>(lang==='ru'&&/^Ойыншы \d+$/.test(p.name))?'Игрок '+(i+1):(lang==='kk'&&/^Игрок \d+$/.test(p.name))?'Ойыншы '+(i+1):p.name;
+function trMsg(m){if(lang!=='ru'||!m)return m;
+ const map={'Қазір сіздің кезегіңіз емес.':'Сейчас не ваш ход.','Кемінде 1 карта таңдаңыз.':'Выберите хотя бы 1 карту.',
+  'Бір жүріспен тек бір мастьтағы карталарды жүруге болады.':'За один ход можно ходить только картами одной масти.',
+  'Бұл карталар жүргізілген карталарды кесе алмайды (бір мастьта үлкенірек немесе козыр керек).':'Эти карты не могут побить карты на столе (нужна старшая той же масти или козырь).',
+  'Сізде кесуге болатын карталар бар — кесу керек.':'У вас есть чем побить — нужно бить.','Әзір мүмкін емес.':'Сейчас это недоступно.',
+  'Белгісіз әрекет':'Неизвестное действие','Байланыс қатесі. Қайталаңыз.':'Ошибка связи. Повторите.','Байланыс қатесі':'Ошибка связи',
+  'Бос жауап':'Пустой ответ','Бөлме табылмады':'Комната не найдена','Ойын басталып кетті':'Игра уже началась',
+  'Бөлме толы (4 ойыншы)':'Комната заполнена (4 игрока)','Сіз бұл бөлмеде жоқсыз':'Вы не в этой комнате',
+  'Тек бөлме иесі бастай алады':'Начать игру может только создатель','Ойын басталған':'Игра уже идёт',
+  'Кемінде 2 ойыншы керек':'Нужно минимум 2 игрока','Ойын әлі басталмаған':'Игра ещё не началась',
+  'Сіз ойыншы емессіз':'Вы не игрок','Синхрондау қатесі, қайталаңыз':'Ошибка синхронизации, повторите',
+  'Алдымен кіріңіз':'Сначала войдите в аккаунт','Қате, қайталаңыз':'Ошибка, повторите'};
+ if(map[m])return map[m];
+ return m.replace(/Дәл (\d+) карта таңдаңыз\./,'Выберите ровно $1 карт(ы).')
+  .replace(/Жабық қою үшін дәл (\d+) карта таңдаңыз\./,'Чтобы положить втёмную, выберите ровно $1 карт(ы).')
+  .replace(/Қарсыластардың қолында карта аз: ең көбі (\d+) карта жүре аласыз\./,'У соперников меньше карт: можно походить не более $1.')
+  .replace(/^Қате: /,'Ошибка: ').replace(/^Сервер қатесі: /,'Ошибка сервера: ')}
+function trLog(s){if(lang!=='ru')return s;
+ const suits=x=>x.replace(/Қарға/g,'Пики').replace(/Жүрек/g,'Черви').replace(/Бубна/g,'Бубны').replace(/Шыбық/g,'Трефы').replace(/А([♠♥♦♣])/g,'Т$1');
+ return suits(s
+  .replace(/^Ойын басталды\. Ойыншылар саны: (\d+)$/,'Игра началась. Игроков: $1')
+  .replace(/^— (\d+)-раунд\. Козыр: (.+)$/,'— $1-й раунд. Козырь: $2')
+  .replace(/^Козыр жоқ, бірінші жүруші кездейсоқ: (.+)$/,'Козырей нет, первый ход случайно: $1')
+  .replace(/^Бірінші жүреді: (.+) \(ең кіші козыр (.+)\)$/,'Первым ходит: $1 (младший козырь $2)')
+  .replace(/^(.+) жүрді: (.+)$/,'$1 походил: $2')
+  .replace(/^(.+) кесті: (.+)$/,'$1 побил: $2')
+  .replace(/^(.+) кесе алмады, (\d+) картаны жабық қойды$/,'$1 положил втёмную: $2 карт(ы)')
+  .replace(/^(.+) (\d+) картаны жинады \(жабық карталар ашылды: (.+)\)$/,'$1 забрал $2 карт(ы) (вскрыты: $3)')
+  .replace(/жоқ\)$/,'нет)')
+  .replace(/^Козыр картасы алынды\. Жаңа козыр: (.+)$/,'Вытянута карта козыря. Новый козырь: $1')
+  .replace(/^Козыр картасы алынды, колода бос: козыр (.+) қалады$/,'Вытянута карта козыря, колода пуста: остаётся козырь $1')
+  .replace(/^Колода таусылды$/,'Колода закончилась')
+  .replace(/^Раунд аяқталды\. Ұпайлар: (.+)$/,'Раунд завершён. Очки: $1')
+  .replace(/^СЕКА! Секадағы ойыншыларға айып жоқ, қалғандарына кәдімгі айып жазылды\. Келесі раундты секадағы және келіскен ойыншылар ойнайды, айып ×2$/,'СЕКА! Игрокам секи — 0 штрафа, остальным начислен обычный штраф. Следующий раунд со штрафом ×2')
+  .replace(/^Айып ұпайлары екі еселенді$/,'Штрафы удвоены (×2)')
+  .replace(/^(.+): \+(\d+) айып \(жалпы (\d+)\)$/,'$1: +$2 штраф (всего $3)')
+  .replace(/^Раунд жеңімпазы: (.+)$/,'Победитель раунда: $1')
+  .replace(/^(.+): төрт туз бонусы \(−2 айып, жалпы (\d+)\)$/,'$1: бонус 4 тузов (−2 штрафа, всего $2)')
+  .replace(/^(.+) ойыннан шықты \(айып (\d+)\)$/,'$1 выбыл из игры (штраф $2)')
+  .replace(/^Ойын жеңімпазы: (.+)$/,'Победитель игры: $1')
+  .replace(/^Келесі раундтағы секаға қосылатын ойыншылар анықталады$/,'Спрашиваем игроков о присоединении к секе')
+  .replace(/^(.+): келесі секаға қосылады$/,'$1: присоединяется к секе')
+  .replace(/^(.+): келесі секаға қосылмайды \(раундты өткізеді, қосымша айып жоқ\)$/,'$1: не участвует (пропускает раунд без штрафа)'))}
+
 let dip=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;if(!S)setup()});
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 const isIos=()=>/iphone|ipad|ipod/i.test(navigator.userAgent);
-const installH=()=>standalone()?'':dip?'<div class="box inst"><span>Телефонға орнатуға болады</span><button id="inst">Орнату</button></div>':isIos()?'<div class="box inst"><span>iPhone: Safari → «Бөлісу» ⬆ → «Басты экранға қосу»</span></div>':'';
+const installH=()=>standalone()?'':dip?`<div class="box inst"><span>${T().inst}</span><button id="inst">${T().instBtn}</button></div>`:isIos()?`<div class="box inst"><span>${T().iosInst}</span></div>`:'';
 const COIN='<svg class="coin-ico" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10" opacity=".25"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">₸</text></svg>';
 const ON={};
 const tin=()=>S.trumpIn!==undefined?S.trumpIn:(S.trumpId?S.deck.findIndex(c=>c.id===S.trumpId)+1:0);
-let S=null,sel=new Set(),msg='',shown=-1,pairs={},holding=null,anim='',prevDeck=0,setupN=2,setupSk=100,prevTin=0,prevTrump='',trumpBanner='';
+let S=null,sel=new Set(),msg='',shown=-1,pairs={},holding=null,anim='',prevDeck=0,setupN=2,setupSk=100,prevTin=0,prevTrump='',trumpBanner='',prevTblLen=0,prevHandIds=new Set(),prevWon=[];
 const P=(()=>{try{return JSON.parse(localStorage.getItem('k24p'))}catch(e){}})()||[0,1,2,3].map(i=>({name:'Ойыншы '+(i+1),av:'',coins:1000}));
 const saveP=()=>{try{localStorage.setItem('k24p',JSON.stringify(P))}catch(e){}};
 const avH=p=>p.av?`<img class="av" src="${p.av}">`:`<div class="av">${(p.name||'?')[0]}</div>`;
 function assign(id,tid){const c=S.players[actor(S)].hand.find(x=>x.id===id),t=S.T.target.find(x=>x.id===tid);
- if(!canCutCard(c,t,S.trumpSuit))msg=`${cn(c)} картасы ${cn(t)} картасын баса алмайды.`;else{for(const k in pairs)if(pairs[k]===id)delete pairs[k];pairs[tid]=id;sel.delete(id);holding=null;msg=''}render()}
+ if(!canCutCard(c,t,S.trumpSuit))msg=T().cantBeat(rk(c)+SUITS[c.s],rk(t)+SUITS[t.s]);else{for(const k in pairs)if(pairs[k]===id)delete pairs[k];pairs[tid]=id;sel.delete(id);holding=null;msg='';vibe(12)}render()}
 function startDrag(ev,id,el){ev.preventDefault();let mv=0;const g=el.cloneNode(true);g.style.cssText='position:fixed;pointer-events:none;z-index:20;opacity:.9';document.body.appendChild(g);
  const m=e=>{mv++;g.style.left=e.clientX-23+'px';g.style.top=e.clientY-33+'px'};m(ev);mv=0;
  const up=e=>{removeEventListener('pointermove',m);removeEventListener('pointerup',up);g.remove();const t=document.elementFromPoint(e.clientX,e.clientY),tg=t&&t.closest('.tg');
   if(tg&&mv>2)assign(id,tg.dataset.id);else{sel.has(id)?sel.delete(id):sel.add(id);holding=sel.has(id)?id:null;render()}};
  addEventListener('pointermove',m);addEventListener('pointerup',up)}const $=document.getElementById('app');
-const cardH=(c,x='')=>`<div class="c ${isRed(c)?'r':''} ${x}" data-id="${c.id}"><span class="k">${RANKS[c.r]}<i>${SUITS[c.s]}</i></span><span class="m">${SUITS[c.s]}</span></div>`;
-function setup(){P.forEach(p=>{if(p.coins<50)p.coins=500});
+const cardH=(c,x='')=>`<div class="c ${isRed(c)?'r':''} ${x}" data-id="${c.id}"><span class="k">${rk(c)}<i>${SUITS[c.s]}</i></span><span class="m">${SUITS[c.s]}</span></div>`;
+function resetAnim(){prevTblLen=0;prevHandIds=new Set();prevWon=[]}
+function setup(){P.forEach(p=>{if(p.coins<50)p.coins=500});const t=T();
  $.innerHTML=`${installH()}
- <div class="hero"><div class="app-icon"><span>♠</span><b>24</b></div><h1>«24» карта ойыны</h1><p>Қазақтың дәстүрлі карта ойыны</p></div>
- <div class="sec-lbl">Ойын баптаулары</div>
+ <div class="top-nav"><span></span>${langH()}</div>
+ <div class="hero"><div class="app-icon"><span>♠</span><b>24</b></div><h1>${t.title}</h1><p>${t.sub}</p></div>
+ <div class="sec-lbl">${t.setLbl}</div>
  <div class="ios-group">
-   <div class="ios-row"><label>Ойыншы</label><div class="seg" id="ns">${[2,3,4].map(v=>`<button type="button" data-v="${v}" class="${setupN===v?'on':''}">${v}</button>`).join('')}</div></div>
-   <div class="ios-row"><label>Тігу</label><div class="seg" id="sks">${[[0,'Жоқ'],[50,'50'],[100,'100'],[200,'200']].map(([v,t])=>`<button type="button" data-v="${v}" class="${setupSk===v?'on':''}">${t}</button>`).join('')}</div></div>
+   <div class="ios-row"><label>${t.plCnt}</label><div class="seg" id="ns">${[2,3,4].map(v=>`<button type="button" data-v="${v}" class="${setupN===v?'on':''}">${v}</button>`).join('')}</div></div>
+   <div class="ios-row"><label>${t.stake}</label><div class="seg" id="sks">${[[0,t.noStake],[50,'50'],[100,'100'],[200,'200']].map(([v,lb])=>`<button type="button" data-v="${v}" class="${setupSk===v?'on':''}">${lb}</button>`).join('')}</div></div>
  </div>
- <div class="sec-lbl">Ойыншылар</div>
+ <div class="sec-lbl">${t.plLbl}</div>
  <div class="ios-group" id="nm"></div>
- <div class="ios-foot">Фотоны ауыстыру үшін дөңгелек белгішені басыңыз. Ұпай осы құрылғыда сақталады.</div>
+ <div class="ios-foot">${t.foot}</div>
  <div class="btn-stack">
-   <button id="go" class="btn-primary">Ойынды бастау</button>
-   <button id="onl" class="btn-online">Онлайн ойнау</button>
-   <div class="util-row"><button id="rl" class="btn-sec">Ережелер</button><button id="tst" class="btn-sec">Тестілер</button></div>
+   <button id="go" class="btn-primary">${t.start}</button>
+   <button id="onl" class="btn-online">${t.online}</button>
+   <div class="util-row"><button id="rl" class="btn-sec">${t.rules}</button><button id="tst" class="btn-sec">${t.tests}</button></div>
  </div>
  <div id="msg"></div><div id="tr"></div>`;
- const q=x=>$.querySelector(x);if(q('#inst'))q('#inst').onclick=()=>{dip.prompt();dip=null;setup()};
- const nm=()=>{q('#nm').innerHTML=[...Array(setupN)].map((_,i)=>`<div class="ios-row"><span class="avw" data-i="${i}">${avH(P[i])}</span><input type="file" accept="image/*" hidden data-f="${i}"><input class="slot-inp" data-n="${i}" value="${P[i].name}" maxlength="14"><span class="coin-pill">${COIN}${P[i].coins}</span></div>`).join('');
+ bindLang();const q=x=>$.querySelector(x);if(q('#inst'))q('#inst').onclick=()=>{dip.prompt();dip=null;setup()};
+ const nm=()=>{q('#nm').innerHTML=[...Array(setupN)].map((_,i)=>{const dn=pName(P[i],i);return`<div class="ios-row"><span class="avw" data-i="${i}">${avH({av:P[i].av,name:dn})}</span><input type="file" accept="image/*" hidden data-f="${i}"><input class="slot-inp" data-n="${i}" value="${esc(dn)}" maxlength="14"><span class="coin-pill">${COIN}${P[i].coins}</span></div>`}).join('');
   $.querySelectorAll('.avw').forEach(e=>e.onclick=()=>q(`[data-f="${e.dataset.i}"]`).click());
   $.querySelectorAll('[data-n]').forEach(e=>e.oninput=()=>{P[e.dataset.n].name=e.value;saveP()});
   $.querySelectorAll('[data-f]').forEach(e=>e.onchange=()=>{const fl=e.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=64;const m=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,64,64);P[e.dataset.f].av=c.toDataURL('image/jpeg',.7);saveP();nm()};im.src=r.result};r.readAsDataURL(fl)})};
@@ -342,36 +466,47 @@ function setup(){P.forEach(p=>{if(p.coins<50)p.coins=500});
  $.querySelectorAll('#ns button').forEach(b=>b.onclick=()=>{setupN=+b.dataset.v;setup()});
  $.querySelectorAll('#sks button').forEach(b=>b.onclick=()=>{setupSk=+b.dataset.v;setup()});
  q('#rl').onclick=showRules;q('#onl').onclick=()=>showOnline();q('#tst').onclick=()=>{q('#tr').innerHTML=testH(runTests())};
- q('#go').onclick=()=>{const n=setupN,sk=setupSk,low=P.slice(0,n).find(p=>p.coins<sk);if(low){q('#msg').textContent=low.name+': монета жетпейді, тігуді азайтыңыз.';return}
-  P.slice(0,n).forEach(p=>{p.name=p.name||'Ойыншы'});S=newGame(n,P.slice(0,n).map(p=>p.name),Math.random,P.slice(0,n),sk);sel.clear();pairs={};holding=null;msg='';shown=-1;anim='sh';prevDeck=S.deck.length;prevTin=tin();prevTrump=S.trumpSuit;trumpBanner='';render()}}
-const testH=r=>`<div class="box"><b>Тестілер: ${r.filter(x=>x.ok).length}/${r.length}</b><br>${r.map(x=>`<span class="${x.ok?'':'red'}">${x.ok?'✓':'✗'} ${x.i}. ${x.n} ${x.e}</span>`).join('<br>')}</div>`;
-function render(){if(!S)return setup();const a=actor(S),T=S.T,mine=ON.me===undefined||a===ON.me;if(ON.me!==undefined)shown=mine?a:-2;if(anim!=='sh'&&S.deck.length<prevDeck)anim='dw';prevDeck=S.deck.length;
- if(prevTin>0&&tin()===0){trumpBanner=prevTrump!==S.trumpSuit?`Козыр ауысты! Жаңа козыр: ${SUITS[S.trumpSuit]} ${SN[S.trumpSuit]}`:`Козыр картасы алынды — козыр ${SUITS[S.trumpSuit]} ${SN[S.trumpSuit]} болып қалды`}
+ q('#go').onclick=()=>{const n=setupN,sk=setupSk,low=P.slice(0,n).find(p=>p.coins<sk);if(low){q('#msg').textContent=pName(low,P.indexOf(low))+t.noCoins;return}
+  S=newGame(n,P.slice(0,n).map((p,i)=>pName(p,i)||((lang==='ru'?'Игрок ':'Ойыншы ')+(i+1))),Math.random,P.slice(0,n),sk);sel.clear();pairs={};holding=null;msg='';shown=-1;anim='sh';prevDeck=S.deck.length;prevTin=tin();prevTrump=S.trumpSuit;trumpBanner='';resetAnim();render()}}
+const testH=r=>`<div class="box"><b>${T().testsHdr}: ${r.filter(x=>x.ok).length}/${r.length}</b><br>${r.map(x=>`<span class="${x.ok?'':'red'}">${x.ok?'✓':'✗'} ${x.i}. ${x.n} ${x.e}</span>`).join('<br>')}</div>`;
+function render(){if(!S)return setup();const t=T(),a=actor(S),TR=S.T,mine=ON.me===undefined||a===ON.me;if(ON.me!==undefined)shown=mine?a:-2;if(anim!=='sh'&&S.deck.length<prevDeck)anim='dw';prevDeck=S.deck.length;
+ let flip=false;
+ if(prevTin>0&&tin()===0){flip=true;trumpBanner=prevTrump!==S.trumpSuit?t.tChg(S.trumpSuit):t.tSame(S.trumpSuit);vibe([20,40,20])}
  prevTin=tin();prevTrump=S.trumpSuit;
- if(S.phase==='gameEnd'&&!S.saved&&ON.me===undefined){S.saved=1;S.players.forEach((p,i)=>{P[i].coins=p.coins});saveP()}let h=`<div class="bar box"><span><b>Р${S.round}</b>${S.pot?` · ${S.pot}`:''}</span><span class="tr">Козыр: <span class="${S.trumpSuit==='H'||S.trumpSuit==='D'?'red':''}">${SUITS[S.trumpSuit]} ${SN[S.trumpSuit]}</span></span><span>Колода: ${S.deck.length}${tin()?` (${tin()})`:' · ауысты'}</span>${S.doublePending?'<span class="red">×2</span>':''}<button id="rs">${ON.me!==undefined?'Шығу':'Аяқтау'}</button></div>
+ const viewIdx=ON.me!==undefined?ON.me:a;
+ const vp=(S.phase==='lead'||S.phase==='respond')?S.players[viewIdx]:null;
+ const curHand=(vp&&(shown===a||ON.me!==undefined))?vp.hand:[];
+ const newTbl=S.table.length>prevTblLen?S.table.length-1:-1;
+ const wonPop=S.players.map((p,i)=>prevWon[i]!==undefined&&p.won.length>prevWon[i]);
+ if(wonPop.some(Boolean))vibe(25);
+ if(S.phase==='gameEnd'&&!S.saved&&ON.me===undefined){S.saved=1;S.players.forEach((p,i)=>{P[i].coins=p.coins});saveP()}
+ let h=`<div class="bar box"><span><b>Р${S.round}</b>${S.pot?` · ${S.pot}`:''}</span><span class="tr">${t.trump}: <span class="${S.trumpSuit==='H'||S.trumpSuit==='D'?'red':''}">${SUITS[S.trumpSuit]} ${sName(S.trumpSuit)}</span></span><span>${t.deck}: ${S.deck.length}${tin()?` (${tin()})`:` · ${t.changed}`}</span>${S.doublePending?'<span class="red">×2</span>':''}<button id="rs">${ON.me!==undefined?t.leave:t.end}</button></div>
 ${trumpBanner?`<div class="tban" id="tb">${trumpBanner} ✕</div>`:''}
-<div class="pl">${S.players.map((p,i)=>`<div class="pi ${i===a?'on':''} ${p.out?'out':''}"><div class="pi-h">${avH(p)}<div class="pile" title="жиналған карталар">${p.won.length?`<i></i><i></i><i></i><span>${p.won.length}</span>`:''}</div></div><div class="pi-n"><b>${i===a?'▶ ':''}${p.name}</b></div><div class="pi-s">қол: ${p.hand.length} · айып: ${p.pen}${p.out?' · шықты':''}${p.sit?' · өткізеді':''}</div>${S.stake||ON.me===undefined?`<div class="pi-c">${COIN} ${p.coins}</div>`:''}</div>`).join('')}</div>
-<div class="box mid"><div class="dk ${anim}">${S.deck.length?'<i></i><i></i><i></i>':''}${anim==='dw'?'<i class="fl"></i>':''}<span>${S.deck.length}</span></div><div class="tc"><span>Козыр</span><b class="${S.trumpSuit==='H'||S.trumpSuit==='D'?'red':''}">${SUITS[S.trumpSuit]}</b></div></div>
-<div class="box tbl">${visibleTable(S).map(t=>`<div class="t tbl-row"><span>${S.players[t.p].name} ${t.kind==='lead'?'жүрді':t.kind==='cover'?'кесті':'жабық'}:</span>${t.kind==='down'?[...Array(t.n)].map(()=>'<div class="c b"></div>').join(''):t.cards.map(c=>cardH(c)).join('')}</div>`).join('')||'<span style="color:var(--mut);font-size:13px">Үстел бос</span>'}</div>`;
- if(S.phase==='lead'||S.phase==='respond'){const p=S.players[ON.me!==undefined?ON.me:a];
-  if(ON.me===undefined&&shown!==a)h+=`<div id="cur"><div>Құрылғыны беріңіз:<br><b>${p.name}</b></div><button id="show">Карталарымды көру</button></div>`;
-  h+=`<div class="box"><div style="font-size:13px">${mine?`<b>${p.name}</b> — ${S.phase==='lead'?`жүріңіз (1–${maxLead(S,a)} карта)`:`${T.target.length} картаны кесіңіз`}`:`Күтіңіз: <b>${S.players[a].name}</b> ойнап жатыр`}</div>${S.phase==='respond'?`<div class="t" style="margin-top:6px">${T.target.map(c=>{const pc=p.hand.find(x=>x.id===pairs[c.id]);return `<div class="tgw">${cardH(c,'tg')}${pc?cardH(pc,'ov'):''}</div>`}).join('')}</div>`:''}
-  <div class="t hd">${(shown===a||ON.me!==undefined)?p.hand.filter(c=>!Object.values(pairs).includes(c.id)).map(c=>cardH(c,sel.has(c.id)?'s':'')).join(''):''}</div>
-  ${!mine?'':S.phase==='lead'?'<button id="play" style="width:100%">Жүру</button>':'<div class="util-row"><button id="cut">Кесу</button><button id="down">Жабық қою</button></div>'}<div id="msg">${msg}</div></div>`}
- else if(S.phase==='sekaAsk'){const d=S.pending,q=d.list[d.i];h+=`<div class="box"><b>СЕКА!</b><p style="font-size:14px;margin:6px 0"><b>${S.players[q].name}</b>, келесі раундтағы секаға қосыласыз ба?<br><small style="color:var(--mut)">Қосылсаңыз, айып ×2 болады. Бас тартсаңыз, раундты өткізесіз.</small></p>${ON.me===undefined||q===ON.me?'<div class="util-row"><button id="yes">Қосыламын</button><button id="no">Жоқ</button></div>':'<i>Жауапты күтіңіз…</i>'}</div>`}
- else{const res=S.phase==='gameEnd';h+=`<div class="box"><b>${res?'Ойын аяқталды. Жеңімпаз: '+S.champ.name:'Раунд нәтижесі'}</b><table><tr><th>Ойыншы</th><th>Ұпай</th><th>Айып</th><th>Жалпы</th><th>Жеңіс</th></tr>${S.players.map(p=>`<tr><td>${p.name}${p.out?' (шықты)':''}</td><td>${p.played?p.roundPts:'—'}</td><td>${p.played?p.roundPen:'—'}${p.bonus?' (−2 туз)':''}</td><td>${p.pen}</td><td>${p.wins}</td></tr>`).join('')}</table>${S.players.filter(p=>p.played).map(p=>`<div style="margin-top:8px;font-size:13px"><b>${p.name}</b>: ${p.won.length} карта, ${p.won.reduce((a,c)=>a+pts(c),0)} ұпай<div class="row" style="margin-top:4px">${p.won.slice().sort((x,y)=>x.s.localeCompare(y.s)||x.r-y.r).map(c=>cardH(c)).join('')||'—'}</div></div>`).join('')}<br>${res?'':'<button id="nx" style="width:100%">Келесі раунд</button>'}</div>`}
- h+=`<details class="log-det"><summary>Жүріс тарихы (${S.log.length})</summary><div id="log">${S.log.map(x=>'<div>'+x+'</div>').join('')}</div></details>`;$.innerHTML=h;const L=$.querySelector('#log');if(L)L.scrollTop=L.scrollHeight;
+<div class="pl">${S.players.map((p,i)=>`<div class="pi ${i===a?'on':''} ${p.out?'out':''}"><div class="pi-h">${avH(p)}<div class="pile ${wonPop[i]?'pop':''}" title="${t.pileTitle}">${p.won.length?`<i></i><i></i><i></i><span>${p.won.length}</span>`:''}</div></div><div class="pi-n"><b>${i===a?'▶ ':''}${esc(p.name)}</b></div><div class="pi-s">${t.hand}: ${p.hand.length} · ${t.pen}: ${p.pen}${p.out?' · '+t.out:''}${p.sit?' · '+t.sit:''}</div>${S.stake||ON.me===undefined?`<div class="pi-c">${COIN} ${p.coins}</div>`:''}</div>`).join('')}</div>
+<div class="box mid"><div class="dk ${anim}">${S.deck.length?'<i></i><i></i><i></i>':''}${anim==='dw'?'<i class="fl"></i>':''}<span>${S.deck.length}</span></div><div class="tc ${flip?'flip':''}"><span>${t.trump}</span><b class="${S.trumpSuit==='H'||S.trumpSuit==='D'?'red':''}">${SUITS[S.trumpSuit]}</b></div></div>
+<div class="box tbl">${visibleTable(S).map((tb,ti)=>`<div class="t tbl-row ${ti===newTbl?'new':''}"><span>${esc(S.players[tb.p].name)} ${tb.kind==='lead'?t.lead:tb.kind==='cover'?t.cover:t.down}:</span>${tb.kind==='down'?[...Array(tb.n)].map(()=>'<div class="c b"></div>').join(''):tb.cards.map(c=>cardH(c)).join('')}</div>`).join('')||`<span style="color:var(--mut);font-size:13px">${t.emptyTbl}</span>`}</div>`;
+ if(S.phase==='lead'||S.phase==='respond'){const p=S.players[viewIdx];
+  if(ON.me===undefined&&shown!==a)h+=`<div id="cur"><div>${t.passDev}<br><b>${esc(p.name)}</b></div><button id="show">${t.showCards}</button></div>`;
+  h+=`<div class="box"><div style="font-size:13px">${mine?`<b>${esc(p.name)}</b> — ${S.phase==='lead'?t.yourLead(maxLead(S,a)):t.yourCut(TR.target.length)}`:t.waitTurn(esc(S.players[a].name))}</div>${S.phase==='respond'?`<div class="t" style="margin-top:6px">${TR.target.map(c=>{const pc=p.hand.find(x=>x.id===pairs[c.id]);return `<div class="tgw">${cardH(c,'tg')}${pc?cardH(pc,'ov pop'):''}</div>`}).join('')}</div>`:''}
+  <div class="t hd">${(shown===a||ON.me!==undefined)?p.hand.filter(c=>!Object.values(pairs).includes(c.id)).map((c,idx)=>cardH(c,(sel.has(c.id)?'s ':'')+(prevHandIds.has(c.id)?'':'new'))).join(''):''}</div>
+  ${!mine?'':S.phase==='lead'?`<button id="play" style="width:100%">${t.play}</button>`:`<div class="util-row"><button id="cut">${t.cut}</button><button id="down">${t.putDown}</button></div>`}<div id="msg">${trMsg(msg)}</div></div>`}
+ else if(S.phase==='sekaAsk'){const d=S.pending,q=d.list[d.i];h+=`<div class="box res-box"><b>СЕКА!</b><p style="font-size:14px;margin:6px 0"><b>${esc(S.players[q].name)}</b>, ${t.sekaQ}<br><small style="color:var(--mut)">${t.sekaSub}</small></p>${ON.me===undefined||q===ON.me?`<div class="util-row"><button id="yes">${t.join}</button><button id="no">${t.no}</button></div>`:`<i>${t.waitAns}</i>`}</div>`}
+ else{const res=S.phase==='gameEnd';if(res)vibe([30,50,30]);h+=`<div class="box ${res?'res-win':'res-box'}"><b>${res?t.gameEnd+esc(S.champ.name):t.roundEnd}</b><table><tr><th>${t.thPl}</th><th>${t.thPts}</th><th>${t.thPen}</th><th>${t.thTot}</th><th>${t.thWin}</th></tr>${S.players.map(p=>`<tr><td>${esc(p.name)}${p.out?' ('+t.out+')':''}</td><td>${p.played?p.roundPts:'—'}</td><td>${p.played?p.roundPen:'—'}${p.bonus?' '+t.acesBonus:''}</td><td>${p.pen}</td><td>${p.wins}</td></tr>`).join('')}</table>${S.players.filter(p=>p.played).map(p=>`<div style="margin-top:8px;font-size:13px"><b>${esc(p.name)}</b>: ${t.cardsCnt(p.won.length,p.won.reduce((a,c)=>a+pts(c),0))}<div class="row" style="margin-top:4px">${p.won.slice().sort((x,y)=>x.s.localeCompare(y.s)||x.r-y.r).map(c=>cardH(c)).join('')||'—'}</div></div>`).join('')}<br>${res?'':`<button id="nx" style="width:100%">${t.nextR}</button>`}</div>`}
+ h+=`<details class="log-det"><summary>${t.logHdr} (${S.log.length})</summary><div id="log">${S.log.map(x=>'<div>'+esc(trLog(x))+'</div>').join('')}</div></details>`;$.innerHTML=h;
+ prevTblLen=S.table.length;prevWon=S.players.map(p=>p.won.length);if(shown===a||ON.me!==undefined)prevHandIds=new Set(curHand.map(c=>c.id));
+ $.querySelectorAll('.hd .c.new').forEach((el,i)=>{el.style.animationDelay=(i*0.04)+'s'});
+ const L=$.querySelector('#log');if(L)L.scrollTop=L.scrollHeight;
  const b=id=>$.querySelector(id);b('#rs').onclick=()=>{if(ON.me!==undefined)return leaveRoom();S=null;render()};
  if(b('#tb'))b('#tb').onclick=()=>{trumpBanner='';render()};
- if(b('#show'))b('#show').onclick=()=>{shown=a;msg='';render()};
- if(shown===a)$.querySelectorAll('.hd .c').forEach(e=>{if(S.phase==='respond')e.onpointerdown=ev=>startDrag(ev,e.dataset.id,e);else e.onclick=()=>{const id=e.dataset.id;sel.has(id)?sel.delete(id):sel.add(id);render()}});
+ if(b('#show'))b('#show').onclick=()=>{shown=a;msg='';prevHandIds=new Set();render()};
+ if(shown===a)$.querySelectorAll('.hd .c').forEach(e=>{if(S.phase==='respond')e.onpointerdown=ev=>startDrag(ev,e.dataset.id,e);else e.onclick=()=>{const id=e.dataset.id;sel.has(id)?sel.delete(id):sel.add(id);vibe(8);render()}});
  $.querySelectorAll('.tg').forEach(e=>e.onclick=()=>{if(holding)assign(holding,e.dataset.id)});
  $.querySelectorAll('.ov').forEach(e=>e.onclick=()=>{for(const k in pairs)if(pairs[k]===e.dataset.id)delete pairs[k];render()});anim='';
- const go=f=>()=>{if(ON.me!==undefined){const i0=f===coverCards?S.T.target.map(c=>pairs[c.id]):[...sel];if(i0.includes(undefined)){msg='Әр карта үшін кесетін картаны апарып қойыңыз.';return render()}return onAct(f===playCards?'play':f===coverCards?'cover':'putdown',i0)}
- const ids=f===coverCards?S.T.target.map(c=>pairs[c.id]):[...sel];if(ids.includes(undefined)){msg='Әр карта үшін кесетін картаны апарып қойыңыз.';return render()}const r=f(S,a,ids);if(r.err)msg=r.err;else{msg='';sel.clear();pairs={};holding=null}render()};
+ const go=f=>()=>{if(ON.me!==undefined){const i0=f===coverCards?S.T.target.map(c=>pairs[c.id]):[...sel];if(i0.includes(undefined)){msg=t.needAll;return render()}vibe(15);return onAct(f===playCards?'play':f===coverCards?'cover':'putdown',i0)}
+ const ids=f===coverCards?S.T.target.map(c=>pairs[c.id]):[...sel];if(ids.includes(undefined)){msg=t.needAll;return render()}const r=f(S,a,ids);if(r.err)msg=r.err;else{msg='';sel.clear();pairs={};holding=null;vibe(15)}render()};
  if(b('#play'))b('#play').onclick=go(playCards);if(b('#cut'))b('#cut').onclick=go(coverCards);if(b('#down'))b('#down').onclick=go(putDown);
  if(b('#yes'))b('#yes').onclick=()=>{if(ON.me!==undefined)return onAct('seka',[],true);answerSeka(S,true);render()};if(b('#no'))b('#no').onclick=()=>{if(ON.me!==undefined)return onAct('seka',[],false);answerSeka(S,false);render()};
- if(b('#nx'))b('#nx').onclick=()=>{if(ON.me!==undefined)return onAct('next');startNextRound(S);sel.clear();pairs={};holding=null;shown=-1;anim='sh';prevDeck=S.deck.length;prevTin=tin();prevTrump=S.trumpSuit;trumpBanner='';render()}}
+ if(b('#nx'))b('#nx').onclick=()=>{if(ON.me!==undefined)return onAct('next');startNextRound(S);sel.clear();pairs={};holding=null;shown=-1;anim='sh';prevDeck=S.deck.length;prevTin=tin();prevTrump=S.trumpSuit;trumpBanner='';resetAnim();render()}}
 
 /* ===== ОНЛАЙН ===== */
 let sb=null,usr=null,roomCode=localStorage.getItem('k24room')||null,view=null,pollT=null,chan=null,wait=[],mode='local',pendingRoom=new URLSearchParams(location.search).get('room');
@@ -379,7 +514,7 @@ const esc=t=>String(t==null?'':t).replace(/[&<>"'`]/g,'');
 const cfgOk=()=>window.K24&&K24.url&&K24.key&&window.supabase;
 const nick0=()=>{try{return localStorage.getItem('k24nick')}catch(e){return null}};
 const um=()=>(usr&&usr.user_metadata)||{};
-const myNick=()=>esc(nick0()||um().name||um().full_name||(usr&&usr.email&&usr.email.split('@')[0])||'Қонақ');
+const myNick=()=>esc(nick0()||um().name||um().full_name||(usr&&usr.email&&usr.email.split('@')[0])||T().guestDef);
 const saveRoom=()=>{try{roomCode?localStorage.setItem('k24room',roomCode):localStorage.removeItem('k24room')}catch(e){}};
 async function call(b){try{const r=await sb.functions.invoke('game',{body:{nick:myNick(),...b}});if(r.error)return{error:'Байланыс қатесі. Қайталаңыз.'};return r.data||{error:'Бос жауап'}}catch(e){return{error:'Байланыс қатесі'}}}
 async function initOnline(){if(!cfgOk())return;sb=supabase.createClient(K24.url,K24.key);const r=await sb.auth.getSession();usr=r.data.session?r.data.session.user:null;
@@ -398,30 +533,32 @@ async function sync(){if(!sb||!usr||!roomCode||mode!=='online')return;
  if(q.error||!pl)return;
  if(!pl.length){roomCode=null;saveRoom();stopSync();S=null;ON.me=undefined;view=null;showOnline();return}
  if(JSON.stringify(pl)!==JSON.stringify(wait)){wait=pl;if(!S)showOnline()}}
-function enterGame(){const same=S&&S.round===view.round;if(!same){prevTin=0;prevTrump='';trumpBanner=''}S=view;ON.me=view.me;sel.clear();pairs={};holding=null;shown=view.me;prevDeck=S.deck.length;anim='';render()}
+function enterGame(){const same=S&&S.round===view.round;if(!same){prevTin=0;prevTrump='';trumpBanner='';resetAnim()}S=view;ON.me=view.me;sel.clear();pairs={};holding=null;shown=view.me;prevDeck=S.deck.length;anim='';render()}
 async function onAct(kind,ids,join){msg='';const r=await call({action:kind,code:roomCode,ids,join});if(r.error)msg=r.error;else{sel.clear();pairs={};holding=null}render();sync()}
-async function leaveRoom(){stopSync();await call({action:'leave',code:roomCode});roomCode=null;saveRoom();view=null;S=null;ON.me=undefined;wait=[];msg='';startSync();showOnline()}
-function showOnline(){mode='online';try{localStorage.setItem('k24mode','online')}catch(e){}S=null;ON.me=undefined;
- const isHost=wait[0]&&usr&&wait[0].user_id===usr.id;let h=installH()+'<div class="bar" style="padding:0;margin-bottom:8px"><button id="bk">← Бастапқы бет</button><button id="rl2">Ережелер</button></div><h2>Онлайн ойын</h2>';
- if(!cfgOk())h+='<div class="box">Онлайн режим әлі бапталмаған: <b>config.js</b> ішіне Supabase мекенжайы мен кілтін жазыңыз.</div>';
- else if(!usr)h+=`<div class="box"><button id="g" style="width:100%">Google арқылы кіру</button><div class="t" style="margin-top:10px"><input id="em" type="email" placeholder="Email"><button id="ml">Сілтеме жіберу</button></div><div class="t"><input id="gn" placeholder="Ник" maxlength="14" value="${nick0()||''}"><button id="gs">Қонақ ретінде</button></div><div id="msg">${esc(msg)}</div></div>`;
- else if(!roomCode)h+=`<div class="box"><div class="pi">${avH({av:esc(um().avatar_url||um().picture||''),name:myNick()})}<input id="nn" class="slot-inp" maxlength="14" value="${myNick()}"><button id="so">Шығу</button></div></div><div class="box"><button id="cr" style="width:100%">Бөлме құру</button><div class="t" style="margin-top:10px"><input id="cd" placeholder="Бөлме коды" maxlength="5" style="text-transform:uppercase"><button id="jn">Қосылу</button></div><div id="msg">${esc(msg)}</div></div>`;
- else h+=`<div class="box"><div style="text-align:center;color:var(--mut);font-size:13px">Бөлме коды</div><div class="code">${esc(roomCode)}</div><div class="t" style="justify-content:center"><button id="sh">Сілтемені бөлісу</button></div></div><div class="box"><b>Ойыншылар (${wait.length}/4)</b>${wait.map(p=>`<div class="ios-row" style="padding:8px 0">${avH({av:esc(p.avatar),name:esc(p.nick)})}<span style="flex:1;margin-left:10px">${esc(p.nick)}</span></div>`).join('')}<br>${isHost?`<button id="st" style="width:100%;margin-bottom:8px" ${wait.length<2?'disabled':''}>Ойынды бастау</button>`:'<div style="color:var(--mut);margin-bottom:10px">Бөлме иесі бастауын күтіңіз…</div>'}<button id="lv" style="width:100%">Шығу</button><div id="msg">${esc(msg)}</div></div>`;
- $.innerHTML=h;const b=id=>$.querySelector(id);
+async function leaveRoom(){stopSync();await call({action:'leave',code:roomCode});roomCode=null;saveRoom();view=null;S=null;ON.me=undefined;wait=[];msg='';resetAnim();startSync();showOnline()}
+function showOnline(){mode='online';try{localStorage.setItem('k24mode','online')}catch(e){}S=null;ON.me=undefined;const t=T();
+ const isHost=wait[0]&&usr&&wait[0].user_id===usr.id;let h=installH()+`<div class="top-nav"><button id="bk">${t.back}</button><div class="pi"><button id="rl2">${t.rules}</button>${langH()}</div></div><h2>${t.onlTitle}</h2>`;
+ if(!cfgOk())h+=`<div class="box">${t.notCfg}</div>`;
+ else if(!usr)h+=`<div class="box"><button id="g" style="width:100%">${t.gLogin}</button><div class="t" style="margin-top:10px"><input id="em" type="email" placeholder="Email"><button id="ml">${t.sendLink}</button></div><div class="t"><input id="gn" placeholder="${t.nick}" maxlength="14" value="${nick0()||''}"><button id="gs">${t.guest}</button></div><div id="msg">${esc(trMsg(msg))}</div></div>`;
+ else if(!roomCode)h+=`<div class="box"><div class="pi">${avH({av:esc(um().avatar_url||um().picture||''),name:myNick()})}<input id="nn" class="slot-inp" maxlength="14" value="${myNick()}"><button id="so">${t.signOut}</button></div></div><div class="box"><button id="cr" style="width:100%">${t.createRm}</button><div class="t" style="margin-top:10px"><input id="cd" placeholder="${t.rmCode}" maxlength="5" style="text-transform:uppercase"><button id="jn">${t.joinRm}</button></div><div id="msg">${esc(trMsg(msg))}</div></div>`;
+ else h+=`<div class="box"><div style="text-align:center;color:var(--mut);font-size:13px">${t.rmCode}</div><div class="code">${esc(roomCode)}</div><div class="t" style="justify-content:center"><button id="sh">${t.share}</button></div></div><div class="box"><b>${t.plLbl} (${wait.length}/4)</b>${wait.map(p=>`<div class="ios-row" style="padding:8px 0">${avH({av:esc(p.avatar),name:esc(p.nick)})}<span style="flex:1;margin-left:10px">${esc(p.nick)}</span></div>`).join('')}<br>${isHost?`<button id="st" style="width:100%;margin-bottom:8px" ${wait.length<2?'disabled':''}>${t.startOnl}</button>`:`<div style="color:var(--mut);margin-bottom:10px">${t.waitHost}</div>`}<button id="lv" style="width:100%">${t.leave}</button><div id="msg">${esc(trMsg(msg))}</div></div>`;
+ $.innerHTML=h;bindLang();const b=id=>$.querySelector(id);
  b('#rl2').onclick=showRules;b('#bk').onclick=()=>{mode='local';try{localStorage.removeItem('k24mode')}catch(e){}stopSync();setup()};
  if(b('#g'))b('#g').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
- if(b('#ml'))b('#ml').onclick=async()=>{const e=b('#em').value.trim();if(!e)return;const r=await sb.auth.signInWithOtp({email:e,options:{emailRedirectTo:location.origin+location.pathname}});msg=r.error?r.error.message:'Поштаңызға сілтеме жіберілді. Оны осы телефонда ашыңыз.';showOnline()};
- if(b('#gs'))b('#gs').onclick=async()=>{const n=esc(b('#gn').value.trim())||'Қонақ';try{localStorage.setItem('k24nick',n)}catch(e){}const r=await sb.auth.signInAnonymously({options:{data:{name:n}}});if(r.error){msg=r.error.message;showOnline()}};
+ if(b('#ml'))b('#ml').onclick=async()=>{const e=b('#em').value.trim();if(!e)return;const r=await sb.auth.signInWithOtp({email:e,options:{emailRedirectTo:location.origin+location.pathname}});msg=r.error?r.error.message:t.otpSent;showOnline()};
+ if(b('#gs'))b('#gs').onclick=async()=>{const n=esc(b('#gn').value.trim())||t.guestDef;try{localStorage.setItem('k24nick',n)}catch(e){}const r=await sb.auth.signInAnonymously({options:{data:{name:n}}});if(r.error){msg=r.error.message;showOnline()}};
  if(b('#nn'))b('#nn').onchange=()=>{try{localStorage.setItem('k24nick',esc(b('#nn').value.trim()))}catch(e){}};
  if(b('#so'))b('#so').onclick=async()=>{stopSync();roomCode=null;saveRoom();await sb.auth.signOut();usr=null;showOnline()};
  if(b('#cr'))b('#cr').onclick=async()=>{msg='';const r=await call({action:'create'});if(r.code){roomCode=r.code;saveRoom();wait=[];startSync()}else msg=r.error||'Қате';showOnline()};
  if(b('#jn'))b('#jn').onclick=async()=>{msg='';const r=await call({action:'join',code:b('#cd').value.trim().toUpperCase()});if(r.code){roomCode=r.code;saveRoom();wait=[];startSync()}else msg=r.error||'Қате';showOnline()};
  if(b('#st'))b('#st').onclick=async()=>{msg='';const r=await call({action:'start',code:roomCode});if(r.error){msg=r.error;showOnline()}else sync()};
  if(b('#lv'))b('#lv').onclick=leaveRoom;
- if(b('#sh'))b('#sh').onclick=()=>{const u=location.origin+location.pathname+'?room='+roomCode,t='«24» ойынына қосылыңыз! Код: '+roomCode;if(navigator.share)navigator.share({title:'«24»',text:t,url:u}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(u);msg='Сілтеме көшірілді';showOnline()}};
+ if(b('#sh'))b('#sh').onclick=()=>{const u=location.origin+location.pathname+'?room='+roomCode,tx=(lang==='ru'?'Присоединяйтесь к игре «24»! Код: ':'«24» ойынына қосылыңыз! Код: ')+roomCode;if(navigator.share)navigator.share({title:'«24»',text:tx,url:u}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(u);msg=t.linkCopied;showOnline()}};
  if(usr&&roomCode)sync()}
-const RULES=[["Ойынның мақсаты", "«24» — 2–4 адам ойнайтын карта ойыны. Әр раундта карталарды жинап, ұпайды көп жинау керек. Ұпайы аз ойыншылар «айып» алады. Айыбы 25-ке жеткен ойыншы ойыннан шығады. Соңында қалған соңғы ойыншы жеңеді."], ["Карталар", "Ойында 24 карта бар: 4 масть (♠ Қарға, ♥ Жүрек, ♦ Бубна, ♣ Шыбық), әр мастьта 6 карта.\nҮлкендік реті: 9 < В (валет) < Д (дама) < К (король) < 10 < А (туз).\nКарта ұпайы: 9 = 0, В = 2, Д = 3, К = 4, 10 = 10, А = 11. Барлығы 120 ұпай."], ["Ойынның басы және козырь", "Әр ойыншыға 4 картадан таратылады, қалғаны колодада қалады. Козырь — ерекше күшті масть. Ол колоданың ортасындағы бір картадан анықталады. Сол картаны біреу колодадан тартқанда, келесі картаның масті жаңа козырь болады. Козырь бір-ақ рет ауысады."], ["Кім бірінші жүреді", "Қолында ең кіші козырь картасы бар ойыншы. Ешкімде козырь болмаса, бірінші ойыншы кездейсоқ таңдалады."], ["Жүріс", "Өз кезегінде 1–4 карта жүресіз, бәрі бір мастьтан болуы керек (мысалы ♠К және ♠10). Кемінде 1 карта жүру міндетті."], ["Кесу (жауап беру)", "Келесі ойыншы жүрілген әр картаны бөлек картамен «кеседі». 2 карта жүрілсе, 2 карта керек.\n1) Бір мастьтағы үлкенірек карта кеседі (♠Д картасы ♠9-ды кеседі).\n2) Козырь кез келген козырь емес картаны кеседі.\n3) Козырьды тек одан үлкен козырь кеседі.\n4) Басқа мастьтағы козырь емес карта кеспейді."], ["Кесе алмасаңыз", "Қолыңыздан сонша картаны «жабық» (беті төмен) қоясыз. Оны ешкім көрмейді. Кесе алсаңыз да, қаласаңыз, жабық қоюға болады."], ["Кім жинайды", "Біреу кессе, келесі ойыншы енді соның карталарын кесуге тырысады. Кім соңғы болып сәтті кессе, сол үстелдегі барлық карталарды (жабық карталарды да) жинайды. Ешкім кеспесе, бірінші жүрген ойыншы жинайды. Жинаған ойыншы келесі жүреді."], ["Карта алу және раундтың аяғы", "Әр айналымнан кейін колодадан карта алынады: қолда 4 карта болғанша. Колода бітсе, қолдағы карталарды ойнап бітіресіз. Барлық ойыншының қолы бос болғанда раунд аяқталады. Раунд бойы барлық ойыншыда карта саны бірдей."], ["Раундтың нәтижесі", "Әр ойыншының жинаған карталары барлығына көрсетіледі, ұпай есептеледі. Ең көп ұпайлы — жеңімпаз, ол айып алмайды. Қалғандары айып алады:\n2 ойыншы: 50 және одан көп — 2, 50-ден аз — 4.\n3 ойыншы: 40 және одан көп — 2, 40-тан аз — 4.\n4 ойыншы: 30 және одан көп — 2, 30-дан аз — 4.\nЕшбір карта жинамаса — 6 айып."], ["Сека", "Ең көп ұпайды бірнеше ойыншы бірдей жинаса, бұл — сека (мысалы 2 ойыншыда 60–60, 3 ойыншыда 45–45–30). Секада жеңімпаз жоқ, ең көп жинағандар айып алмайды. Қалғандарына кәдімгі айып жазылады, содан кейін олардан «келесі секаға қосыласыз ба?» деп сұралады. Келіскендер мен секадағы ойыншылар келесі раундты ойнайды, онда айып екі есе болады. Бас тартқан ойыншы сол раундты өткізеді және қосымша айып алмайды."], ["Төрт туз бонусы", "2-раундтан бастап, жеңімпаз төрт тузды (А) түгел жинаса, айыбынан 2 ұпай алынады (0-ден төмен түспейді)."], ["Ойыннан шығу және жеңіс", "Айып 25 немесе одан көп болса, ойыншы ойыннан шығады (24 болса, қалады). Бір ойыншы қалғанда ойын бітеді, сол жеңімпаз."], ["Қысқа мысал (3 ойыншы)", "Аяулым ♠К жүрді. Бота ♠10 арқылы кесті. Сәуле кесе алмады, сондықтан 1 картаны жабық қойды. Соңғы кескен Бота болғандықтан, үстелдегі 3 картаны (К, 10 және жабық карта) жинайды да, келесі жүреді."]];
-function showRules(){$.innerHTML='<button id="bk2">← Артқа</button><h2>Ойын ережесі</h2><div class="box rules">'+RULES.map(r=>'<h3>'+r[0]+'</h3><p>'+r[1].split('\n').join('<br>')+'</p>').join('')+'</div>';
+const RULES_KK=[["Ойынның мақсаты", "«24» — 2–4 адам ойнайтын карта ойыны. Әр раундта карталарды жинап, ұпайды көп жинау керек. Ұпайы аз ойыншылар «айып» алады. Айыбы 25-ке жеткен ойыншы ойыннан шығады. Соңында қалған соңғы ойыншы жеңеді."], ["Карталар", "Ойында 24 карта бар: 4 масть (♠ Қарға, ♥ Жүрек, ♦ Бубна, ♣ Шыбық), әр мастьта 6 карта.\nҮлкендік реті: 9 < В (валет) < Д (дама) < К (король) < 10 < А (туз).\nКарта ұпайы: 9 = 0, В = 2, Д = 3, К = 4, 10 = 10, А = 11. Барлығы 120 ұпай."], ["Ойынның басы және козырь", "Әр ойыншыға 4 картадан таратылады, қалғаны колодада қалады. Козырь — ерекше күшті масть. Ол колоданың ортасындағы бір картадан анықталады. Сол картаны біреу колодадан тартқанда, келесі картаның масті жаңа козырь болады. Козырь бір-ақ рет ауысады."], ["Кім бірінші жүреді", "Қолында ең кіші козырь картасы бар ойыншы. Ешкімде козырь болмаса, бірінші ойыншы кездейсоқ таңдалады."], ["Жүріс", "Өз кезегінде 1–4 карта жүресіз, бәрі бір мастьтан болуы керек (мысалы ♠К және ♠10). Кемінде 1 карта жүру міндетті."], ["Кесу (жауап беру)", "Келесі ойыншы жүрілген әр картаны бөлек картамен «кеседі». 2 карта жүрілсе, 2 карта керек.\n1) Бір мастьтағы үлкенірек карта кеседі (♠Д картасы ♠9-ды кеседі).\n2) Козырь кез келген козырь емес картаны кеседі.\n3) Козырьды тек одан үлкен козырь кеседі.\n4) Басқа мастьтағы козырь емес карта кеспейді."], ["Кесе алмасаңыз", "Қолыңыздан сонша картаны «жабық» (беті төмен) қоясыз. Оны ешкім көрмейді. Кесе алсаңыз да, қаласаңыз, жабық қоюға болады."], ["Кім жинайды", "Біреу кессе, келесі ойыншы енді соның карталарын кесуге тырысады. Кім соңғы болып сәтті кессе, сол үстелдегі барлық карталарды (жабық карталарды да) жинайды. Ешкім кеспесе, бірінші жүрген ойыншы жинайды. Жинаған ойыншы келесі жүреді."], ["Карта алу және раундтың аяғы", "Әр айналымнан кейін колодадан карта алынады: қолда 4 карта болғанша. Колода бітсе, қолдағы карталарды ойнап бітіресіз. Барлық ойыншының қолы бос болғанда раунд аяқталады. Раунд бойы барлық ойыншыда карта саны бірдей."], ["Раундтың нәтижесі", "Әр ойыншының жинаған карталары барлығына көрсетіледі, ұпай есептеледі. Ең көп ұпайлы — жеңімпаз, ол айып алмайды. Қалғандары айып алады:\n2 ойыншы: 50 және одан көп — 2, 50-ден аз — 4.\n3 ойыншы: 40 және одан көп — 2, 40-тан аз — 4.\n4 ойыншы: 30 және одан көп — 2, 30-дан аз — 4.\nЕшбір карта жинамаса — 6 айып."], ["Сека", "Ең көп ұпайды бірнеше ойыншы бірдей жинаса, бұл — сека (мысалы 2 ойыншыда 60–60, 3 ойыншыда 45–45–30). Секада жеңімпаз жоқ, ең көп жинағандар айып алмайды. Қалғандарына кәдімгі айып жазылады, содан кейін олардан «келесі секаға қосыласыз ба?» деп сұралады. Келіскендер мен секадағы ойыншылар келесі раундты ойнайды, онда айып екі есе болады. Бас тартқан ойыншы сол раундты өткізеді және қосымша айып алмайды."], ["Төрт туз бонусы", "2-раундтан бастап, жеңімпаз төрт тузды (А) түгел жинаса, айыбынан 2 ұпай алынады (0-ден төмен түспейді)."], ["Ойыннан шығу және жеңіс", "Айып 25 немесе одан көп болса, ойыншы ойыннан шығады (24 болса, қалады). Бір ойыншы қалғанда ойын бітеді, сол жеңімпаз."], ["Қысқа мысал (3 ойыншы)", "Аяулым ♠К жүрді. Бота ♠10 арқылы кесті. Сәуле кесе алмады, сондықтан 1 картаны жабық қойды. Соңғы кескен Бота болғандықтан, үстелдегі 3 картаны (К, 10 және жабық карта) жинайды да, келесі жүреді."]];
+const RULES_RU=[["Цель игры", "«24» — карточная игра для 2–4 игроков. В каждом раунде нужно набрать больше очков. Игроки с меньшим числом очков получают штраф. При штрафе 25 и выше игрок выбывает. Последний оставшийся побеждает в партии."], ["Карты и очки", "В колоде 24 карты: 4 масти (♠ Пики, ♥ Черви, ♦ Бубны, ♣ Трефы), по 6 карт.\nСтаршинство: 9 < В < Д < К < 10 < Т (туз).\nОчки: 9 = 0, В = 2, Д = 3, К = 4, 10 = 10, Т = 11 (всего 120 очков)."], ["Начало и козырь", "Каждому раздаётся по 4 карты, остальное — колода. В середине колоды (~40–60%) лежит маркер-карта. Когда её вытягивают, козырем становится масть следующей карты в колоде. Смена козыря происходит ровно один раз."], ["Первый ход", "Первым ходит игрок с самым младшим козырем на руках. Если козырей ни у кого нет — первый игрок выбирается случайно."], ["Ход", "В свой ход можно пойти с 1–4 карт одной масти (например, ♠К и ♠10). Минимум 1 карта обязательна."], ["Бой (ответ)", "Следующий игрок должен побить каждую карту на столе отдельной картой:\n1) Старшая карта той же масти (♠Д бьёт ♠9).\n2) Козырь бьёт любую некозырную карту.\n3) Козырь бьётся только более старшим козырем.\n4) Некозырная карта другой масти не бьёт."], ["Если нечем бить (втёмную)", "Выкладываете столько же карт рубашкой вверх — их никто не видит. Положить карты втёмную можно, даже если у вас есть чем побить."], ["Кто забирает взятку", "Если кто-то побил, следующий игрок пытается побить уже его карты. Все карты со стола (включая закрытые) забирает последний успешно побивший; если никто не побил — забирает ходивший. Он же ходит следующим."], ["Добор и конец раунда", "После взятки все по очереди добирают из колоды до 4 карт. Когда колода пуста, доигрывают карты с рук. Раунд завершается, когда у всех пусто. Число карт у всех игроков всегда одинаковое."], ["Подсчёт и штрафы", "Собранные карты открываются, считаются очки. Победитель раунда штраф не получает. Остальные получают:\n2 игрока: ≥50 очков → 2, <50 → 4.\n3 игрока: ≥40 → 2, <40 → 4.\n4 игрока: ≥30 → 2, <30 → 4.\nНе взял ни одной карты → 6 штрафа."], ["Сека", "Если максимум очков набрали 2 и более игроков (например, 60–60 или 45–45–30) — это сека. Победителя нет, лидеры без штрафа. Остальным записывается обычный штраф и их спрашивают, присоединяются ли к следующей секе. Согласившиеся играют раунд со штрафами ×2; отказавшиеся пропускают раунд без штрафа."], ["Бонус 4 туза", "Со 2-го раунда победитель раунда, собравший все 4 туза, снимает с себя 2 очка штрафа (не ниже 0)."], ["Выбывание и победа", "При штрафе 25 и выше игрок выбывает (24 — остаётся). Когда остаётся один игрок, он объявляется победителем."], ["Короткий пример (3 игрока)", "Алия походила ♠К. Бота побила ♠10. Сауле положила 1 карту втёмную. Так как последней побила Бота, она забирает все 3 карты со стола и ходит следующей."]];
+function showRules(){const rls=lang==='ru'?RULES_RU:RULES_KK;$.innerHTML=`<div class="top-nav"><button id="bk2">${T().backBtn}</button>${langH()}</div><h2>${T().ruleTitle}</h2><div class="box rules">`+rls.map(r=>'<h3>'+r[0]+'</h3><p>'+r[1].split('\n').join('<br>')+'</p>').join('')+'</div>';
+ $.querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>{lang=b.dataset.lg;try{localStorage.setItem('k24lang',lang)}catch(e){};showRules()});
  $.querySelector('#bk2').onclick=()=>{S?render():(mode==='online'?showOnline():setup())}}
 initOnline();
 render()}
