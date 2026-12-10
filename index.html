@@ -476,7 +476,7 @@ const isIos=()=>/iphone|ipad|ipod/i.test(navigator.userAgent);
 const installH=()=>standalone()?'':dip?`<div class="box inst"><span>${T().inst}</span><button id="inst">${T().instBtn}</button></div>`:isIos()?`<div class="box inst"><span>${T().iosInst}</span></div>`:'';
 const ON={};
 const tin=()=>S.trumpIn!==undefined?S.trumpIn:(S.trumpId?S.deck.findIndex(c=>c.id===S.trumpId)+1:0);
-let S=null,sel=new Set(),msg='',shown=-1,pairs={},holding=null,anim='',prevDeck=0,setupN=2,localCfg=false,prevTin=0,prevTrump='',trumpBanner='',prevTblLen=0,prevHandIds=new Set(),prevWon=[];
+let S=null,sel=new Set(),msg='',shown=-1,pairs={},holding=null,anim='',prevDeck=0,setupN=2,localCfg=false,prevTin=0,prevTrump='',trumpBanner='',prevTblLen=0,prevHandIds=new Set(),prevWon=[],busy=false;
 let profOpen=false,chatOpen=false,chatMsgs=[],chatLastId=0,chatUnread=0,chatReady=false,chatToast='',toastT=null;
 const P=(()=>{try{return JSON.parse(localStorage.getItem('k24p'))}catch(e){}})()||[0,1,2,3].map(i=>({name:'Ойыншы '+(i+1),av:''}));
 const saveP=()=>{try{localStorage.setItem('k24p',JSON.stringify(P))}catch(e){}};
@@ -510,12 +510,16 @@ const profBtnH=()=>`<button type="button" class="prof-pill" id="prof-btn">${usr?
 const chatBtnH=()=>`<button type="button" class="chat-btn" id="ch-btn" title="${T().chatTitle}">${CHAT_ICO}<span class="badge" id="chat-b">${chatUnread||''}</span></button>`;
 
 function assign(id,tid){const c=S.players[actor(S)].hand.find(x=>x.id===id),t=S.T.target.find(x=>x.id===tid);
+ if(!c||!t)return;
  if(!canCutCard(c,t,S.trumpSuit))msg=T().cantBeat(rk(c)+SUITS[c.s],rk(t)+SUITS[t.s]);else{for(const k in pairs)if(pairs[k]===id)delete pairs[k];pairs[tid]=id;sel.delete(id);holding=null;msg='';vibe(12)}render()}
-function startDrag(ev,id,el){ev.preventDefault();let mv=0;const g=el.cloneNode(true);g.style.cssText='position:fixed;pointer-events:none;z-index:20;opacity:.9';document.body.appendChild(g);
- const m=e=>{mv++;g.style.left=e.clientX-23+'px';g.style.top=e.clientY-33+'px'};m(ev);mv=0;
- const up=e=>{removeEventListener('pointermove',m);removeEventListener('pointerup',up);g.remove();const t=document.elementFromPoint(e.clientX,e.clientY),tg=t&&t.closest('.tg');
-  if(tg&&mv>2)assign(id,tg.dataset.id);else{sel.has(id)?sel.delete(id):sel.add(id);holding=sel.has(id)?id:null;render()}};
- addEventListener('pointermove',m);addEventListener('pointerup',up)}
+function startDrag(ev,id,el){ev.preventDefault();document.querySelectorAll('.drag-g').forEach(x=>x.remove());let mv=0;
+ const g=el.cloneNode(true);g.classList.add('drag-g');g.style.cssText='position:fixed;pointer-events:none;z-index:20;opacity:.9';document.body.appendChild(g);
+ const m=e=>{mv++;g.style.left=e.clientX-26+'px';g.style.top=e.clientY-38+'px'};m(ev);mv=0;
+ const up=e=>{removeEventListener('pointermove',m);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);g.remove();
+  if(e.type==='pointercancel')return;
+  const t=document.elementFromPoint(e.clientX,e.clientY),tg=t&&(t.closest('.tgw')||t.closest('.tg'));
+  if(tg&&mv>2)assign(id,tg.dataset.tid||tg.dataset.id);else{sel.has(id)?sel.delete(id):sel.add(id);holding=sel.has(id)?id:null;render()}};
+ addEventListener('pointermove',m);addEventListener('pointerup',up);addEventListener('pointercancel',up)}
 const $=document.getElementById('app'),OV=document.getElementById('ovl');
 const cardH=(c,x='')=>`<div class="c ${isRed(c)?'r':''} ${x}" data-id="${c.id}"><span class="k">${rk(c)}<i>${SUITS[c.s]}</i></span><span class="m">${SUITS[c.s]}</span></div>`;
 function resetAnim(){prevTblLen=0;prevHandIds=new Set();prevWon=[]}
@@ -562,7 +566,7 @@ function updateChatBadge(){const el=document.getElementById('chat-b');if(el)el.t
 function openChat(){chatOpen=true;chatUnread=0;chatToast='';updateChatBadge();renderOvl();setTimeout(()=>{const i=document.getElementById('ch-in');if(i)i.focus()},40)}
 async function sendChat(){const inp=document.getElementById('ch-in');if(!inp)return;const txt=inp.value.trim();if(!txt)return;inp.value='';const r=await call({action:'chat',code:roomCode,text:txt});if(r.error)showToast(trMsg(r.error));else await syncChat()}
 
-function setup(){const t=T();
+function setup(){const t=T();busy=false;
  if(!localCfg){
   $.innerHTML=`${installH()}
   <div class="top-nav">${profBtnH()}<span></span></div>
@@ -608,7 +612,7 @@ function setup(){const t=T();
   S=newGame(n,P.slice(0,n).map((p,i)=>pName(p,i)||((lang==='ru'?'Игрок ':'Ойыншы ')+(i+1))),Math.random,P.slice(0,n),0);sel.clear();pairs={};holding=null;msg='';shown=-1;anim='sh';prevDeck=S.deck.length;prevTin=tin();prevTrump=S.trumpSuit;trumpBanner='';resetAnim();render()}}
 const testH=r=>`<div class="box"><b>${T().testsHdr}: ${r.filter(x=>x.ok).length}/${r.length}</b><br>${r.map(x=>`<span class="${x.ok?'':'red'}">${x.ok?'✓':'✗'} ${x.i}. ${x.n} ${x.e}</span>`).join('<br>')}</div>`;
 
-function render(){if(!S)return setup();trackProgress();const t=T(),a=actor(S),TR=S.T,mine=ON.me===undefined||a===ON.me;if(ON.me!==undefined)shown=mine?a:-2;if(anim!=='sh'&&S.deck.length<prevDeck)anim='dw';prevDeck=S.deck.length;
+function render(){document.querySelectorAll('.drag-g').forEach(x=>x.remove());if(!S)return setup();trackProgress();const t=T(),a=actor(S),TR=S.T,mine=ON.me===undefined||a===ON.me;if(ON.me!==undefined)shown=mine?a:-2;if(anim!=='sh'&&S.deck.length<prevDeck)anim='dw';prevDeck=S.deck.length;
  let flip=false;
  if(prevTin>0&&tin()===0){flip=true;trumpBanner=prevTrump!==S.trumpSuit?t.tChg(S.trumpSuit):t.tSame(S.trumpSuit);vibe([20,40,20])}
  prevTin=tin();prevTrump=S.trumpSuit;
@@ -618,6 +622,7 @@ function render(){if(!S)return setup();trackProgress();const t=T(),a=actor(S),TR
  const newTbl=S.table.length>prevTblLen?S.table.length-1:-1;
  const wonPop=S.players.map((p,i)=>prevWon[i]!==undefined&&p.won.length>prevWon[i]);
  if(wonPop.some(Boolean))vibe(25);
+ const dis=busy?'disabled':'';
  let h=`<div class="bar box"><span><b>Р${S.round}</b></span><span class="tr">${t.trump}: <span class="${S.trumpSuit==='H'||S.trumpSuit==='D'?'red':''}">${SUITS[S.trumpSuit]} ${sName(S.trumpSuit)}</span></span><span>${t.deck}: ${S.deck.length}${tin()?` (${tin()})`:` · ${t.changed}`}</span>${S.doublePending?'<span class="red">×2</span>':''}<span class="pi">${ON.me!==undefined?chatBtnH():''}<button id="rs">${ON.me!==undefined?t.leave:t.end}</button></span></div>
 ${trumpBanner?`<div class="tban" id="tb">${trumpBanner} ✕</div>`:''}
 <div class="pl">${S.players.map((p,i)=>`<div class="pi ${i===a?'on':''} ${p.out?'out':''}"><div class="pi-h">${avH(p)}<div class="pile ${wonPop[i]?'pop':''}" title="${t.pileTitle}">${p.won.length?`<i></i><i></i><i></i><span>${p.won.length}</span>`:''}</div></div><div class="pi-n"><b>${i===a?'▶ ':''}${esc(p.name)}</b></div><div class="pi-s">${t.hand}: ${p.hand.length} · ${t.pen}: ${p.pen}${p.out?' · '+t.out:''}${p.sit?' · '+t.sit:''}</div></div>`).join('')}</div>
@@ -625,11 +630,11 @@ ${trumpBanner?`<div class="tban" id="tb">${trumpBanner} ✕</div>`:''}
 <div class="box tbl">${visibleTable(S).map((tb,ti)=>`<div class="t tbl-row ${ti===newTbl?'new':''}"><span>${esc(S.players[tb.p].name)} ${tb.kind==='lead'?t.lead:tb.kind==='cover'?t.cover:t.down}:</span>${tb.kind==='down'?[...Array(tb.n)].map(()=>'<div class="c b"></div>').join(''):tb.cards.map(c=>cardH(c)).join('')}</div>`).join('')||`<span style="color:var(--mut);font-size:13px">${t.emptyTbl}</span>`}</div>`;
  if(S.phase==='lead'||S.phase==='respond'){const p=S.players[viewIdx];
   if(ON.me===undefined&&shown!==a)h+=`<div id="cur"><div>${t.passDev}<br><b>${esc(p.name)}</b></div><button id="show">${t.showCards}</button></div>`;
-  h+=`<div class="box"><div style="font-size:13px">${mine?`<b>${esc(p.name)}</b> — ${S.phase==='lead'?t.yourLead(maxLead(S,a)):t.yourCut(TR.target.length)}`:t.waitTurn(esc(S.players[a].name))}</div>${S.phase==='respond'?`<div class="t" style="margin-top:6px">${TR.target.map(c=>{const pc=p.hand.find(x=>x.id===pairs[c.id]);return `<div class="tgw">${cardH(c,'tg')}${pc?cardH(pc,'ov pop'):''}</div>`}).join('')}</div>`:''}
+  h+=`<div class="box"><div style="font-size:13px">${mine?`<b>${esc(p.name)}</b> — ${S.phase==='lead'?t.yourLead(maxLead(S,a)):t.yourCut(TR.target.length)}`:t.waitTurn(esc(S.players[a].name))}</div>${S.phase==='respond'?`<div class="t" style="margin-top:6px">${TR.target.map(c=>{const pc=p.hand.find(x=>x.id===pairs[c.id]);return `<div class="tgw" data-tid="${c.id}">${cardH(c,'tg')}${pc?cardH(pc,'ov pop'):''}</div>`}).join('')}</div>`:''}
   <div class="t hd">${(shown===a||ON.me!==undefined)?p.hand.filter(c=>!Object.values(pairs).includes(c.id)).map((c,idx)=>cardH(c,(sel.has(c.id)?'s ':'')+(prevHandIds.has(c.id)?'':'new'))).join(''):''}</div>
-  ${!mine?'':S.phase==='lead'?`<button id="play" style="width:100%">${t.play}</button>`:`<div class="util-row"><button id="cut">${t.cut}</button><button id="down">${t.putDown}</button></div>`}<div id="msg">${trMsg(msg)}</div></div>`}
- else if(S.phase==='sekaAsk'){const d=S.pending,q=d.list[d.i];h+=`<div class="box res-box"><b>СЕКА!</b><p style="font-size:14px;margin:6px 0"><b>${esc(S.players[q].name)}</b>, ${t.sekaQ}<br><small style="color:var(--mut)">${t.sekaSub}</small></p>${ON.me===undefined||q===ON.me?`<div class="util-row"><button id="yes">${t.join}</button><button id="no">${t.no}</button></div>`:`<i>${t.waitAns}</i>`}</div>`}
- else{const res=S.phase==='gameEnd';if(res)vibe([30,50,30]);h+=`<div class="box ${res?'res-win':'res-box'}"><b>${res?t.gameEnd+esc(S.champ.name):t.roundEnd}</b><table><tr><th>${t.thPl}</th><th>${t.thPts}</th><th>${t.thPen}</th><th>${t.thTot}</th><th>${t.thWin}</th></tr>${S.players.map(p=>`<tr><td>${esc(p.name)}${p.out?' ('+t.out+')':''}</td><td>${p.played?p.roundPts:'—'}</td><td>${p.played?p.roundPen:'—'}${p.bonus?' '+t.acesBonus:''}</td><td>${p.pen}</td><td>${p.wins}</td></tr>`).join('')}</table>${S.players.filter(p=>p.played).map(p=>`<div style="margin-top:8px;font-size:13px"><b>${esc(p.name)}</b>: ${t.cardsCnt(p.won.length,p.won.reduce((a,c)=>a+pts(c),0))}<div class="row" style="margin-top:4px">${p.won.slice().sort((x,y)=>x.s.localeCompare(y.s)||x.r-y.r).map(c=>cardH(c)).join('')||'—'}</div></div>`).join('')}<br>${res?'':`<button id="nx" style="width:100%">${t.nextR}</button>`}</div>`}
+  ${!mine?'':S.phase==='lead'?`<button id="play" ${dis} style="width:100%">${t.play}</button>`:`<div class="util-row"><button id="cut" ${dis}>${t.cut}</button><button id="down" ${dis}>${t.putDown}</button></div>`}<div id="msg">${trMsg(msg)}</div></div>`}
+ else if(S.phase==='sekaAsk'){const d=S.pending,q=d.list[d.i];h+=`<div class="box res-box"><b>СЕКА!</b><p style="font-size:14px;margin:6px 0"><b>${esc(S.players[q].name)}</b>, ${t.sekaQ}<br><small style="color:var(--mut)">${t.sekaSub}</small></p>${ON.me===undefined||q===ON.me?`<div class="util-row"><button id="yes" ${dis}>${t.join}</button><button id="no" ${dis}>${t.no}</button></div>`:`<i>${t.waitAns}</i>`}</div>`}
+ else{const res=S.phase==='gameEnd';if(res)vibe([30,50,30]);h+=`<div class="box ${res?'res-win':'res-box'}"><b>${res?t.gameEnd+esc(S.champ.name):t.roundEnd}</b><table><tr><th>${t.thPl}</th><th>${t.thPts}</th><th>${t.thPen}</th><th>${t.thTot}</th><th>${t.thWin}</th></tr>${S.players.map(p=>`<tr><td>${esc(p.name)}${p.out?' ('+t.out+')':''}</td><td>${p.played?p.roundPts:'—'}</td><td>${p.played?p.roundPen:'—'}${p.bonus?' '+t.acesBonus:''}</td><td>${p.pen}</td><td>${p.wins}</td></tr>`).join('')}</table>${S.players.filter(p=>p.played).map(p=>`<div style="margin-top:8px;font-size:13px"><b>${esc(p.name)}</b>: ${t.cardsCnt(p.won.length,p.won.reduce((a,c)=>a+pts(c),0))}<div class="row" style="margin-top:4px">${p.won.slice().sort((x,y)=>x.s.localeCompare(y.s)||x.r-y.r).map(c=>cardH(c)).join('')||'—'}</div></div>`).join('')}<br>${res?'':`<button id="nx" ${dis} style="width:100%">${t.nextR}</button>`}</div>`}
  h+=`<details class="log-det"><summary>${t.logHdr} (${S.log.length})</summary><div id="log">${S.log.map(x=>'<div>'+esc(trLog(x))+'</div>').join('')}</div></details>`;$.innerHTML=h;
  prevTblLen=S.table.length;prevWon=S.players.map(p=>p.won.length);if(shown===a||ON.me!==undefined)prevHandIds=new Set(curHand.map(c=>c.id));
  $.querySelectorAll('.hd .c.new').forEach((el,i)=>{el.style.animationDelay=(i*0.04)+'s'});
@@ -638,7 +643,7 @@ ${trumpBanner?`<div class="tban" id="tb">${trumpBanner} ✕</div>`:''}
  if(b('#ch-btn'))b('#ch-btn').onclick=openChat;
  if(b('#tb'))b('#tb').onclick=()=>{trumpBanner='';render()};
  if(b('#show'))b('#show').onclick=()=>{shown=a;msg='';prevHandIds=new Set();render()};
- if(shown===a)$.querySelectorAll('.hd .c').forEach(e=>{if(S.phase==='respond')e.onpointerdown=ev=>startDrag(ev,e.dataset.id,e);else e.onclick=()=>{const id=e.dataset.id;sel.has(id)?sel.delete(id):sel.add(id);vibe(8);render()}});
+ if(shown===a&&!busy)$.querySelectorAll('.hd .c').forEach(e=>{if(S.phase==='respond')e.onpointerdown=ev=>startDrag(ev,e.dataset.id,e);else e.onclick=()=>{const id=e.dataset.id;sel.has(id)?sel.delete(id):sel.add(id);vibe(8);render()}});
  $.querySelectorAll('.tg').forEach(e=>e.onclick=()=>{if(holding)assign(holding,e.dataset.id)});
  $.querySelectorAll('.ov').forEach(e=>e.onclick=()=>{for(const k in pairs)if(pairs[k]===e.dataset.id)delete pairs[k];render()});anim='';
  const go=f=>()=>{if(ON.me!==undefined){const i0=f===coverCards?S.T.target.map(c=>pairs[c.id]):[...sel];if(i0.includes(undefined)){msg=t.needAll;return render()}vibe(15);return onAct(f===playCards?'play':f===coverCards?'cover':'putdown',i0)}
@@ -658,7 +663,7 @@ const saveRoom=()=>{try{roomCode?localStorage.setItem('k24room',roomCode):localS
 const resetChat=()=>{chatMsgs=[];chatLastId=0;chatUnread=0;chatReady=false;chatOpen=false;chatToast=''};
 async function call(b){try{const r=await sb.functions.invoke('game',{body:{nick:myNick(),...b}});if(r.error)return{error:'Байланыс қатесі. Қайталаңыз.'};return r.data||{error:'Бос жауап'}}catch(e){return{error:'Байланыс қатесі'}}}
 async function initOnline(){if(!cfgOk())return;sb=supabase.createClient(K24.url,K24.key);const r=await sb.auth.getSession();usr=r.data.session?r.data.session.user:null;
- sb.auth.onAuthStateChange((ev,ses)=>{usr=ses?ses.user:null;if(profOpen)renderOvl();if(mode==='online')boot();else if(!S)setup()});
+ sb.auth.onAuthStateChange((ev,ses)=>{const prev=usr&&usr.id,u=ses?ses.user:null;usr=u;if(profOpen)renderOvl();if((u&&u.id)!==prev){if(mode==='online')boot();else if(!S)setup()}});
  const L=location.hash.includes('access_token')||location.search.includes('code=');
  if(pendingRoom||L||localStorage.getItem('k24mode')==='online'){mode='online';boot()}
  else if(usr&&!S)setup()}
@@ -687,10 +692,12 @@ async function sync(){if(!sb||!usr||!roomCode||mode!=='online')return;
  if(q.error||!pl)return;
  if(!pl.length){roomCode=null;saveRoom();stopSync();resetChat();S=null;ON.me=undefined;view=null;renderOvl();showOnline();return}
  if(JSON.stringify(pl)!==JSON.stringify(wait)){wait=pl;if(!S)showOnline()}}
-function enterGame(){const same=S&&S.round===view.round;if(!same){prevTin=0;prevTrump='';trumpBanner='';resetAnim()}S=view;ON.me=view.me;sel.clear();pairs={};holding=null;shown=view.me;prevDeck=S.deck.length;anim='';render()}
-async function onAct(kind,ids,join){msg='';const r=await call({action:kind,code:roomCode,ids,join});if(r.error)msg=r.error;else{sel.clear();pairs={};holding=null}render();sync()}
-async function leaveRoom(){stopSync();await call({action:'leave',code:roomCode});roomCode=null;saveRoom();resetChat();renderOvl();view=null;S=null;ON.me=undefined;wait=[];msg='';resetAnim();startSync();showOnline()}
-function showOnline(){mode='online';try{localStorage.setItem('k24mode','online')}catch(e){}S=null;ON.me=undefined;const t=T();
+function enterGame(){const same=S&&S.round===view.round;if(!same){prevTin=0;prevTrump='';trumpBanner='';resetAnim()}busy=false;S=view;ON.me=view.me;sel.clear();pairs={};holding=null;shown=view.me;prevDeck=S.deck.length;anim='';render()}
+async function onAct(kind,ids,join){if(busy)return;busy=true;msg='';render();
+ const r=await call({action:kind,code:roomCode,ids,join});busy=false;
+ if(r.error){msg=r.error;render()}else{sel.clear();pairs={};holding=null;await sync();render()}}
+async function leaveRoom(){stopSync();busy=false;await call({action:'leave',code:roomCode});roomCode=null;saveRoom();resetChat();renderOvl();view=null;S=null;ON.me=undefined;wait=[];msg='';resetAnim();startSync();showOnline()}
+function showOnline(){mode='online';busy=false;try{localStorage.setItem('k24mode','online')}catch(e){}S=null;ON.me=undefined;const t=T();
  const isHost=wait[0]&&usr&&wait[0].user_id===usr.id;let h=installH()+`<div class="top-nav"><button id="bk">${t.back}</button><div class="pi">${roomCode&&usr?chatBtnH():''}<button id="rl2">${t.rules}</button>${profBtnH()}</div></div><h2>${t.onlTitle}</h2>`;
  if(!cfgOk())h+=`<div class="box">${t.notCfg}</div>`;
  else if(!usr)h+=`<div class="box"><button id="g" style="width:100%">${t.gLogin}</button><div class="t" style="margin-top:10px"><input id="em" type="email" placeholder="Email"><button id="ml">${t.sendLink}</button></div><div class="t"><input id="gn" placeholder="${t.nick}" maxlength="14" value="${nick0()||''}"><button id="gs">${t.guest}</button></div><div id="msg">${esc(trMsg(msg))}</div></div>`;
