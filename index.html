@@ -8,7 +8,8 @@
 :root{
   --bg:#000000;--panel:#1c1c1e;--panel2:#2c2c2e;--line:rgba(255,255,255,.1);
   --txt:#ffffff;--mut:#8e8e93;--acc:#0a84ff;--acc2:#30d158;--gold:#ffd60a;--red:#ff453a;
-  --cw:clamp(52px,16.5vw,74px);--ch:calc(var(--cw)*1.45)
+  --cw:clamp(48px,15.5vw,70px);--ch:calc(var(--cw)*1.44);
+  --tcw:clamp(36px,11vw,50px);--tch:calc(var(--tcw)*1.42)
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:#000;-webkit-text-size-adjust:100%}
@@ -17,77 +18,83 @@ body{
   background:radial-gradient(120% 45% at 50% 0%,#0c2b1e 0%,#000000 68%) fixed;
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,sans-serif;
   -webkit-font-smoothing:antialiased;overscroll-behavior:none;touch-action:manipulation;
-  min-height:100vh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)
+  min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)
 }
-#app{max-width:540px;margin:auto;padding:12px 16px 28px}
-@media(min-width:700px){#app{padding:24px 16px 36px}}
-h2{margin:8px 0 12px;font-weight:700;letter-spacing:-.4px;font-size:26px}
-.box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0}
-.bar,.pl,.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.bar{font-size:13px;justify-content:space-between;padding:10px 14px}
-.t{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+#app{max-width:540px;margin:auto;padding:8px 14px 16px}
+@media(min-width:700px){#app{padding:20px 16px 30px}}
+h2{margin:6px 0 10px;font-weight:700;letter-spacing:-.4px;font-size:24px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin:6px 0}
+.bar,.pl,.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bar{font-size:12px;justify-content:space-between;padding:7px 10px}
+.t{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}
 
 /* iOS Басты экран */
-.hero{text-align:center;padding:14px 0 6px}
+.hero{text-align:center;padding:8px 0 4px}
 .app-icon{
-  width:68px;height:68px;margin:0 auto 10px;border-radius:18px;
+  width:60px;height:60px;margin:0 auto 8px;border-radius:16px;
   background:linear-gradient(160deg,#1c3b2b 0%,#0d1f17 100%);
   border:1px solid rgba(255,255,255,.16);
-  box-shadow:0 10px 26px rgba(0,0,0,.55);
+  box-shadow:0 8px 22px rgba(0,0,0,.55);
   display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1
 }
-.app-icon span{font-size:26px;color:#fff}
-.app-icon b{font-size:13px;color:var(--gold);letter-spacing:1px;margin-top:2px}
-.hero h1{margin:0;font-size:30px;font-weight:700;letter-spacing:-.6px}
-.hero p{margin:4px 0 0;font-size:14px;color:var(--mut)}
+.app-icon span{font-size:24px;color:#fff}
+.app-icon b{font-size:12px;color:var(--gold);letter-spacing:1px;margin-top:2px}
+.hero h1{margin:0;font-size:27px;font-weight:700;letter-spacing:-.6px}
+.hero p{margin:3px 0 0;font-size:13px;color:var(--mut)}
 
-.sec-lbl{font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.4px;text-transform:uppercase;margin:16px 4px 6px}
+.sec-lbl{font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.4px;text-transform:uppercase;margin:12px 4px 5px}
 .ios-group{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.ios-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;min-height:52px}
+.ios-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;min-height:48px}
 .ios-row+.ios-row{border-top:1px solid var(--line)}
 .ios-row label{font-size:15px;font-weight:500;flex:none}
-.ios-foot{font-size:12px;color:var(--mut);margin:6px 6px 0;line-height:1.4}
+.ios-foot{font-size:12px;color:var(--mut);margin:5px 6px 0;line-height:1.35}
 
 .seg{display:flex;background:var(--panel2);padding:3px;border-radius:10px;gap:2px;flex:1;max-width:240px}
-.seg button{flex:1;min-height:32px;padding:5px 4px;border-radius:8px;background:transparent;color:var(--txt);font-size:13px;font-weight:500;border:0}
+.seg button{flex:1;min-height:32px;padding:4px;border-radius:8px;background:transparent;color:var(--txt);font-size:13px;font-weight:500;border:0}
 .seg button.on{background:#636366;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 
-.slot-inp{flex:1;min-width:0;background:transparent;border:0;color:var(--txt);font-size:16px;font-weight:500;padding:6px 4px;outline:none}
+.slot-inp{flex:1;min-width:0;background:transparent;border:0;color:var(--txt);font-size:16px;font-weight:500;padding:4px;outline:none}
 .coin-pill{display:inline-flex;align-items:center;gap:4px;background:rgba(255,214,10,.12);color:var(--gold);padding:4px 9px;border-radius:999px;font-size:13px;font-weight:600;flex:none}
-.coin-ico{width:14px;height:14px;flex:none}
+.coin-ico{width:13px;height:13px;flex:none;vertical-align:-2px}
 
-button{background:var(--acc);color:#fff;border:0;border-radius:14px;padding:12px 18px;font-size:16px;font-weight:600;min-height:48px;cursor:pointer;font-family:inherit;transition:opacity .15s,transform .1s}
+button{background:var(--acc);color:#fff;border:0;border-radius:13px;padding:10px 16px;font-size:15px;font-weight:600;min-height:44px;cursor:pointer;font-family:inherit;transition:opacity .15s,transform .1s}
 button:active{transform:scale(.98);opacity:.88}
 button:disabled{opacity:.35;transform:none}
-.btn-stack{display:flex;flex-direction:column;gap:10px;margin-top:16px}
-.btn-primary{width:100%;min-height:52px;font-size:17px;background:var(--acc);color:#fff;box-shadow:0 6px 20px rgba(10,132,255,.28)}
-.btn-online{width:100%;min-height:50px;font-size:16px;background:rgba(48,209,88,.15);color:var(--acc2);border:1px solid rgba(48,209,88,.32)}
-.util-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn-sec{background:var(--panel);color:var(--acc);border:1px solid var(--line);font-weight:500;font-size:15px}
-#rs,#bk,#so,#lv,#bk2,#rl2{background:var(--panel2);color:var(--txt);border:0;border-radius:12px;font-weight:500;min-height:36px;padding:7px 12px;font-size:13px}
+.btn-stack{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.btn-primary{width:100%;min-height:48px;font-size:16px;background:var(--acc);color:#fff;box-shadow:0 6px 20px rgba(10,132,255,.28)}
+.btn-online{width:100%;min-height:46px;font-size:16px;background:rgba(48,209,88,.15);color:var(--acc2);border:1px solid rgba(48,209,88,.32)}
+.util-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn-sec{background:var(--panel);color:var(--acc);border:1px solid var(--line);font-weight:500;font-size:14px}
+#rs,#bk,#so,#lv,#bk2,#rl2{background:var(--panel2);color:var(--txt);border:0;border-radius:10px;font-weight:500;min-height:28px;padding:4px 10px;font-size:12px}
 #down,#no{background:var(--panel2);color:var(--txt)}
-input,select{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:16px;min-height:40px;font-family:inherit}
+input,select{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:16px;min-height:38px;font-family:inherit}
 .t input{flex:1;min-width:0}
 
-/* Аватар және ойыншылар */
-.av{width:38px;height:38px;border-radius:50%;object-fit:cover;background:var(--panel2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;color:var(--acc);flex:none}
+/* Аватар және ойыншылар (ықшам) */
+.av{width:34px;height:34px;border-radius:50%;object-fit:cover;background:var(--panel2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:var(--acc);flex:none}
 .avw{cursor:pointer}
 .pi{display:flex;gap:8px;align-items:center}
-.pl{display:flex;gap:6px}
-.pl>div{flex:1 1 0;min-width:0;flex-direction:column;text-align:center;font-size:11px;padding:8px 4px;line-height:1.35;justify-content:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.pl{display:flex;gap:5px;flex-wrap:nowrap}
+.pl>div{flex:1 1 0;min-width:0;flex-direction:column;text-align:center;font-size:11px;padding:5px 4px;line-height:1.25;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
 .pl .on{border-color:var(--acc);box-shadow:0 0 0 2px rgba(10,132,255,.28)}
 .pl .out{opacity:.4}
+.pi-h{display:flex;align-items:center;justify-content:center;gap:6px;width:100%}
+.pl .av{width:24px;height:24px;font-size:11px}
+.pi-n{width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}
+.pi-s{color:var(--mut);font-size:10px;white-space:nowrap}
+.pi-c{color:var(--gold);font-size:10px;font-weight:600}
 
-/* Үстел және колода */
-.mid{display:flex;gap:28px;align-items:center;justify-content:center;padding:16px;background:radial-gradient(90% 120% at 50% 0%,#123d2a 0%,#091f16 80%);border:1px solid rgba(48,209,88,.2);box-shadow:inset 0 0 36px rgba(0,0,0,.45)}
-.dk{position:relative;width:52px;height:74px}
-.tc{text-align:center;font-size:13px;color:#b8e6cc}.tc b{font-size:32px;display:block;margin-top:2px}
-.pile{position:relative;width:34px;height:46px;margin:6px auto 0;flex:none}.pile:empty{display:none}
-.pile i,.dk i{position:absolute;inset:0;border-radius:6px;border:2px solid #fbfbfd;background:repeating-linear-gradient(45deg,#1d3557,#1d3557 4px,#2b4c7e 4px,#2b4c7e 8px)}
-.pile i:nth-child(2),.dk i:nth-child(2){transform:translate(2px,-2px)}.pile i:nth-child(3),.dk i:nth-child(3){transform:translate(4px,-4px)}
-.pile span,.dk span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;text-shadow:0 1px 4px #000;z-index:2}
+/* Үстел және колода (ықшам) */
+.mid{display:flex;gap:22px;align-items:center;justify-content:center;padding:8px 14px;background:radial-gradient(90% 120% at 50% 0%,#123d2a 0%,#091f16 80%);border:1px solid rgba(48,209,88,.2);box-shadow:inset 0 0 28px rgba(0,0,0,.45)}
+.dk{position:relative;width:36px;height:50px}
+.tc{text-align:center;font-size:12px;color:#b8e6cc;display:flex;align-items:center;gap:8px}.tc b{font-size:24px;line-height:1}
+.pile{position:relative;width:18px;height:24px;flex:none}.pile:empty{display:none}
+.pile i,.dk i{position:absolute;inset:0;border-radius:5px;border:1.5px solid #fbfbfd;background:repeating-linear-gradient(45deg,#1d3557,#1d3557 4px,#2b4c7e 4px,#2b4c7e 8px)}
+.pile i:nth-child(2),.dk i:nth-child(2){transform:translate(1.5px,-1.5px)}.pile i:nth-child(3),.dk i:nth-child(3){transform:translate(3px,-3px)}
+.pile span,.dk span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;text-shadow:0 1px 4px #000;z-index:2}
+.dk span{font-size:14px}
 @keyframes sh{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg) translateX(-8px)}75%{transform:rotate(10deg) translateX(8px)}}.dk.sh{animation:sh .6s 3}
-@keyframes fl{from{transform:translate(0,0);opacity:1}to{transform:translate(0,110px) scale(.7);opacity:0}}.dk i.fl{animation:fl .6s forwards;z-index:3}
+@keyframes fl{from{transform:translate(0,0);opacity:1}to{transform:translate(0,80px) scale(.7);opacity:0}}.dk i.fl{animation:fl .6s forwards;z-index:3}
 
 /* Карталар */
 .c{width:var(--cw);height:var(--ch);display:block;position:relative;background:#fbfbfd;color:#111827;border:0;border-radius:calc(var(--cw)*.14);box-shadow:0 0 0 1px rgba(0,0,0,.1),0 4px 10px rgba(0,0,0,.42);font-weight:600;flex:none;cursor:pointer;user-select:none}
@@ -96,24 +103,35 @@ input,select{background:var(--panel2);color:var(--txt);border:1px solid var(--li
 .c .k i{display:block;font-style:normal;font-size:.85em}
 .c .m{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:calc(var(--cw)*.62);padding:calc(var(--cw)*.16) 0 0 calc(var(--cw)*.12);opacity:.95}
 .c.b{background:repeating-linear-gradient(45deg,#1d3557,#1d3557 5px,#2b4c7e 5px,#2b4c7e 10px);box-shadow:0 0 0 2px #fbfbfd,0 3px 8px rgba(0,0,0,.4);cursor:default}
-.c.s{transform:translateY(-16px);box-shadow:0 0 0 2.5px var(--acc),0 10px 20px rgba(0,0,0,.5)}
-.tgw{position:relative;width:var(--cw);height:var(--ch);margin-right:16px;margin-bottom:12px}
-.tg{outline:2px dashed var(--acc2);outline-offset:3px}
-.ov{position:absolute;left:calc(var(--cw)*.3);top:calc(var(--cw)*.35);z-index:2;box-shadow:0 4px 12px rgba(0,0,0,.55)}
-.hd{flex-wrap:nowrap;justify-content:center;padding-left:calc(var(--cw)*.1);gap:0;margin-top:34px;margin-bottom:8px}
+.c.s{transform:translateY(-14px);box-shadow:0 0 0 2.5px var(--acc),0 10px 20px rgba(0,0,0,.5)}
+
+/* Үстел мен кесу карталары (ықшам биіктік) */
+.tbl .c,.tgw .c{width:var(--tcw);height:var(--tch);border-radius:calc(var(--tcw)*.14)}
+.tbl .c .k,.tgw .c .k{left:calc(var(--tcw)*.1);top:calc(var(--tcw)*.06);font-size:calc(var(--tcw)*.3)}
+.tbl .c .m,.tgw .c .m{font-size:calc(var(--tcw)*.6);padding:calc(var(--tcw)*.16) 0 0 calc(var(--tcw)*.12)}
+.tbl-row{font-size:12px;color:var(--mut);gap:5px;margin:3px 0}
+.tgw{position:relative;width:var(--tcw);height:var(--tch);margin-right:12px;margin-bottom:10px}
+.tg{outline:2px dashed var(--acc2);outline-offset:2px}
+.ov{position:absolute;left:calc(var(--tcw)*.28);top:calc(var(--tcw)*.26);z-index:2;box-shadow:0 4px 12px rgba(0,0,0,.55)}
+
+.hd{flex-wrap:nowrap;justify-content:center;padding-left:calc(var(--cw)*.1);gap:0;margin-top:20px;margin-bottom:6px}
 .hd .c{touch-action:none;margin-left:calc(var(--cw)*-.1);transition:transform .15s}
 .hd .c:nth-child(1){transform:rotate(-8deg) translateY(5px)}.hd .c:nth-child(2){transform:rotate(-3deg)}.hd .c:nth-child(3){transform:rotate(3deg)}.hd .c:nth-child(4){transform:rotate(8deg) translateY(5px)}
-.hd .c.s{transform:translateY(-18px) rotate(0)!important;z-index:3}
-.row .c{width:calc(var(--cw)*.72);height:calc(var(--ch)*.72);font-size:calc(var(--cw)*.28);margin-left:0}
+.hd .c.s{transform:translateY(-14px) rotate(0)!important;z-index:3}
+.row .c{width:calc(var(--tcw)*.9);height:calc(var(--tch)*.9);font-size:calc(var(--tcw)*.28);margin-left:0}
 
-/* Мәтін, лог, кесте */
-.tr{color:var(--acc2);font-weight:600;font-size:15px}.red{color:var(--red)}
-.tban{background:rgba(255,214,10,.14);border:1px solid rgba(255,214,10,.35);color:var(--gold);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:600;text-align:center;margin:8px 0}
-.inst{background:var(--panel);display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:14px}
-.inst button{min-height:36px;padding:6px 14px;font-size:14px;border-radius:10px}
+/* Мәтін, жиналмалы лог, кесте */
+.tr{color:var(--acc2);font-weight:600;font-size:13px}.red{color:var(--red)}
+.tban{background:rgba(255,214,10,.14);border:1px solid rgba(255,214,10,.35);color:var(--gold);border-radius:12px;padding:7px 12px;font-size:13px;font-weight:600;text-align:center;margin:5px 0;cursor:pointer}
+.inst{background:var(--panel);display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:13px}
+.inst button{min-height:34px;padding:5px 12px;font-size:13px;border-radius:10px}
 .code{font-size:38px;letter-spacing:8px;font-weight:700;color:var(--acc2);text-align:center;margin:4px 0}
-#log{height:110px;overflow:auto;background:var(--panel);border:1px solid var(--line);color:var(--mut);padding:10px 12px;border-radius:14px;font-size:12px;line-height:1.45;margin-top:10px}
-#msg{color:var(--red);min-height:20px;font-size:14px;margin-top:6px}
+.log-det{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin-top:6px;font-size:12px;color:var(--mut)}
+.log-det summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.log-det summary::after{content:'▾';font-size:13px}.log-det[open] summary::after{content:'▴'}
+#log{max-height:110px;overflow:auto;padding-top:6px;margin-top:6px;border-top:1px solid var(--line);line-height:1.4}
+#msg{color:var(--red);font-size:13px;margin-top:4px}
+#msg:empty{display:none}
 table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
 td,th{border:1px solid var(--line);padding:6px 4px;text-align:center}
 th{background:var(--panel2);font-weight:600}
@@ -330,20 +348,21 @@ const testH=r=>`<div class="box"><b>Тестілер: ${r.filter(x=>x.ok).length
 function render(){if(!S)return setup();const a=actor(S),T=S.T,mine=ON.me===undefined||a===ON.me;if(ON.me!==undefined)shown=mine?a:-2;if(anim!=='sh'&&S.deck.length<prevDeck)anim='dw';prevDeck=S.deck.length;
  if(prevTin>0&&tin()===0){trumpBanner=prevTrump!==S.trumpSuit?`Козыр ауысты! Жаңа козыр: ${SUITS[S.trumpSuit]} ${SN[S.trumpSuit]}`:`Козыр картасы алынды — козыр ${SUITS[S.trumpSuit]} ${SN[S.trumpSuit]} болып қалды`}
  prevTin=tin();prevTrump=S.trumpSuit;
- if(S.phase==='gameEnd'&&!S.saved&&ON.me===undefined){S.saved=1;S.players.forEach((p,i)=>{P[i].coins=p.coins});saveP()}let h=`<div class="bar box"><span>Раунд ${S.round}</span>${S.pot?`<span>Банк: ${S.pot}</span>`:''}<span class="tr">Козыр: <span class="${S.trumpSuit==='H'||S.trumpSuit==='D'?'red':''}">${SUITS[S.trumpSuit]} ${SN[S.trumpSuit]}</span></span><span>Колода: ${S.deck.length}${tin()?` · ауысуына: ${tin()}`:' · козыр ауысты'}</span>${S.doublePending?'<span class="red">Айып ×2</span>':''}<button id="rs">${ON.me!==undefined?'Шығу':'Аяқтау'}</button></div>
-${trumpBanner?`<div class="tban">${trumpBanner}</div>`:''}
-<div class="pl">${S.players.map((p,i)=>`<div class="pi ${i===a?'on':''} ${p.out?'out':''}">${avH(p)}<div><b>${i===a?'▶ ':''}${p.name}</b><br>қол: ${p.hand.length}<br>айып: ${p.pen}${p.out?' · шықты':''}${p.sit?' · өткізеді':''}${S.stake||ON.me===undefined?`<br>${COIN} ${p.coins}`:''}</div><div class="pile" title="жиналған карталар">${p.won.length?`<i></i><i></i><i></i><span>${p.won.length}</span>`:''}</div></div>`).join('')}</div>
-<div class="box mid"><div class="dk ${anim}">${S.deck.length?'<i></i><i></i><i></i>':''}${anim==='dw'?'<i class="fl"></i>':''}<span>${S.deck.length}</span></div><div class="tc">Козыр<b class="${S.trumpSuit==='H'||S.trumpSuit==='D'?'red':''}">${SUITS[S.trumpSuit]}</b></div></div>
-<div class="box"><b>Үстел</b>${visibleTable(S).map(t=>`<div class="t"><span>${S.players[t.p].name} ${t.kind==='lead'?'жүрді':t.kind==='cover'?'кесті':'жабық қойды'}:</span>${t.kind==='down'?[...Array(t.n)].map(()=>'<div class="c b"></div>').join(''):t.cards.map(c=>cardH(c)).join('')}</div>`).join('')||' — бос'}</div>`;
+ if(S.phase==='gameEnd'&&!S.saved&&ON.me===undefined){S.saved=1;S.players.forEach((p,i)=>{P[i].coins=p.coins});saveP()}let h=`<div class="bar box"><span><b>Р${S.round}</b>${S.pot?` · ${S.pot}`:''}</span><span class="tr">Козыр: <span class="${S.trumpSuit==='H'||S.trumpSuit==='D'?'red':''}">${SUITS[S.trumpSuit]} ${SN[S.trumpSuit]}</span></span><span>Колода: ${S.deck.length}${tin()?` (${tin()})`:' · ауысты'}</span>${S.doublePending?'<span class="red">×2</span>':''}<button id="rs">${ON.me!==undefined?'Шығу':'Аяқтау'}</button></div>
+${trumpBanner?`<div class="tban" id="tb">${trumpBanner} ✕</div>`:''}
+<div class="pl">${S.players.map((p,i)=>`<div class="pi ${i===a?'on':''} ${p.out?'out':''}"><div class="pi-h">${avH(p)}<div class="pile" title="жиналған карталар">${p.won.length?`<i></i><i></i><i></i><span>${p.won.length}</span>`:''}</div></div><div class="pi-n"><b>${i===a?'▶ ':''}${p.name}</b></div><div class="pi-s">қол: ${p.hand.length} · айып: ${p.pen}${p.out?' · шықты':''}${p.sit?' · өткізеді':''}</div>${S.stake||ON.me===undefined?`<div class="pi-c">${COIN} ${p.coins}</div>`:''}</div>`).join('')}</div>
+<div class="box mid"><div class="dk ${anim}">${S.deck.length?'<i></i><i></i><i></i>':''}${anim==='dw'?'<i class="fl"></i>':''}<span>${S.deck.length}</span></div><div class="tc"><span>Козыр</span><b class="${S.trumpSuit==='H'||S.trumpSuit==='D'?'red':''}">${SUITS[S.trumpSuit]}</b></div></div>
+<div class="box tbl">${visibleTable(S).map(t=>`<div class="t tbl-row"><span>${S.players[t.p].name} ${t.kind==='lead'?'жүрді':t.kind==='cover'?'кесті':'жабық'}:</span>${t.kind==='down'?[...Array(t.n)].map(()=>'<div class="c b"></div>').join(''):t.cards.map(c=>cardH(c)).join('')}</div>`).join('')||'<span style="color:var(--mut);font-size:13px">Үстел бос</span>'}</div>`;
  if(S.phase==='lead'||S.phase==='respond'){const p=S.players[ON.me!==undefined?ON.me:a];
   if(ON.me===undefined&&shown!==a)h+=`<div id="cur"><div>Құрылғыны беріңіз:<br><b>${p.name}</b></div><button id="show">Карталарымды көру</button></div>`;
-  h+=`<div class="box">${mine?`<b>${p.name}</b> — ${S.phase==='lead'?`жүріңіз (1–${maxLead(S,a)} карта)`:`${T.target.length} картаны кесіңіз`}`:`Күтіңіз: <b>${S.players[a].name}</b> ойнап жатыр`}${S.phase==='respond'?`<div class="t" style="margin-top:8px">Кесілетін (өз картаңызды үстіне апарыңыз):</div><div class="t">${T.target.map(c=>{const pc=p.hand.find(x=>x.id===pairs[c.id]);return `<div class="tgw">${cardH(c,'tg')}${pc?cardH(pc,'ov'):''}</div>`}).join('')}</div>`:''}
-  <div class="t hd" style="margin-top:14px">${(shown===a||ON.me!==undefined)?p.hand.filter(c=>!Object.values(pairs).includes(c.id)).map(c=>cardH(c,sel.has(c.id)?'s':'')).join(''):''}</div>
+  h+=`<div class="box"><div style="font-size:13px">${mine?`<b>${p.name}</b> — ${S.phase==='lead'?`жүріңіз (1–${maxLead(S,a)} карта)`:`${T.target.length} картаны кесіңіз`}`:`Күтіңіз: <b>${S.players[a].name}</b> ойнап жатыр`}</div>${S.phase==='respond'?`<div class="t" style="margin-top:6px">${T.target.map(c=>{const pc=p.hand.find(x=>x.id===pairs[c.id]);return `<div class="tgw">${cardH(c,'tg')}${pc?cardH(pc,'ov'):''}</div>`}).join('')}</div>`:''}
+  <div class="t hd">${(shown===a||ON.me!==undefined)?p.hand.filter(c=>!Object.values(pairs).includes(c.id)).map(c=>cardH(c,sel.has(c.id)?'s':'')).join(''):''}</div>
   ${!mine?'':S.phase==='lead'?'<button id="play" style="width:100%">Жүру</button>':'<div class="util-row"><button id="cut">Кесу</button><button id="down">Жабық қою</button></div>'}<div id="msg">${msg}</div></div>`}
- else if(S.phase==='sekaAsk'){const d=S.pending,q=d.list[d.i];h+=`<div class="box"><b>СЕКА!</b><p><b>${S.players[q].name}</b>, келесі раундтағы секаға қосыласыз ба?<br><small>Қосылсаңыз, келесі раундта айыбыңыз екі еселенеді. Бас тартсаңыз, раундты өткізесіз және қосымша айып жазылмайды.</small></p>${ON.me===undefined||q===ON.me?'<div class="util-row"><button id="yes">Қосыламын</button><button id="no">Жоқ</button></div>':'<i>Жауапты күтіңіз…</i>'}</div>`}
- else{const res=S.phase==='gameEnd';h+=`<div class="box"><b>${res?'Ойын аяқталды. Жеңімпаз: '+S.champ.name:'Раунд нәтижесі'}</b><table><tr><th>Ойыншы</th><th>Ұпай</th><th>Айып</th><th>Жалпы</th><th>Жеңіс</th></tr>${S.players.map(p=>`<tr><td>${p.name}${p.out?' (шықты)':''}</td><td>${p.played?p.roundPts:'—'}</td><td>${p.played?p.roundPen:'—'}${p.bonus?' (−2 туз)':''}</td><td>${p.pen}</td><td>${p.wins}</td></tr>`).join('')}</table>${S.players.filter(p=>p.played).map(p=>`<div style="margin-top:10px"><b>${p.name}</b>: ${p.won.length} карта, ${p.won.reduce((a,c)=>a+pts(c),0)} ұпай<div class="row" style="margin-top:4px">${p.won.slice().sort((x,y)=>x.s.localeCompare(y.s)||x.r-y.r).map(c=>cardH(c)).join('')||'—'}</div></div>`).join('')}<br>${res?'':'<button id="nx" style="width:100%">Келесі раунд</button>'}</div>`}
- h+=`<div id="log">${S.log.map(x=>'<div>'+x+'</div>').join('')}</div>`;$.innerHTML=h;const L=$.querySelector('#log');L.scrollTop=L.scrollHeight;
+ else if(S.phase==='sekaAsk'){const d=S.pending,q=d.list[d.i];h+=`<div class="box"><b>СЕКА!</b><p style="font-size:14px;margin:6px 0"><b>${S.players[q].name}</b>, келесі раундтағы секаға қосыласыз ба?<br><small style="color:var(--mut)">Қосылсаңыз, айып ×2 болады. Бас тартсаңыз, раундты өткізесіз.</small></p>${ON.me===undefined||q===ON.me?'<div class="util-row"><button id="yes">Қосыламын</button><button id="no">Жоқ</button></div>':'<i>Жауапты күтіңіз…</i>'}</div>`}
+ else{const res=S.phase==='gameEnd';h+=`<div class="box"><b>${res?'Ойын аяқталды. Жеңімпаз: '+S.champ.name:'Раунд нәтижесі'}</b><table><tr><th>Ойыншы</th><th>Ұпай</th><th>Айып</th><th>Жалпы</th><th>Жеңіс</th></tr>${S.players.map(p=>`<tr><td>${p.name}${p.out?' (шықты)':''}</td><td>${p.played?p.roundPts:'—'}</td><td>${p.played?p.roundPen:'—'}${p.bonus?' (−2 туз)':''}</td><td>${p.pen}</td><td>${p.wins}</td></tr>`).join('')}</table>${S.players.filter(p=>p.played).map(p=>`<div style="margin-top:8px;font-size:13px"><b>${p.name}</b>: ${p.won.length} карта, ${p.won.reduce((a,c)=>a+pts(c),0)} ұпай<div class="row" style="margin-top:4px">${p.won.slice().sort((x,y)=>x.s.localeCompare(y.s)||x.r-y.r).map(c=>cardH(c)).join('')||'—'}</div></div>`).join('')}<br>${res?'':'<button id="nx" style="width:100%">Келесі раунд</button>'}</div>`}
+ h+=`<details class="log-det"><summary>Жүріс тарихы (${S.log.length})</summary><div id="log">${S.log.map(x=>'<div>'+x+'</div>').join('')}</div></details>`;$.innerHTML=h;const L=$.querySelector('#log');if(L)L.scrollTop=L.scrollHeight;
  const b=id=>$.querySelector(id);b('#rs').onclick=()=>{if(ON.me!==undefined)return leaveRoom();S=null;render()};
+ if(b('#tb'))b('#tb').onclick=()=>{trumpBanner='';render()};
  if(b('#show'))b('#show').onclick=()=>{shown=a;msg='';render()};
  if(shown===a)$.querySelectorAll('.hd .c').forEach(e=>{if(S.phase==='respond')e.onpointerdown=ev=>startDrag(ev,e.dataset.id,e);else e.onclick=()=>{const id=e.dataset.id;sel.has(id)?sel.delete(id):sel.add(id);render()}});
  $.querySelectorAll('.tg').forEach(e=>e.onclick=()=>{if(holding)assign(holding,e.dataset.id)});
