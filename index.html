@@ -23,7 +23,7 @@ body{
 #app{max-width:540px;margin:auto;padding:8px 14px 16px}
 @media(min-width:700px){#app{padding:20px 16px 30px}}
 h2{margin:6px 0 10px;font-weight:700;letter-spacing:-.4px;font-size:24px}
-.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin:6px 0}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin:6px 0;transition:border-color .25s,box-shadow .25s}
 .bar,.pl,.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .bar{font-size:12px;justify-content:space-between;padding:7px 10px}
 .t{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}
@@ -71,9 +71,10 @@ button:disabled{opacity:.35;transform:none}
 .btn-primary{width:100%;min-height:52px;font-size:17px;background:var(--acc);color:#fff;box-shadow:0 6px 20px rgba(10,132,255,.28)}
 .btn-online{width:100%;min-height:50px;font-size:16px;background:rgba(48,209,88,.15);color:var(--acc2);border:1px solid rgba(48,209,88,.32)}
 .util-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.act-row{display:grid;grid-template-columns:1.35fr 1fr;gap:8px}
 .btn-sec{background:var(--panel);color:var(--acc);border:1px solid var(--line);font-weight:500;font-size:14px}
 #rs,#bk,#so,#lv,#bk2,#rl2,#loc-bk{background:var(--panel2);color:var(--txt);border:0;border-radius:10px;font-weight:500;min-height:30px;padding:5px 11px;font-size:12px}
-#down,#no{background:var(--panel2);color:var(--txt)}
+#down,#no{background:var(--panel2);color:var(--txt);font-size:14px;padding:8px 10px}
 input,select{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:16px;min-height:38px;font-family:inherit}
 .t input{flex:1;min-width:0}
 
@@ -116,6 +117,7 @@ input,select{background:var(--panel2);color:var(--txt);border:1px solid var(--li
 /* Карталар */
 .c{width:var(--cw);height:var(--ch);display:block;position:relative;background:#fbfbfd;color:#111827;border:0;border-radius:calc(var(--cw)*.14);box-shadow:0 0 0 1px rgba(0,0,0,.1),0 4px 10px rgba(0,0,0,.42);font-weight:600;flex:none;cursor:pointer;user-select:none}
 .c.r{color:#e11d48}
+.c.dim{opacity:.78}
 .c .k{position:absolute;left:calc(var(--cw)*.1);top:calc(var(--cw)*.06);font-size:calc(var(--cw)*.3);line-height:1.05;text-align:center}
 .c .k i{display:block;font-style:normal;font-size:.85em}
 .c .m{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:calc(var(--cw)*.62);padding:calc(var(--cw)*.16) 0 0 calc(var(--cw)*.12);opacity:.95}
@@ -135,6 +137,14 @@ input,select{background:var(--panel2);color:var(--txt);border:1px solid var(--li
 .hd .c:nth-child(1){transform:rotate(-8deg) translateY(5px)}.hd .c:nth-child(2){transform:rotate(-3deg)}.hd .c:nth-child(3){transform:rotate(3deg)}.hd .c:nth-child(4){transform:rotate(8deg) translateY(5px)}
 .hd .c.s{transform:translateY(-14px) rotate(0)!important;z-index:3}
 .row .c{width:calc(var(--tcw)*.9);height:calc(var(--tch)*.9);font-size:calc(var(--tcw)*.28);margin-left:0}
+
+/* ОК батырмасы және діріл анимациясы */
+.ok-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;font-size:12px;color:var(--acc2);font-weight:600}
+.ok-btn{min-height:28px;padding:3px 14px;font-size:12px;border-radius:9px;background:var(--acc2);color:#000;font-weight:700}
+@keyframes btnShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-4px) rotate(-2deg)}40%{transform:translateX(4px) rotate(2deg)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+.nudge{animation:btnShake .48s ease infinite;box-shadow:0 0 12px rgba(48,209,88,.55)}
+.turn-nudge{border-color:rgba(255,214,10,.65);box-shadow:0 0 18px rgba(255,214,10,.22)}
+.turn-nudge #play,.turn-nudge #cut{animation:btnShake .5s ease 2}
 
 /* Чат белгішесі және қалқымалы терезелер */
 .chat-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;background:var(--panel2);color:var(--txt);border:0;border-radius:10px;min-height:30px;min-width:34px;padding:4px 8px;font-size:14px}
@@ -213,7 +223,7 @@ function order(S,from){const a=active(S),k=a.indexOf(from);return a.slice(k).con
 function newGame(n,names,rnd=Math.random,prof=[],stake=0){const S={stake,pot:stake*n,players:[],round:1,doublePending:false,log:[],phase:'lead',rnd};
  for(let i=0;i<n;i++)S.players.push({name:names[i]||'Ойыншы '+(i+1),sit:false,played:true,hand:[],won:[],av:(prof[i]&&prof[i].av)||'',coins:(prof[i]?prof[i].coins:1000)-stake,pen:0,wins:0,out:false,roundPts:0,roundPen:0,bonus:false});
  log(S,`Ойын басталды. Ойыншылар саны: ${n}`);dealRound(S);return S}
-function dealRound(S){const act=active(S),rnd=S.rnd;S.deck=shuffleDeck(createDeck(),rnd);S.table=[];
+function dealRound(S){const act=active(S),rnd=S.rnd;S.deck=shuffleDeck(createDeck(),rnd);S.table=[];S.lastTrick=null;
  S.players.forEach(p=>{p.hand=[];p.won=[];p.bonus=false;p.played=!p.out&&!p.sit;if(!p.played){p.roundPts=0;p.roundPen=0}});
  for(let k=0;k<4;k++)act.forEach(i=>S.players[i].hand.push(S.deck.shift()));
  const L=S.deck.length,lo=Math.max(1,Math.round(L*.4)),hi=Math.min(L-2,Math.round(L*.6)),k=lo+Math.floor(rnd()*(hi-lo+1));
@@ -248,6 +258,7 @@ function putDown(S,p,ids){if(S.phase!=='respond'||p!==actor(S))return{err:'Қа�
 function visibleTable(S,viewer){return S.table.map(t=>t.kind==='down'?{p:t.p,kind:'down',n:t.cards.length}:{p:t.p,kind:t.kind,cards:t.cards})}
 function after(S){if(S.T.qi>=S.T.queue.length)resolveTrick(S);validateState(S);return{ok:true}}
 function resolveTrick(S){const col=S.T.lastCutter!==null?S.T.lastCutter:S.T.leader,pile=S.table.flatMap(t=>t.cards);
+ S.trickId=(S.trickId||0)+1;S.lastTrick={id:S.trickId,col,items:S.table.map(t=>({p:t.p,kind:t.kind,cards:t.cards}))};
  S.players[col].won.push(...pile);log(S,`${S.players[col].name} ${pile.length} картаны жинады (жабық карталар ашылды: ${S.table.filter(t=>t.kind==='down').flatMap(t=>t.cards).map(cn).join(' ')||'жоқ'})`);
  S.table=[];drawCards(S,col);
  const nx=order(S,col).find(i=>S.players[i].hand.length>0);
@@ -354,6 +365,15 @@ return T.map(([n,f],i)=>{let ok=false,e='';try{ok=!!f()}catch(x){e=x.message}ret
 /* ===== ИНТЕРФЕЙС ===== */
 if(typeof document!=='undefined'){
 let lang=localStorage.getItem('k24lang')==='ru'?'ru':'kk';
+let sndOn=localStorage.getItem('k24snd')!=='0',ac=null;
+const unlockAudio=()=>{try{if(!ac&&(window.AudioContext||window.webkitAudioContext))ac=new(window.AudioContext||window.webkitAudioContext)();if(ac&&ac.state==='suspended')ac.resume().catch(()=>{})}catch(e){}};
+addEventListener('pointerdown',unlockAudio,{passive:true});
+function sfx(type){if(!sndOn||!ac)return;try{if(ac.state==='suspended')ac.resume();const t0=ac.currentTime;
+ const tone=(f0,f1,dur,vol,tp='sine',dt=0)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=tp;o.frequency.setValueAtTime(f0,t0+dt);if(f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t0+dt+dur);g.gain.setValueAtTime(vol,t0+dt);g.gain.exponentialRampToValueAtTime(.0001,t0+dt+dur);o.connect(g);g.connect(ac.destination);o.start(t0+dt);o.stop(t0+dt+dur+.01)};
+ if(type==='card')tone(300,110,.05,.07,'triangle');
+ else if(type==='nudge'){tone(520,520,.08,.05);tone(680,680,.1,.05,'sine',.09)}
+ else if(type==='win'){tone(523,523,.1,.05);tone(659,659,.1,.05,'sine',.08);tone(784,784,.16,.06,'sine',.16)}
+}catch(e){}}
 const setLang=l=>{lang=l;try{localStorage.setItem('k24lang',l)}catch(e){};S?render():(mode==='online'?showOnline():setup());renderOvl()};
 const langH=()=>`<div class="lang-sw"><button type="button" data-lg="kk" class="${lang==='kk'?'on':''}">ҚАЗ</button><button type="button" data-lg="ru" class="${lang==='ru'?'on':''}">РУС</button></div>`;
 const SN_L={kk:SN,ru:{S:'Пики',H:'Черви',D:'Бубны',C:'Трефы'}};
@@ -367,7 +387,7 @@ const TX={
   foot:'Фотоны ауыстыру үшін дөңгелек белгішені басыңыз.',
   start:'Бастау',localBtn:'Бір телефонда ойнау',online:'Онлайн ойнау',rules:'Ережелер',shareApp:'Бөлісу',tests:'Тестілер',
   shareTitle:'«24» — онлайн карта ойыны',shareText:'«24» ойнап көр! Сілтемені ашып, достарыңмен телефоннан онлайн ойна ♠♥',copied:'Сілтеме көшірілді! Енді WhatsApp-қа жібере аласыз.',
-  testsHdr:'Тестілер',prof:'Профиль',login:'Кіру',accType:(g)=>g?'Қонақ аккаунты':'Google / Email аккаунты',langLbl:'Тіл',
+  testsHdr:'Тестілер',prof:'Профиль',login:'Кіру',accType:(g)=>g?'Қонақ аккаунты':'Google / Email аккаунты',langLbl:'Тіл',sndLbl:'Дыбыс',sndOn:'Қосулы',sndOff:'Өшірулі',
   needAuthSt:'Онлайн статистика мен жетістіктер аккаунтқа кірген соң ашылады.',
   stGames:'Ойын',stWins:'Жеңіс',stRounds:'Раунд',achLbl:'Жетістіктер',
   ach:[['🎮','Алғашқы ойын','1 онлайн ойын',s=>s.games>=1],['🏆','Алғашқы жеңіс','1 рет жеңу',s=>s.wins>=1],['👑','Шебер','5 рет жеңу',s=>s.wins>=5],['🂡','Төрт туз','4 туз бонусы',s=>s.aces>=1],['🛡️','Таза жеңіс','0 айыппен жеңу',s=>s.cleanWin>=1],['🌐','Онлайн шебер','Онлайн ойын бітіру',s=>s.online>=1]],
@@ -375,16 +395,17 @@ const TX={
   tChg:(s)=>`Козыр ауысты! Жаңа козыр: ${SUITS[s]} ${sName(s)}`,
   tSame:(s)=>`Козыр картасы алынды — козыр ${SUITS[s]} ${sName(s)} болып қалды`,
   hand:'қол',pen:'айып',out:'шықты',sit:'өткізеді',pileTitle:'жиналған карталар',
-  emptyTbl:'Үстел бос',lead:'жүрді',cover:'кесті',down:'жабық',
+  emptyTbl:'Үстел бос',lead:'жүрді',cover:'кесті',down:'жабық',tookCards:'жинады',
   passDev:'Құрылғыны беріңіз:',showCards:'Карталарымды көру',
   yourLead:(n)=>`жүріңіз (1–${n} карта)`,yourCut:(n)=>`${n} картаны кесіңіз`,waitTurn:(n)=>`Күтіңіз: <b>${n}</b> ойнап жатыр`,
-  play:'Жүру',cut:'Кесу',putDown:'Жабық қою',needAll:'Әр карта үшін кесетін картаны апарып қойыңыз.',
+  play:'Жүру',cut:'Кесу',putDown:'Жабық',needAll:'Кесу үшін картаны таңдаңыз не үстіне апарыңыз.',
   cantBeat:(a,b)=>`${a} картасы ${b} картасын баса алмайды.`,
   sekaQ:'келесі раундтағы секаға қосыласыз ба?',sekaSub:'Қосылсаңыз, айып ×2 болады. Бас тартсаңыз, раундты өткізесіз.',
   join:'Қосыламын',no:'Жоқ',waitAns:'Жауапты күтіңіз…',
   gameEnd:'Ойын аяқталды. Жеңімпаз: ',roundEnd:'Раунд нәтижесі',
   thPl:'Ойыншы',thPts:'Ұпай',thPen:'Айып',thTot:'Жалпы',thWin:'Жеңіс',
   acesBonus:'(−2 туз)',cardsCnt:(n,p)=>`${n} карта, ${p} ұпай`,nextR:'Келесі раунд',logHdr:'Жүріс тарихы',
+  rematch:'Қайта ойнау',waitRematch:'Бөлме иесі қайта бастай алады…',
   back:'← Бастапқы бет',onlTitle:'Онлайн ойын',notCfg:'Онлайн режим әлі бапталмаған: <b>config.js</b> ішіне Supabase мекенжайы мен кілтін жазыңыз.',
   gLogin:'Google арқылы кіру',sendLink:'Сілтеме жіберу',nick:'Ник',guest:'Қонақ ретінде',guestDef:'Қонақ',
   signOut:'Аккаунттан шығу',createRm:'Бөлме құру',rmCode:'Бөлме коды',joinRm:'Қосылу',share:'Сілтемені бөлісу',
@@ -396,7 +417,7 @@ const TX={
   foot:'Нажмите на кружок, чтобы выбрать фото.',
   start:'Начать игру',localBtn:'На одном телефоне',online:'Играть онлайн',rules:'Правила',shareApp:'Поделиться',tests:'Тесты',
   shareTitle:'«24» — карточная онлайн-игра',shareText:'Сыграем в «24»! Открывай ссылку и играй с друзьями онлайн прямо с телефона ♠♥',copied:'Ссылка скопирована! Можете отправить в WhatsApp.',
-  testsHdr:'Тесты',prof:'Профиль',login:'Войти',accType:(g)=>g?'Гостевой аккаунт':'Google / Email аккаунт',langLbl:'Язык',
+  testsHdr:'Тесты',prof:'Профиль',login:'Войти',accType:(g)=>g?'Гостевой аккаунт':'Google / Email аккаунт',langLbl:'Язык',sndLbl:'Звук',sndOn:'Вкл',sndOff:'Выкл',
   needAuthSt:'Онлайн-статистика и достижения откроются после входа в аккаунт.',
   stGames:'Игр',stWins:'Побед',stRounds:'Раундов',achLbl:'Достижения',
   ach:[['🎮','Первая партия','1 онлайн-игра',s=>s.games>=1],['🏆','Первая победа','Победить 1 раз',s=>s.wins>=1],['👑','Мастер','5 побед в игре',s=>s.wins>=5],['🂡','Четыре туза','Бонус 4 тузов',s=>s.aces>=1],['🛡️','Чистая победа','Победа с 0 штрафа',s=>s.cleanWin>=1],['🌐','Онлайн-боец','Завершить онлайн-игру',s=>s.online>=1]],
@@ -404,16 +425,17 @@ const TX={
   tChg:(s)=>`Козырь сменился! Новый козырь: ${SUITS[s]} ${sName(s)}`,
   tSame:(s)=>`Вытянута карта козыря — козырь остался ${SUITS[s]} ${sName(s)}`,
   hand:'карт',pen:'штраф',out:'выбыл',sit:'пропуск',pileTitle:'собранные карты',
-  emptyTbl:'Стол пуст',lead:'походил',cover:'побил',down:'втёмную',
+  emptyTbl:'Стол пуст',lead:'походил',cover:'побил',down:'втёмную',tookCards:'забрал',
   passDev:'Передайте устройство:',showCards:'Показать мои карты',
   yourLead:(n)=>`ваш ход (1–${n} карт)`,yourCut:(n)=>`побейте ${n} карт(ы)`,waitTurn:(n)=>`Ждите: <b>${n}</b> ходит`,
-  play:'Походить',cut:'Побить',putDown:'Положить втёмную',needAll:'Выберите или перетащите карту для каждой карты на столе.',
+  play:'Походить',cut:'Побить',putDown:'Втёмную',needAll:'Выберите карты или перетащите их на стол.',
   cantBeat:(a,b)=>`${a} не может побить ${b}.`,
   sekaQ:'присоединитесь к следующей секе?',sekaSub:'Если согласитесь, штрафы будут ×2. Если откажетесь — пропустите раунд.',
   join:'Присоединиться',no:'Нет',waitAns:'Ждём ответа…',
   gameEnd:'Игра окончена. Победитель: ',roundEnd:'Итоги раунда',
   thPl:'Игрок',thPts:'Очки',thPen:'Штраф',thTot:'Всего',thWin:'Побед',
   acesBonus:'(−2 тузы)',cardsCnt:(n,p)=>`${n} карт, ${p} очков`,nextR:'Следующий раунд',logHdr:'История ходов',
+  rematch:'Сыграть ещё',waitRematch:'Создатель может начать реванш…',
   back:'← Главная',onlTitle:'Онлайн-игра',notCfg:'Онлайн-режим не настроен: укажите URL и ключ Supabase в <b>config.js</b>.',
   gLogin:'Войти через Google',sendLink:'Отправить ссылку',nick:'Никнейм',guest:'Войти как гость',guestDef:'Гость',
   signOut:'Выйти из аккаунта',createRm:'Создать комнату',rmCode:'Код комнаты',joinRm:'Войти',share:'Поделиться ссылкой',
@@ -431,7 +453,7 @@ function trMsg(m){if(lang!=='ru'||!m)return m;
   'Белгісіз әрекет':'Неизвестное действие','Байланыс қатесі. Қайталаңыз.':'Ошибка связи. Повторите.','Байланыс қатесі':'Ошибка связи',
   'Бос жауап':'Пустой ответ','Бөлме табылмады':'Комната не найдена','Ойын басталып кетті':'Игра уже началась',
   'Бөлме толы (4 ойыншы)':'Комната заполнена (4 игрока)','Сіз бұл бөлмеде жоқсыз':'Вы не в этой комнате',
-  'Тек бөлме иесі бастай алады':'Начать игру может только создатель','Ойын басталған':'Игра уже идёт',
+  'Тек бөлме иесі бастай алады':'Начать игру может только создатель','Ойын басталған':'Игра уже идёт','Ойын әлі аяқталмаған':'Игра ещё не завершена',
   'Кемінде 2 ойыншы керек':'Нужно минимум 2 игрока','Ойын әлі басталмаған':'Игра ещё не началась',
   'Сіз ойыншы емессіз':'Вы не игрок','Синхрондау қатесі, қайталаңыз':'Ошибка синхронизации, повторите',
   'Алдымен кіріңіз':'Сначала войдите в аккаунт','Қате, қайталаңыз':'Ошибка, повторите',
@@ -478,6 +500,10 @@ const ON={};
 const tin=()=>S.trumpIn!==undefined?S.trumpIn:(S.trumpId?S.deck.findIndex(c=>c.id===S.trumpId)+1:0);
 let S=null,sel=new Set(),msg='',shown=-1,pairs={},holding=null,anim='',prevDeck=0,setupN=2,localCfg=false,prevTin=0,prevTrump='',trumpBanner='',prevTblLen=0,prevHandIds=new Set(),prevWon=[],busy=false;
 let profOpen=false,chatOpen=false,chatMsgs=[],chatLastId=0,chatUnread=0,chatReady=false,chatToast='',toastT=null;
+let holdTrick=null,seenTrickId=0,okT1=null,okT2=null,okNudge=false,turnT=null,activeTurnKey='',turnNudge=false;
+function clearHold(){clearTimeout(okT1);clearTimeout(okT2);holdTrick=null;okNudge=false}
+function clearTurn(){clearTimeout(turnT);activeTurnKey='';turnNudge=false}
+
 const P=(()=>{try{return JSON.parse(localStorage.getItem('k24p'))}catch(e){}})()||[0,1,2,3].map(i=>({name:'Ойыншы '+(i+1),av:''}));
 const saveP=()=>{try{localStorage.setItem('k24p',JSON.stringify(P))}catch(e){}};
 const DEF_ST=()=>({games:0,wins:0,rounds:0,aces:0,cleanWin:0,online:0});
@@ -511,14 +537,14 @@ const chatBtnH=()=>`<button type="button" class="chat-btn" id="ch-btn" title="${
 
 function assign(id,tid){const c=S.players[actor(S)].hand.find(x=>x.id===id),t=S.T.target.find(x=>x.id===tid);
  if(!c||!t)return;
- if(!canCutCard(c,t,S.trumpSuit))msg=T().cantBeat(rk(c)+SUITS[c.s],rk(t)+SUITS[t.s]);else{for(const k in pairs)if(pairs[k]===id)delete pairs[k];pairs[tid]=id;sel.delete(id);holding=null;msg='';vibe(12)}render()}
+ if(!canCutCard(c,t,S.trumpSuit))msg=T().cantBeat(rk(c)+SUITS[c.s],rk(t)+SUITS[t.s]);else{for(const k in pairs)if(pairs[k]===id)delete pairs[k];pairs[tid]=id;sel.delete(id);holding=null;msg='';vibe(12);sfx('card')}render()}
 function startDrag(ev,id,el){ev.preventDefault();document.querySelectorAll('.drag-g').forEach(x=>x.remove());let mv=0;
  const g=el.cloneNode(true);g.classList.add('drag-g');g.style.cssText='position:fixed;pointer-events:none;z-index:20;opacity:.9';document.body.appendChild(g);
  const m=e=>{mv++;g.style.left=e.clientX-26+'px';g.style.top=e.clientY-38+'px'};m(ev);mv=0;
  const up=e=>{removeEventListener('pointermove',m);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);g.remove();
   if(e.type==='pointercancel')return;
   const t=document.elementFromPoint(e.clientX,e.clientY),tg=t&&(t.closest('.tgw')||t.closest('.tg'));
-  if(tg&&mv>2)assign(id,tg.dataset.tid||tg.dataset.id);else{sel.has(id)?sel.delete(id):sel.add(id);holding=sel.has(id)?id:null;render()}};
+  if(tg&&mv>2)assign(id,tg.dataset.tid||tg.dataset.id);else{sel.has(id)?sel.delete(id):sel.add(id);holding=sel.has(id)?id:null;vibe(8);render()}};
  addEventListener('pointermove',m);addEventListener('pointerup',up);addEventListener('pointercancel',up)}
 const $=document.getElementById('app'),OV=document.getElementById('ovl');
 const cardH=(c,x='')=>`<div class="c ${isRed(c)?'r':''} ${x}" data-id="${c.id}"><span class="k">${rk(c)}<i>${SUITS[c.s]}</i></span><span class="m">${SUITS[c.s]}</span></div>`;
@@ -530,14 +556,15 @@ function renderOvl(){
  if(chatToast&&!chatOpen)h+=`<div class="toast" id="tst-bar">💬 ${chatToast}</div>`;
  if(profOpen){
   const t=T(),st=getSt();
+  const sndRow=`<div class="ios-row"><label>${t.sndLbl}</label><button type="button" id="psnd" class="sw-btn" style="min-height:30px;padding:4px 12px;font-size:12px;background:${sndOn?'var(--acc2)':'var(--panel2)'};color:${sndOn?'#000':'var(--mut)'}">${sndOn?t.sndOn:t.sndOff}</button></div>`;
   const achH=`<div class="st-grid"><div class="st-card"><b>${st.games}</b><span>${t.stGames}</span></div><div class="st-card"><b>${st.wins}</b><span>${t.stWins}</span></div><div class="st-card"><b>${st.rounds}</b><span>${t.stRounds}</span></div></div>
    <div class="sec-lbl" style="margin-top:8px">${t.achLbl}</div>
    <div class="ach-list">${t.ach.map(([ic,nm,ds,fn])=>`<div class="ach ${fn(st)?'ok':''}"><div class="ach-i">${ic}</div><div class="ach-t"><b>${nm}</b><span>${ds}</span></div></div>`).join('')}</div>`;
   h+=`<div class="mod-bg" id="mod-bg"><div class="mod"><div class="mod-hd"><b>${t.prof}</b><button type="button" class="mod-x" id="mod-x">✕</button></div><div class="mod-body">`;
   if(!cfgOk())h+=`<p style="font-size:14px;color:var(--mut)">${t.notCfg}</p>`;
-  else if(!usr)h+=`<button id="pg" style="width:100%">${t.gLogin}</button><div class="t" style="margin-top:10px"><input id="pem" type="email" placeholder="Email"><button id="pml">${t.sendLink}</button></div><div class="t"><input id="pgn" placeholder="${t.nick}" maxlength="14" value="${nick0()||''}"><button id="pgs">${t.guest}</button></div><div id="pmsg" style="color:var(--red);font-size:13px;margin-top:6px">${esc(trMsg(msg))}</div><div class="ios-group" style="margin-top:12px"><div class="ios-row"><label>${t.langLbl}</label>${langH()}</div></div><p style="font-size:12px;color:var(--mut);margin:10px 4px 0;text-align:center">${t.needAuthSt}</p>`;
+  else if(!usr)h+=`<button id="pg" style="width:100%">${t.gLogin}</button><div class="t" style="margin-top:10px"><input id="pem" type="email" placeholder="Email"><button id="pml">${t.sendLink}</button></div><div class="t"><input id="pgn" placeholder="${t.nick}" maxlength="14" value="${nick0()||''}"><button id="pgs">${t.guest}</button></div><div id="pmsg" style="color:var(--red);font-size:13px;margin-top:6px">${esc(trMsg(msg))}</div><div class="ios-group" style="margin-top:12px"><div class="ios-row"><label>${t.langLbl}</label>${langH()}</div>${sndRow}</div><p style="font-size:12px;color:var(--mut);margin:10px 4px 0;text-align:center">${t.needAuthSt}</p>`;
   else h+=`<div class="pi" style="margin-bottom:10px">${avH({av:um().avatar_url||um().picture||'',name:myNick()})}<div><div style="font-weight:600">${myNick()}</div><div style="font-size:12px;color:var(--mut)">${esc(usr.email||t.accType(usr.is_anonymous))}</div></div></div>
-   <div class="ios-group"><div class="ios-row"><label>${t.nick}</label><input id="pnn" class="slot-inp" style="text-align:right" maxlength="14" value="${myNick()}"></div><div class="ios-row"><label>${t.langLbl}</label>${langH()}</div></div>
+   <div class="ios-group"><div class="ios-row"><label>${t.nick}</label><input id="pnn" class="slot-inp" style="text-align:right" maxlength="14" value="${myNick()}"></div><div class="ios-row"><label>${t.langLbl}</label>${langH()}</div>${sndRow}</div>
    ${achH}
    <button id="pso" style="width:100%;margin-top:12px;background:rgba(255,69,58,.18);color:var(--red)">${t.signOut}</button>`;
   h+=`</div></div></div>`;
@@ -554,6 +581,7 @@ function renderOvl(){
  if(q('#mod-bg'))q('#mod-bg').onclick=e=>{if(e.target.id==='mod-bg'){profOpen=false;chatOpen=false;renderOvl()}};
  if(q('#mod-x'))q('#mod-x').onclick=()=>{profOpen=false;chatOpen=false;renderOvl()};
  OV.querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>setLang(b.dataset.lg));
+ if(q('#psnd'))q('#psnd').onclick=()=>{sndOn=!sndOn;try{localStorage.setItem('k24snd',sndOn?'1':'0')}catch(e){};if(sndOn)sfx('card');renderOvl()};
  if(q('#pg'))q('#pg').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
  if(q('#pml'))q('#pml').onclick=async()=>{const e=q('#pem').value.trim();if(!e)return;const r=await sb.auth.signInWithOtp({email:e,options:{emailRedirectTo:location.origin+location.pathname}});msg=r.error?r.error.message:T().otpSent;renderOvl()};
  if(q('#pgs'))q('#pgs').onclick=async()=>{const n=esc(q('#pgn').value.trim())||T().guestDef;try{localStorage.setItem('k24nick',n)}catch(e){}const r=await sb.auth.signInAnonymously({options:{data:{name:n}}});if(r.error){msg=r.error.message;renderOvl()}else{profOpen=false;renderOvl()}};
@@ -566,7 +594,7 @@ function updateChatBadge(){const el=document.getElementById('chat-b');if(el)el.t
 function openChat(){chatOpen=true;chatUnread=0;chatToast='';updateChatBadge();renderOvl();setTimeout(()=>{const i=document.getElementById('ch-in');if(i)i.focus()},40)}
 async function sendChat(){const inp=document.getElementById('ch-in');if(!inp)return;const txt=inp.value.trim();if(!txt)return;inp.value='';const r=await call({action:'chat',code:roomCode,text:txt});if(r.error)showToast(trMsg(r.error));else await syncChat()}
 
-function setup(){const t=T();busy=false;
+function setup(){const t=T();busy=false;clearHold();clearTurn();seenTrickId=0;
  if(!localCfg){
   $.innerHTML=`${installH()}
   <div class="top-nav">${profBtnH()}<span></span></div>
@@ -609,12 +637,12 @@ function setup(){const t=T();busy=false;
  nm();
  $.querySelectorAll('#ns button').forEach(b=>b.onclick=()=>{setupN=+b.dataset.v;setup()});
  q('#go').onclick=()=>{const n=setupN;
-  S=newGame(n,P.slice(0,n).map((p,i)=>pName(p,i)||((lang==='ru'?'Игрок ':'Ойыншы ')+(i+1))),Math.random,P.slice(0,n),0);sel.clear();pairs={};holding=null;msg='';shown=-1;anim='sh';prevDeck=S.deck.length;prevTin=tin();prevTrump=S.trumpSuit;trumpBanner='';resetAnim();render()}}
+  S=newGame(n,P.slice(0,n).map((p,i)=>pName(p,i)||((lang==='ru'?'Игрок ':'Ойыншы ')+(i+1))),Math.random,P.slice(0,n),0);sel.clear();pairs={};holding=null;msg='';shown=-1;anim='sh';prevDeck=S.deck.length;prevTin=tin();prevTrump=S.trumpSuit;trumpBanner='';seenTrickId=0;clearHold();clearTurn();resetAnim();render()}}
 const testH=r=>`<div class="box"><b>${T().testsHdr}: ${r.filter(x=>x.ok).length}/${r.length}</b><br>${r.map(x=>`<span class="${x.ok?'':'red'}">${x.ok?'✓':'✗'} ${x.i}. ${x.n} ${x.e}</span>`).join('<br>')}</div>`;
 
 function render(){document.querySelectorAll('.drag-g').forEach(x=>x.remove());if(!S)return setup();trackProgress();const t=T(),a=actor(S),TR=S.T,mine=ON.me===undefined||a===ON.me;if(ON.me!==undefined)shown=mine?a:-2;if(anim!=='sh'&&S.deck.length<prevDeck)anim='dw';prevDeck=S.deck.length;
  let flip=false;
- if(prevTin>0&&tin()===0){flip=true;trumpBanner=prevTrump!==S.trumpSuit?t.tChg(S.trumpSuit):t.tSame(S.trumpSuit);vibe([20,40,20])}
+ if(prevTin>0&&tin()===0){flip=true;trumpBanner=prevTrump!==S.trumpSuit?t.tChg(S.trumpSuit):t.tSame(S.trumpSuit);vibe([20,40,20]);sfx('nudge')}
  prevTin=tin();prevTrump=S.trumpSuit;
  const viewIdx=ON.me!==undefined?ON.me:a;
  const vp=(S.phase==='lead'||S.phase==='respond')?S.players[viewIdx]:null;
@@ -622,35 +650,71 @@ function render(){document.querySelectorAll('.drag-g').forEach(x=>x.remove());if
  const newTbl=S.table.length>prevTblLen?S.table.length-1:-1;
  const wonPop=S.players.map((p,i)=>prevWon[i]!==undefined&&p.won.length>prevWon[i]);
  if(wonPop.some(Boolean))vibe(25);
+ if(S.table.length>0&&holdTrick)clearHold();
+ if(S.lastTrick&&S.lastTrick.id!==seenTrickId&&S.table.length===0){
+  seenTrickId=S.lastTrick.id;
+  if(ON.me!==undefined){
+   holdTrick=S.lastTrick;okNudge=false;clearTimeout(okT1);clearTimeout(okT2);
+   okT1=setTimeout(()=>{if(holdTrick&&S){okNudge=true;vibe([25,40,25]);sfx('nudge');const b=document.getElementById('ok-btn');if(b)b.classList.add('nudge')}},3000);
+   okT2=setTimeout(()=>{clearHold();if(S)render()},6000);
+  }
+ }
+ const myAction=(S.phase==='lead'||S.phase==='respond')&&mine&&(ON.me!==undefined||shown===a);
+ const tk=myAction?`${S.round}_${S.phase}_${S.seq||0}_${a}_${S.table.length}`:'';
+ if(!tk)clearTurn();
+ else if(tk!==activeTurnKey){clearTurn();activeTurnKey=tk;turnT=setTimeout(()=>{if(S&&activeTurnKey===tk){turnNudge=true;vibe([30,45,30]);sfx('nudge');const ab=document.getElementById('act-box');if(ab)ab.classList.add('turn-nudge')}},5000)}
+
  const dis=busy?'disabled':'';
+ const tblItems=visibleTable(S);
+ const showHold=!tblItems.length&&holdTrick;
+ const tblHtml=tblItems.length
+  ? tblItems.map((tb,ti)=>`<div class="t tbl-row ${ti===newTbl?'new':''}"><span>${esc(S.players[tb.p].name)} ${tb.kind==='lead'?t.lead:tb.kind==='cover'?t.cover:t.down}:</span>${tb.kind==='down'?[...Array(tb.n)].map(()=>'<div class="c b"></div>').join(''):tb.cards.map(c=>cardH(c)).join('')}</div>`).join('')
+  : showHold
+   ? `<div class="ok-row"><span>✓ ${esc(S.players[holdTrick.col].name)} ${t.tookCards}</span><button type="button" id="ok-btn" class="ok-btn ${okNudge?'nudge':''}">ОК</button></div>`+holdTrick.items.map(tb=>`<div class="t tbl-row"><span>${esc(S.players[tb.p].name)} ${tb.kind==='lead'?t.lead:tb.kind==='cover'?t.cover:t.down}:</span>${tb.cards.map(c=>cardH(c,tb.kind==='down'?'dim':'')).join('')}</div>`).join('')
+   : `<span style="color:var(--mut);font-size:13px">${t.emptyTbl}</span>`;
+
  let h=`<div class="bar box"><span><b>Р${S.round}</b></span><span class="tr">${t.trump}: <span class="${S.trumpSuit==='H'||S.trumpSuit==='D'?'red':''}">${SUITS[S.trumpSuit]} ${sName(S.trumpSuit)}</span></span><span>${t.deck}: ${S.deck.length}${tin()?` (${tin()})`:` · ${t.changed}`}</span>${S.doublePending?'<span class="red">×2</span>':''}<span class="pi">${ON.me!==undefined?chatBtnH():''}<button id="rs">${ON.me!==undefined?t.leave:t.end}</button></span></div>
 ${trumpBanner?`<div class="tban" id="tb">${trumpBanner} ✕</div>`:''}
 <div class="pl">${S.players.map((p,i)=>`<div class="pi ${i===a?'on':''} ${p.out?'out':''}"><div class="pi-h">${avH(p)}<div class="pile ${wonPop[i]?'pop':''}" title="${t.pileTitle}">${p.won.length?`<i></i><i></i><i></i><span>${p.won.length}</span>`:''}</div></div><div class="pi-n"><b>${i===a?'▶ ':''}${esc(p.name)}</b></div><div class="pi-s">${t.hand}: ${p.hand.length} · ${t.pen}: ${p.pen}${p.out?' · '+t.out:''}${p.sit?' · '+t.sit:''}</div></div>`).join('')}</div>
 <div class="box mid"><div class="dk ${anim}">${S.deck.length?'<i></i><i></i><i></i>':''}${anim==='dw'?'<i class="fl"></i>':''}<span>${S.deck.length}</span></div><div class="tc ${flip?'flip':''}"><span>${t.trump}</span><b class="${S.trumpSuit==='H'||S.trumpSuit==='D'?'red':''}">${SUITS[S.trumpSuit]}</b></div></div>
-<div class="box tbl">${visibleTable(S).map((tb,ti)=>`<div class="t tbl-row ${ti===newTbl?'new':''}"><span>${esc(S.players[tb.p].name)} ${tb.kind==='lead'?t.lead:tb.kind==='cover'?t.cover:t.down}:</span>${tb.kind==='down'?[...Array(tb.n)].map(()=>'<div class="c b"></div>').join(''):tb.cards.map(c=>cardH(c)).join('')}</div>`).join('')||`<span style="color:var(--mut);font-size:13px">${t.emptyTbl}</span>`}</div>`;
+<div class="box tbl">${tblHtml}</div>`;
  if(S.phase==='lead'||S.phase==='respond'){const p=S.players[viewIdx];
   if(ON.me===undefined&&shown!==a)h+=`<div id="cur"><div>${t.passDev}<br><b>${esc(p.name)}</b></div><button id="show">${t.showCards}</button></div>`;
-  h+=`<div class="box"><div style="font-size:13px">${mine?`<b>${esc(p.name)}</b> — ${S.phase==='lead'?t.yourLead(maxLead(S,a)):t.yourCut(TR.target.length)}`:t.waitTurn(esc(S.players[a].name))}</div>${S.phase==='respond'?`<div class="t" style="margin-top:6px">${TR.target.map(c=>{const pc=p.hand.find(x=>x.id===pairs[c.id]);return `<div class="tgw" data-tid="${c.id}">${cardH(c,'tg')}${pc?cardH(pc,'ov pop'):''}</div>`}).join('')}</div>`:''}
+  h+=`<div id="act-box" class="box ${turnNudge?'turn-nudge':''}"><div style="font-size:13px">${mine?`<b>${esc(p.name)}</b> — ${S.phase==='lead'?t.yourLead(maxLead(S,a)):t.yourCut(TR.target.length)}`:t.waitTurn(esc(S.players[a].name))}</div>${S.phase==='respond'?`<div class="t" style="margin-top:6px">${TR.target.map(c=>{const pc=p.hand.find(x=>x.id===pairs[c.id]);return `<div class="tgw" data-tid="${c.id}">${cardH(c,'tg')}${pc?cardH(pc,'ov pop'):''}</div>`}).join('')}</div>`:''}
   <div class="t hd">${(shown===a||ON.me!==undefined)?p.hand.filter(c=>!Object.values(pairs).includes(c.id)).map((c,idx)=>cardH(c,(sel.has(c.id)?'s ':'')+(prevHandIds.has(c.id)?'':'new'))).join(''):''}</div>
-  ${!mine?'':S.phase==='lead'?`<button id="play" ${dis} style="width:100%">${t.play}</button>`:`<div class="util-row"><button id="cut" ${dis}>${t.cut}</button><button id="down" ${dis}>${t.putDown}</button></div>`}<div id="msg">${trMsg(msg)}</div></div>`}
+  ${!mine?'':S.phase==='lead'?`<button id="play" ${dis} style="width:100%">${t.play}</button>`:`<div class="act-row"><button id="cut" ${dis}>${t.cut}</button><button id="down" ${dis}>${t.putDown}</button></div>`}<div id="msg">${trMsg(msg)}</div></div>`}
  else if(S.phase==='sekaAsk'){const d=S.pending,q=d.list[d.i];h+=`<div class="box res-box"><b>СЕКА!</b><p style="font-size:14px;margin:6px 0"><b>${esc(S.players[q].name)}</b>, ${t.sekaQ}<br><small style="color:var(--mut)">${t.sekaSub}</small></p>${ON.me===undefined||q===ON.me?`<div class="util-row"><button id="yes" ${dis}>${t.join}</button><button id="no" ${dis}>${t.no}</button></div>`:`<i>${t.waitAns}</i>`}</div>`}
- else{const res=S.phase==='gameEnd';if(res)vibe([30,50,30]);h+=`<div class="box ${res?'res-win':'res-box'}"><b>${res?t.gameEnd+esc(S.champ.name):t.roundEnd}</b><table><tr><th>${t.thPl}</th><th>${t.thPts}</th><th>${t.thPen}</th><th>${t.thTot}</th><th>${t.thWin}</th></tr>${S.players.map(p=>`<tr><td>${esc(p.name)}${p.out?' ('+t.out+')':''}</td><td>${p.played?p.roundPts:'—'}</td><td>${p.played?p.roundPen:'—'}${p.bonus?' '+t.acesBonus:''}</td><td>${p.pen}</td><td>${p.wins}</td></tr>`).join('')}</table>${S.players.filter(p=>p.played).map(p=>`<div style="margin-top:8px;font-size:13px"><b>${esc(p.name)}</b>: ${t.cardsCnt(p.won.length,p.won.reduce((a,c)=>a+pts(c),0))}<div class="row" style="margin-top:4px">${p.won.slice().sort((x,y)=>x.s.localeCompare(y.s)||x.r-y.r).map(c=>cardH(c)).join('')||'—'}</div></div>`).join('')}<br>${res?'':`<button id="nx" ${dis} style="width:100%">${t.nextR}</button>`}</div>`}
+ else{const res=S.phase==='gameEnd';if(res&&prevTblLen!==-1){vibe([30,50,30]);sfx('win')}
+  const canRematch=ON.me===undefined||(usr&&(S.host===usr.id||(!S.host&&ON.me===0)));
+  h+=`<div class="box ${res?'res-win':'res-box'}"><b>${res?t.gameEnd+esc(S.champ.name):t.roundEnd}</b><table><tr><th>${t.thPl}</th><th>${t.thPts}</th><th>${t.thPen}</th><th>${t.thTot}</th><th>${t.thWin}</th></tr>${S.players.map(p=>`<tr><td>${esc(p.name)}${p.out?' ('+t.out+')':''}</td><td>${p.played?p.roundPts:'—'}</td><td>${p.played?p.roundPen:'—'}${p.bonus?' '+t.acesBonus:''}</td><td>${p.pen}</td><td>${p.wins}</td></tr>`).join('')}</table>${S.players.filter(p=>p.played).map(p=>`<div style="margin-top:8px;font-size:13px"><b>${esc(p.name)}</b>: ${t.cardsCnt(p.won.length,p.won.reduce((a,c)=>a+pts(c),0))}<div class="row" style="margin-top:4px">${p.won.slice().sort((x,y)=>x.s.localeCompare(y.s)||x.r-y.r).map(c=>cardH(c)).join('')||'—'}</div></div>`).join('')}<br>${!res?`<button id="nx" ${dis} style="width:100%">${t.nextR}</button>`:(canRematch?`<button id="rm" ${dis} style="width:100%">${t.rematch}</button>`:`<div style="color:var(--mut);font-size:13px;text-align:center">${t.waitRematch}</div>`)}</div>`}
  h+=`<details class="log-det"><summary>${t.logHdr} (${S.log.length})</summary><div id="log">${S.log.map(x=>'<div>'+esc(trLog(x))+'</div>').join('')}</div></details>`;$.innerHTML=h;
  prevTblLen=S.table.length;prevWon=S.players.map(p=>p.won.length);if(shown===a||ON.me!==undefined)prevHandIds=new Set(curHand.map(c=>c.id));
  $.querySelectorAll('.hd .c.new').forEach((el,i)=>{el.style.animationDelay=(i*0.04)+'s'});
  const L=$.querySelector('#log');if(L)L.scrollTop=L.scrollHeight;
- const b=id=>$.querySelector(id);b('#rs').onclick=()=>{if(ON.me!==undefined)return leaveRoom();S=null;localCfg=false;render()};
+ const b=id=>$.querySelector(id);
+ b('#rs').onclick=()=>{if(ON.me!==undefined)return leaveRoom();clearHold();clearTurn();S=null;localCfg=false;render()};
+ if(b('#ok-btn'))b('#ok-btn').onclick=()=>{clearHold();render()};
  if(b('#ch-btn'))b('#ch-btn').onclick=openChat;
  if(b('#tb'))b('#tb').onclick=()=>{trumpBanner='';render()};
  if(b('#show'))b('#show').onclick=()=>{shown=a;msg='';prevHandIds=new Set();render()};
  if(shown===a&&!busy)$.querySelectorAll('.hd .c').forEach(e=>{if(S.phase==='respond')e.onpointerdown=ev=>startDrag(ev,e.dataset.id,e);else e.onclick=()=>{const id=e.dataset.id;sel.has(id)?sel.delete(id):sel.add(id);vibe(8);render()}});
  $.querySelectorAll('.tg').forEach(e=>e.onclick=()=>{if(holding)assign(holding,e.dataset.id)});
  $.querySelectorAll('.ov').forEach(e=>e.onclick=()=>{for(const k in pairs)if(pairs[k]===e.dataset.id)delete pairs[k];render()});anim='';
- const go=f=>()=>{if(ON.me!==undefined){const i0=f===coverCards?S.T.target.map(c=>pairs[c.id]):[...sel];if(i0.includes(undefined)){msg=t.needAll;return render()}vibe(15);return onAct(f===playCards?'play':f===coverCards?'cover':'putdown',i0)}
- const ids=f===coverCards?S.T.target.map(c=>pairs[c.id]):[...sel];if(ids.includes(undefined)){msg=t.needAll;return render()}const r=f(S,a,ids);if(r.err)msg=r.err;else{msg='';sel.clear();pairs={};holding=null;vibe(15)}render()};
+ const pickCoverIds=()=>{const pIds=S.T.target.map(c=>pairs[c.id]);if(!pIds.includes(undefined))return pIds;
+  if(sel.size===S.T.target.length&&Object.keys(pairs).length===0){
+   const vp0=S.players[viewIdx],selCs=[...sel].map(id=>vp0.hand.find(c=>c.id===id)).filter(Boolean);
+   const asg=findValidCutAssignment(S.T.target,selCs,S.trumpSuit);return asg?asg.map(c=>c.id):[...sel];
+  }return null};
+ const go=f=>()=>{clearHold();
+  let ids;
+  if(f===coverCards){ids=pickCoverIds();if(!ids){msg=t.needAll;return render()}}
+  else ids=[...sel];
+  if(ON.me!==undefined){vibe(15);sfx('card');clearTurn();return onAct(f===playCards?'play':f===coverCards?'cover':'putdown',ids)}
+  const r=f(S,a,ids);if(r.err)msg=r.err;else{msg='';sel.clear();pairs={};holding=null;vibe(15);sfx('card');clearTurn()}render()};
  if(b('#play'))b('#play').onclick=go(playCards);if(b('#cut'))b('#cut').onclick=go(coverCards);if(b('#down'))b('#down').onclick=go(putDown);
  if(b('#yes'))b('#yes').onclick=()=>{if(ON.me!==undefined)return onAct('seka',[],true);answerSeka(S,true);render()};if(b('#no'))b('#no').onclick=()=>{if(ON.me!==undefined)return onAct('seka',[],false);answerSeka(S,false);render()};
- if(b('#nx'))b('#nx').onclick=()=>{if(ON.me!==undefined)return onAct('next');startNextRound(S);sel.clear();pairs={};holding=null;shown=-1;anim='sh';prevDeck=S.deck.length;prevTin=tin();prevTrump=S.trumpSuit;trumpBanner='';resetAnim();render()}}
+ if(b('#nx'))b('#nx').onclick=()=>{clearHold();clearTurn();seenTrickId=0;if(ON.me!==undefined)return onAct('next');startNextRound(S);sel.clear();pairs={};holding=null;shown=-1;anim='sh';prevDeck=S.deck.length;prevTin=tin();prevTrump=S.trumpSuit;trumpBanner='';resetAnim();render()};
+ if(b('#rm'))b('#rm').onclick=()=>{clearHold();clearTurn();seenTrickId=0;if(ON.me!==undefined)return onAct('rematch');S=newGame(S.players.length,S.players.map(p=>p.name),Math.random,S.players,0);sel.clear();pairs={};holding=null;msg='';shown=-1;anim='sh';prevDeck=S.deck.length;prevTin=tin();prevTrump=S.trumpSuit;trumpBanner='';resetAnim();render()}}
 
 /* ===== ОНЛАЙН ===== */
 let sb=null,usr=null,roomCode=localStorage.getItem('k24room')||null,view=null,pollT=null,chan=null,wait=[],mode='local',pendingRoom=new URLSearchParams(location.search).get('room');
@@ -690,14 +754,14 @@ async function sync(){if(!sb||!usr||!roomCode||mode!=='online')return;
  if(v&&v.view){if(!view||v.seq!==view.seq){view=v.view;view.seq=v.seq;enterGame()}return}
  const q=await sb.from('room_players').select('*').eq('room_code',roomCode).order('seat'),pl=q.data;
  if(q.error||!pl)return;
- if(!pl.length){roomCode=null;saveRoom();stopSync();resetChat();S=null;ON.me=undefined;view=null;renderOvl();showOnline();return}
+ if(!pl.length){roomCode=null;saveRoom();stopSync();resetChat();clearHold();clearTurn();S=null;ON.me=undefined;view=null;renderOvl();showOnline();return}
  if(JSON.stringify(pl)!==JSON.stringify(wait)){wait=pl;if(!S)showOnline()}}
-function enterGame(){const same=S&&S.round===view.round;if(!same){prevTin=0;prevTrump='';trumpBanner='';resetAnim()}busy=false;S=view;ON.me=view.me;sel.clear();pairs={};holding=null;shown=view.me;prevDeck=S.deck.length;anim='';render()}
+function enterGame(){const same=S&&S.round===view.round&&!(S.phase==='gameEnd'&&view.phase==='lead');if(!same){prevTin=0;prevTrump='';trumpBanner='';seenTrickId=0;clearHold();resetAnim()}clearTurn();busy=false;S=view;ON.me=view.me;sel.clear();pairs={};holding=null;shown=view.me;prevDeck=S.deck.length;anim='';render()}
 async function onAct(kind,ids,join){if(busy)return;busy=true;msg='';render();
  const r=await call({action:kind,code:roomCode,ids,join});busy=false;
  if(r.error){msg=r.error;render()}else{sel.clear();pairs={};holding=null;await sync();render()}}
-async function leaveRoom(){stopSync();busy=false;await call({action:'leave',code:roomCode});roomCode=null;saveRoom();resetChat();renderOvl();view=null;S=null;ON.me=undefined;wait=[];msg='';resetAnim();startSync();showOnline()}
-function showOnline(){mode='online';busy=false;try{localStorage.setItem('k24mode','online')}catch(e){}S=null;ON.me=undefined;const t=T();
+async function leaveRoom(){stopSync();busy=false;clearHold();clearTurn();seenTrickId=0;await call({action:'leave',code:roomCode});roomCode=null;saveRoom();resetChat();renderOvl();view=null;S=null;ON.me=undefined;wait=[];msg='';resetAnim();startSync();showOnline()}
+function showOnline(){mode='online';busy=false;clearHold();clearTurn();try{localStorage.setItem('k24mode','online')}catch(e){}S=null;ON.me=undefined;const t=T();
  const isHost=wait[0]&&usr&&wait[0].user_id===usr.id;let h=installH()+`<div class="top-nav"><button id="bk">${t.back}</button><div class="pi">${roomCode&&usr?chatBtnH():''}<button id="rl2">${t.rules}</button>${profBtnH()}</div></div><h2>${t.onlTitle}</h2>`;
  if(!cfgOk())h+=`<div class="box">${t.notCfg}</div>`;
  else if(!usr)h+=`<div class="box"><button id="g" style="width:100%">${t.gLogin}</button><div class="t" style="margin-top:10px"><input id="em" type="email" placeholder="Email"><button id="ml">${t.sendLink}</button></div><div class="t"><input id="gn" placeholder="${t.nick}" maxlength="14" value="${nick0()||''}"><button id="gs">${t.guest}</button></div><div id="msg">${esc(trMsg(msg))}</div></div>`;
@@ -710,8 +774,8 @@ function showOnline(){mode='online';busy=false;try{localStorage.setItem('k24mode
  if(b('#g'))b('#g').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
  if(b('#ml'))b('#ml').onclick=async()=>{const e=b('#em').value.trim();if(!e)return;const r=await sb.auth.signInWithOtp({email:e,options:{emailRedirectTo:location.origin+location.pathname}});msg=r.error?r.error.message:t.otpSent;showOnline()};
  if(b('#gs'))b('#gs').onclick=async()=>{const n=esc(b('#gn').value.trim())||t.guestDef;try{localStorage.setItem('k24nick',n)}catch(e){}const r=await sb.auth.signInAnonymously({options:{data:{name:n}}});if(r.error){msg=r.error.message;showOnline()}};
- if(b('#cr'))b('#cr').onclick=async()=>{msg='';const r=await call({action:'create'});if(r.code){roomCode=r.code;saveRoom();resetChat();setRec({code:r.code,r:0,end:false});wait=[];startSync()}else msg=r.error||'Қате';showOnline()};
- if(b('#jn'))b('#jn').onclick=async()=>{msg='';const r=await call({action:'join',code:b('#cd').value.trim().toUpperCase()});if(r.code){roomCode=r.code;saveRoom();resetChat();wait=[];startSync()}else msg=r.error||'Қате';showOnline()};
+ if(b('#cr'))b('#cr').onclick=async()=>{msg='';const r=await call({action:'create'});if(r.code){roomCode=r.code;saveRoom();resetChat();seenTrickId=0;setRec({code:r.code,r:0,end:false});wait=[];startSync()}else msg=r.error||'Қате';showOnline()};
+ if(b('#jn'))b('#jn').onclick=async()=>{msg='';const r=await call({action:'join',code:b('#cd').value.trim().toUpperCase()});if(r.code){roomCode=r.code;saveRoom();resetChat();seenTrickId=0;wait=[];startSync()}else msg=r.error||'Қате';showOnline()};
  if(b('#st'))b('#st').onclick=async()=>{msg='';const r=await call({action:'start',code:roomCode});if(r.error){msg=r.error;showOnline()}else sync()};
  if(b('#lv'))b('#lv').onclick=leaveRoom;
  if(b('#sh'))b('#sh').onclick=()=>{const u=location.origin+location.pathname+'?room='+roomCode,tx=(lang==='ru'?'Присоединяйтесь к игре «24»! Код: ':'«24» ойынына қосылыңыз! Код: ')+roomCode;if(navigator.share)navigator.share({title:'«24»',text:tx,url:u}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(u);msg=t.linkCopied;showOnline()}};
