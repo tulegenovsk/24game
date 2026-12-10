@@ -33,23 +33,23 @@ h2{margin:6px 0 10px;font-weight:700;letter-spacing:-.4px;font-size:24px}
 .lang-sw{display:inline-flex;background:var(--panel2);padding:3px;border-radius:10px;gap:2px}
 .lang-sw button{min-height:28px;padding:4px 10px;border-radius:8px;background:transparent;color:var(--mut);font-size:12px;font-weight:600;border:0}
 .lang-sw button.on{background:#636366;color:#fff;box-shadow:0 2px 5px rgba(0,0,0,.35)}
-.prof-pill{display:inline-flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 11px 4px 4px;min-height:34px;color:var(--txt);font-size:13px;font-weight:500}
-.prof-pill .av{width:26px;height:26px;font-size:12px}
-.prof-pill span{max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prof-pill{display:inline-flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 4px;min-height:36px;color:var(--txt);font-size:13px;font-weight:500}
+.prof-pill .av{width:28px;height:28px;font-size:12px}
+.prof-pill span{max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* Басты экран */
-.hero{text-align:center;padding:4px 0}
+.hero{text-align:center;padding:14px 0 10px}
 .app-icon{
-  width:60px;height:60px;margin:0 auto 8px;border-radius:16px;
+  width:68px;height:68px;margin:0 auto 10px;border-radius:18px;
   background:linear-gradient(160deg,#1c3b2b 0%,#0d1f17 100%);
   border:1px solid rgba(255,255,255,.16);
-  box-shadow:0 8px 22px rgba(0,0,0,.55);
+  box-shadow:0 10px 26px rgba(0,0,0,.55);
   display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1
 }
-.app-icon span{font-size:24px;color:#fff}
-.app-icon b{font-size:12px;color:var(--gold);letter-spacing:1px;margin-top:2px}
-.hero h1{margin:0;font-size:26px;font-weight:700;letter-spacing:-.6px}
-.hero p{margin:3px 0 0;font-size:13px;color:var(--mut)}
+.app-icon span{font-size:26px;color:#fff}
+.app-icon b{font-size:13px;color:var(--gold);letter-spacing:1px;margin-top:2px}
+.hero h1{margin:0;font-size:30px;font-weight:700;letter-spacing:-.6px}
+.hero p{margin:4px 0 0;font-size:14px;color:var(--mut)}
 
 .sec-lbl{font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.4px;text-transform:uppercase;margin:12px 4px 5px}
 .ios-group{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
@@ -67,12 +67,12 @@ h2{margin:6px 0 10px;font-weight:700;letter-spacing:-.4px;font-size:24px}
 button{background:var(--acc);color:#fff;border:0;border-radius:13px;padding:10px 16px;font-size:15px;font-weight:600;min-height:44px;cursor:pointer;font-family:inherit;transition:opacity .15s,transform .12s cubic-bezier(.22,1,.36,1)}
 button:active{transform:scale(.96);opacity:.88}
 button:disabled{opacity:.35;transform:none}
-.btn-stack{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-.btn-primary{width:100%;min-height:48px;font-size:16px;background:var(--acc);color:#fff;box-shadow:0 6px 20px rgba(10,132,255,.28)}
-.btn-online{width:100%;min-height:46px;font-size:16px;background:rgba(48,209,88,.15);color:var(--acc2);border:1px solid rgba(48,209,88,.32)}
+.btn-stack{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.btn-primary{width:100%;min-height:52px;font-size:17px;background:var(--acc);color:#fff;box-shadow:0 6px 20px rgba(10,132,255,.28)}
+.btn-online{width:100%;min-height:50px;font-size:16px;background:rgba(48,209,88,.15);color:var(--acc2);border:1px solid rgba(48,209,88,.32)}
 .util-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .btn-sec{background:var(--panel);color:var(--acc);border:1px solid var(--line);font-weight:500;font-size:14px}
-#rs,#bk,#so,#lv,#bk2,#rl2{background:var(--panel2);color:var(--txt);border:0;border-radius:10px;font-weight:500;min-height:28px;padding:4px 10px;font-size:12px}
+#rs,#bk,#so,#lv,#bk2,#rl2,#loc-bk{background:var(--panel2);color:var(--txt);border:0;border-radius:10px;font-weight:500;min-height:30px;padding:5px 11px;font-size:12px}
 #down,#no{background:var(--panel2);color:var(--txt)}
 input,select{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:16px;min-height:38px;font-family:inherit}
 .t input{flex:1;min-width:0}
@@ -89,6 +89,19 @@ input,select{background:var(--panel2);color:var(--txt);border:1px solid var(--li
 .pl .av{width:24px;height:24px;font-size:11px}
 .pi-n{width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}
 .pi-s{color:var(--mut);font-size:10px;white-space:nowrap}
+
+/* Статистика және Жетістіктер */
+.st-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+.st-card{background:var(--panel2);border-radius:12px;padding:8px 6px;text-align:center}
+.st-card b{display:block;font-size:18px;color:var(--txt)}
+.st-card span{font-size:11px;color:var(--mut)}
+.ach-list{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.ach{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:7px 9px;display:flex;align-items:center;gap:8px;opacity:.45}
+.ach.ok{opacity:1;border-color:rgba(255,214,10,.4);background:rgba(255,214,10,.08)}
+.ach-i{font-size:18px;flex:none}
+.ach-t{min-width:0;font-size:11px;line-height:1.25}
+.ach-t b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ach-t span{color:var(--mut);font-size:10px}
 
 /* Үстел және колода */
 .mid{display:flex;gap:22px;align-items:center;justify-content:center;padding:8px 14px;background:radial-gradient(90% 120% at 50% 0%,#123d2a 0%,#091f16 80%);border:1px solid rgba(48,209,88,.2);box-shadow:inset 0 0 28px rgba(0,0,0,.45)}
@@ -124,14 +137,15 @@ input,select{background:var(--panel2);color:var(--txt);border:1px solid var(--li
 .row .c{width:calc(var(--tcw)*.9);height:calc(var(--tch)*.9);font-size:calc(var(--tcw)*.28);margin-left:0}
 
 /* Чат белгішесі және қалқымалы терезелер */
-.chat-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;background:var(--panel2);color:var(--txt);border:0;border-radius:10px;min-height:28px;min-width:34px;padding:4px 8px;font-size:14px}
+.chat-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;background:var(--panel2);color:var(--txt);border:0;border-radius:10px;min-height:30px;min-width:34px;padding:4px 8px;font-size:14px}
 .chat-btn svg{width:16px;height:16px}
 .badge{position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;font-size:10px;font-weight:700;min-width:16px;height:16px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 4px}
 .badge:empty{display:none}
 .mod-bg{position:fixed;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:flex-end;justify-content:center;z-index:30;padding:12px}
 @media(min-width:600px){.mod-bg{align-items:center}}
-.mod{width:100%;max-width:440px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:0 20px 50px rgba(0,0,0,.7);animation:cardIn .22s cubic-bezier(.22,1,.36,1);max-height:82dvh;display:flex;flex-direction:column}
-.mod-hd{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.mod{width:100%;max-width:440px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:0 20px 50px rgba(0,0,0,.7);animation:cardIn .22s cubic-bezier(.22,1,.36,1);max-height:85dvh;display:flex;flex-direction:column}
+.mod-body{overflow-y:auto;padding-right:2px}
+.mod-hd{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:10px;flex:none}
 .mod-hd b{font-size:16px}
 .mod-x{background:var(--panel2);color:var(--mut);min-height:30px;width:30px;padding:0;border-radius:50%;font-size:14px;display:flex;align-items:center;justify-content:center}
 .ch-list{flex:1;min-height:180px;max-height:46dvh;overflow-y:auto;display:flex;flex-direction:column;gap:7px;padding:4px 2px}
@@ -342,19 +356,20 @@ if(typeof document!=='undefined'){
 let lang=localStorage.getItem('k24lang')==='ru'?'ru':'kk';
 const setLang=l=>{lang=l;try{localStorage.setItem('k24lang',l)}catch(e){};S?render():(mode==='online'?showOnline():setup());renderOvl()};
 const langH=()=>`<div class="lang-sw"><button type="button" data-lg="kk" class="${lang==='kk'?'on':''}">ҚАЗ</button><button type="button" data-lg="ru" class="${lang==='ru'?'on':''}">РУС</button></div>`;
-const bindLang=()=>$.querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>setLang(b.dataset.lg));
 const SN_L={kk:SN,ru:{S:'Пики',H:'Черви',D:'Бубны',C:'Трефы'}};
 const sName=s=>SN_L[lang][s]||SN[s];
 const rk=c=>(lang==='ru'&&c.r===5)?'Т':RANKS[c.r];
 const vibe=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 const CHAT_ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
 const TX={
- kk:{title:'«24» карта ойыны',sub:'Дәстүрлі карта ойыны',inst:'Телефонға орнатуға болады',instBtn:'Орнату',iosInst:'iPhone: Safari → «Бөлісу» ⬆ → «Басты экранға қосу»',
+ kk:{title:'«24»',sub:'2–4 ойыншыға арналған карта ойыны',inst:'Телефонға орнатуға болады',instBtn:'Орнату',iosInst:'iPhone: Safari → «Бөлісу» ⬆ → «Басты экранға қосу»',
   setLbl:'Ойын баптаулары',plCnt:'Ойыншы',plLbl:'Ойыншылар',
   foot:'Фотоны ауыстыру үшін дөңгелек белгішені басыңыз.',
-  start:'Бір телефонда бастау',online:'Онлайн ойнау',rules:'Ережелер',shareApp:'Бөлісу',tests:'Тестілер',
+  start:'Бастау',localBtn:'Бір телефонда ойнау',online:'Онлайн ойнау',rules:'Ережелер',shareApp:'Бөлісу',tests:'Тестілер',
   shareTitle:'«24» — онлайн карта ойыны',shareText:'«24» ойнап көр! Сілтемені ашып, достарыңмен телефоннан онлайн ойна ♠♥',copied:'Сілтеме көшірілді! Енді WhatsApp-қа жібере аласыз.',
   testsHdr:'Тестілер',prof:'Профиль',login:'Кіру',accType:(g)=>g?'Қонақ аккаунты':'Google / Email аккаунты',langLbl:'Тіл',
+  stGames:'Ойын',stWins:'Жеңіс',stRounds:'Раунд',achLbl:'Жетістіктер',
+  ach:[['🎮','Алғашқы ойын','1 ойын ойнау',s=>s.games>=1],['🏆','Алғашқы жеңіс','1 жеңіске жету',s=>s.wins>=1],['👑','Шебер','5 рет жеңу',s=>s.wins>=5],['🂡','Төрт туз','4 туз бонусы',s=>s.aces>=1],['🛡️','Таза жеңіс','0 айыппен жеңу',s=>s.cleanWin>=1],['🌐','Онлайн шебер','Онлайн ойын бітіру',s=>s.online>=1]],
   trump:'Козыр',changed:'ауысты',deck:'Колода',leave:'Шығу',end:'Аяқтау',
   tChg:(s)=>`Козыр ауысты! Жаңа козыр: ${SUITS[s]} ${sName(s)}`,
   tSame:(s)=>`Козыр картасы алынды — козыр ${SUITS[s]} ${sName(s)} болып қалды`,
@@ -375,12 +390,14 @@ const TX={
   startOnl:'Ойынды бастау',waitHost:'Бөлме иесі бастауын күтіңіз…',linkCopied:'Сілтеме көшірілді',
   otpSent:'Поштаңызға сілтеме жіберілді. Оны осы телефонда ашыңыз.',ruleTitle:'Ойын ережесі',backBtn:'← Артқа',
   chatTitle:'Бөлме чаты',chatEmpty:'Әзір хат жоқ. Бірінші болып жазыңыз!',chatPh:'Хабарлама жазу…',chatSend:'Жіберу'},
- ru:{title:'Карточная игра «24»',sub:'Народная карточная игра',inst:'Можно установить на телефон',instBtn:'Установить',iosInst:'iPhone: Safari → «Поделиться» ⬆ → «На экран «Домой»»',
+ ru:{title:'«24»',sub:'Карточная игра для 2–4 игроков',inst:'Можно установить на телефон',instBtn:'Установить',iosInst:'iPhone: Safari → «Поделиться» ⬆ → «На экран «Домой»»',
   setLbl:'Настройки игры',plCnt:'Игроки',plLbl:'Игроки',
   foot:'Нажмите на кружок, чтобы выбрать фото.',
-  start:'На одном телефоне',online:'Играть онлайн',rules:'Правила',shareApp:'Поделиться',tests:'Тесты',
+  start:'Начать игру',localBtn:'На одном телефоне',online:'Играть онлайн',rules:'Правила',shareApp:'Поделиться',tests:'Тесты',
   shareTitle:'«24» — карточная онлайн-игра',shareText:'Сыграем в «24»! Открывай ссылку и играй с друзьями онлайн прямо с телефона ♠♥',copied:'Ссылка скопирована! Можете отправить в WhatsApp.',
   testsHdr:'Тесты',prof:'Профиль',login:'Войти',accType:(g)=>g?'Гостевой аккаунт':'Google / Email аккаунт',langLbl:'Язык',
+  stGames:'Игр',stWins:'Побед',stRounds:'Раундов',achLbl:'Достижения',
+  ach:[['🎮','Первая партия','Сыграть 1 игру',s=>s.games>=1],['🏆','Первая победа','Победить 1 раз',s=>s.wins>=1],['👑','Мастер','5 побед в игре',s=>s.wins>=5],['🂡','Четыре туза','Бонус 4 тузов',s=>s.aces>=1],['🛡️','Чистая победа','Победа с 0 штрафа',s=>s.cleanWin>=1],['🌐','Онлайн-боец','Завершить онлайн-игру',s=>s.online>=1]],
   trump:'Козырь',changed:'сменился',deck:'Колода',leave:'Выйти',end:'Завершить',
   tChg:(s)=>`Козырь сменился! Новый козырь: ${SUITS[s]} ${sName(s)}`,
   tSame:(s)=>`Вытянута карта козыря — козырь остался ${SUITS[s]} ${sName(s)}`,
@@ -457,10 +474,24 @@ const isIos=()=>/iphone|ipad|ipod/i.test(navigator.userAgent);
 const installH=()=>standalone()?'':dip?`<div class="box inst"><span>${T().inst}</span><button id="inst">${T().instBtn}</button></div>`:isIos()?`<div class="box inst"><span>${T().iosInst}</span></div>`:'';
 const ON={};
 const tin=()=>S.trumpIn!==undefined?S.trumpIn:(S.trumpId?S.deck.findIndex(c=>c.id===S.trumpId)+1:0);
-let S=null,sel=new Set(),msg='',shown=-1,pairs={},holding=null,anim='',prevDeck=0,setupN=2,prevTin=0,prevTrump='',trumpBanner='',prevTblLen=0,prevHandIds=new Set(),prevWon=[];
+let S=null,sel=new Set(),msg='',shown=-1,pairs={},holding=null,anim='',prevDeck=0,setupN=2,localCfg=false,prevTin=0,prevTrump='',trumpBanner='',prevTblLen=0,prevHandIds=new Set(),prevWon=[],recR=0,recEnd=false;
 let profOpen=false,chatOpen=false,chatMsgs=[],chatLastId=0,chatUnread=0,chatReady=false,chatToast='',toastT=null;
 const P=(()=>{try{return JSON.parse(localStorage.getItem('k24p'))}catch(e){}})()||[0,1,2,3].map(i=>({name:'Ойыншы '+(i+1),av:''}));
 const saveP=()=>{try{localStorage.setItem('k24p',JSON.stringify(P))}catch(e){}};
+const DEF_ST=()=>({games:0,wins:0,rounds:0,aces:0,cleanWin:0,online:0});
+const stKey=()=>'k24st_'+(usr?usr.id:'loc');
+function getSt(){let a=DEF_ST();try{a={...a,...JSON.parse(localStorage.getItem(stKey())||'{}')}}catch(e){}
+ const ms=um().k24s;if(ms&&typeof ms==='object')for(const k in a)if(typeof ms[k]==='number')a[k]=Math.max(a[k],ms[k]);return a}
+function saveSt(st){try{localStorage.setItem(stKey(),JSON.stringify(st))}catch(e){}
+ if(sb&&usr)sb.auth.updateUser({data:{k24s:st}}).catch(()=>{})}
+function trackProgress(){if(!S)return;if(S.round===1&&S.phase==='lead'){recR=0;recEnd=false}
+ const meIdx=ON.me!==undefined?ON.me:0,meP=S.players[meIdx];if(!meP)return;
+ if(S.phase==='roundEnd'&&recR!==S.round&&meP.played){recR=S.round;const st=getSt();
+  const rw=meP.roundPen===0&&S.players.filter(x=>x.played&&x.roundPen===0).length===1;
+  if(rw)st.rounds++;if(meP.bonus)st.aces++;saveSt(st)}
+ if(S.phase==='gameEnd'&&!recEnd){recEnd=true;const st=getSt();st.games++;if(ON.me!==undefined)st.online++;
+  if(!meP.out){st.wins++;if(meP.pen===0)st.cleanWin++}saveSt(st)}}
+
 const avH=p=>p.av?`<img class="av" src="${esc(p.av)}">`:`<div class="av">${esc((p.name||'?')[0])}</div>`;
 const profBtnH=()=>`<button type="button" class="prof-pill" id="prof-btn">${usr?avH({av:um().avatar_url||um().picture||'',name:myNick()}):'<div class="av">👤</div>'}<span>${usr?myNick():T().login}</span></button>`;
 const chatBtnH=()=>`<button type="button" class="chat-btn" id="ch-btn" title="${T().chatTitle}">${CHAT_ICO}<span class="badge" id="chat-b">${chatUnread||''}</span></button>`;
@@ -481,15 +512,18 @@ function renderOvl(){
  let h='';
  if(chatToast&&!chatOpen)h+=`<div class="toast" id="tst-bar">💬 ${chatToast}</div>`;
  if(profOpen){
-  const t=T();
-  h+=`<div class="mod-bg" id="mod-bg"><div class="mod"><div class="mod-hd"><b>${t.prof}</b><button type="button" class="mod-x" id="mod-x">✕</button></div>`;
+  const t=T(),st=getSt();
+  const achH=`<div class="st-grid"><div class="st-card"><b>${st.games}</b><span>${t.stGames}</span></div><div class="st-card"><b>${st.wins}</b><span>${t.stWins}</span></div><div class="st-card"><b>${st.rounds}</b><span>${t.stRounds}</span></div></div>
+   <div class="sec-lbl" style="margin-top:8px">${t.achLbl}</div>
+   <div class="ach-list">${t.ach.map(([ic,nm,ds,fn])=>`<div class="ach ${fn(st)?'ok':''}"><div class="ach-i">${ic}</div><div class="ach-t"><b>${nm}</b><span>${ds}</span></div></div>`).join('')}</div>`;
+  h+=`<div class="mod-bg" id="mod-bg"><div class="mod"><div class="mod-hd"><b>${t.prof}</b><button type="button" class="mod-x" id="mod-x">✕</button></div><div class="mod-body">`;
   if(!cfgOk())h+=`<p style="font-size:14px;color:var(--mut)">${t.notCfg}</p>`;
-  else if(!usr)h+=`<button id="pg" style="width:100%">${t.gLogin}</button><div class="t" style="margin-top:10px"><input id="pem" type="email" placeholder="Email"><button id="pml">${t.sendLink}</button></div><div class="t"><input id="pgn" placeholder="${t.nick}" maxlength="14" value="${nick0()||''}"><button id="pgs">${t.guest}</button></div><div id="pmsg" style="color:var(--red);font-size:13px;margin-top:6px">${esc(trMsg(msg))}</div>`;
-  else h+=`<div class="pi" style="margin-bottom:12px">${avH({av:um().avatar_url||um().picture||'',name:myNick()})}<div><div style="font-weight:600">${myNick()}</div><div style="font-size:12px;color:var(--mut)">${esc(usr.email||t.accType(usr.is_anonymous))}</div></div></div>
+  else if(!usr)h+=`<button id="pg" style="width:100%">${t.gLogin}</button><div class="t" style="margin-top:10px"><input id="pem" type="email" placeholder="Email"><button id="pml">${t.sendLink}</button></div><div class="t"><input id="pgn" placeholder="${t.nick}" maxlength="14" value="${nick0()||''}"><button id="pgs">${t.guest}</button></div><div id="pmsg" style="color:var(--red);font-size:13px;margin-top:6px">${esc(trMsg(msg))}</div><div class="ios-group" style="margin-top:12px"><div class="ios-row"><label>${t.langLbl}</label>${langH()}</div></div>${achH}`;
+  else h+=`<div class="pi" style="margin-bottom:10px">${avH({av:um().avatar_url||um().picture||'',name:myNick()})}<div><div style="font-weight:600">${myNick()}</div><div style="font-size:12px;color:var(--mut)">${esc(usr.email||t.accType(usr.is_anonymous))}</div></div></div>
    <div class="ios-group"><div class="ios-row"><label>${t.nick}</label><input id="pnn" class="slot-inp" style="text-align:right" maxlength="14" value="${myNick()}"></div><div class="ios-row"><label>${t.langLbl}</label>${langH()}</div></div>
+   ${achH}
    <button id="pso" style="width:100%;margin-top:12px;background:rgba(255,69,58,.18);color:var(--red)">${t.signOut}</button>`;
-  if(!usr)h+=`<div class="ios-group" style="margin-top:12px"><div class="ios-row"><label>${t.langLbl}</label>${langH()}</div></div>`;
-  h+=`</div></div>`;
+  h+=`</div></div></div>`;
  }else if(chatOpen&&roomCode){
   const t=T();
   const listH=chatMsgs.length?chatMsgs.map(m=>`<div class="cm ${usr&&m.user_id===usr.id?'me':''}"><div class="cm-n">${esc(m.nick)}</div>${esc(m.text)}</div>`).join(''):`<div class="ch-empty">${t.chatEmpty}</div>`;
@@ -506,7 +540,7 @@ function renderOvl(){
  if(q('#pg'))q('#pg').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
  if(q('#pml'))q('#pml').onclick=async()=>{const e=q('#pem').value.trim();if(!e)return;const r=await sb.auth.signInWithOtp({email:e,options:{emailRedirectTo:location.origin+location.pathname}});msg=r.error?r.error.message:T().otpSent;renderOvl()};
  if(q('#pgs'))q('#pgs').onclick=async()=>{const n=esc(q('#pgn').value.trim())||T().guestDef;try{localStorage.setItem('k24nick',n)}catch(e){}const r=await sb.auth.signInAnonymously({options:{data:{name:n}}});if(r.error){msg=r.error.message;renderOvl()}else{profOpen=false;renderOvl()}};
- if(q('#pnn'))q('#pnn').onchange=()=>{try{localStorage.setItem('k24nick',esc(q('#pnn').value.trim()))}catch(e){};S?render():(mode==='online'?showOnline():setup())};
+ if(q('#pnn'))q('#pnn').onchange=()=>{const v=esc(q('#pnn').value.trim());try{localStorage.setItem('k24nick',v)}catch(e){};if(sb&&usr&&v)sb.auth.updateUser({data:{name:v}}).catch(()=>{});S?render():(mode==='online'?showOnline():setup())};
  if(q('#pso'))q('#pso').onclick=async()=>{stopSync();roomCode=null;saveRoom();await sb.auth.signOut();usr=null;profOpen=false;chatOpen=false;renderOvl();S=null;ON.me=undefined;mode==='online'?showOnline():setup()};
  if(q('#ch-list')){q('#ch-list').scrollTop=q('#ch-list').scrollHeight}
  if(q('#ch-form'))q('#ch-form').onsubmit=e=>{e.preventDefault();sendChat()};
@@ -516,9 +550,29 @@ function openChat(){chatOpen=true;chatUnread=0;chatToast='';updateChatBadge();re
 async function sendChat(){const inp=document.getElementById('ch-in');if(!inp)return;const txt=inp.value.trim();if(!txt)return;inp.value='';const r=await call({action:'chat',code:roomCode,text:txt});if(r.error)showToast(trMsg(r.error));else await syncChat()}
 
 function setup(){const t=T();
+ if(!localCfg){
+  $.innerHTML=`${installH()}
+  <div class="top-nav">${profBtnH()}<span></span></div>
+  <div class="hero"><div class="app-icon"><span>♠</span><b>24</b></div><h1>${t.title}</h1><p>${t.sub}</p></div>
+  <div class="btn-stack">
+    <button id="onl" class="btn-primary">${t.online}</button>
+    <button id="loc" class="btn-online">${t.localBtn}</button>
+    <div class="util-row"><button id="rl" class="btn-sec">${t.rules}</button><button id="shr" class="btn-sec">${t.shareApp}</button></div>
+  </div>
+  <div id="msg"></div><div id="okmsg"></div>`;
+  const q=x=>$.querySelector(x);if(q('#inst'))q('#inst').onclick=()=>{dip.prompt();dip=null;setup()};
+  q('#prof-btn').onclick=()=>{msg='';profOpen=true;renderOvl()};
+  q('#onl').onclick=()=>showOnline();
+  q('#loc').onclick=()=>{localCfg=true;setup()};
+  q('#rl').onclick=showRules;
+  q('#shr').onclick=async()=>{const u=location.origin+location.pathname,ok=q('#okmsg');ok.textContent='';
+   if(navigator.share){try{await navigator.share({title:t.shareTitle,text:t.shareText,url:u});return}catch(e){if(e&&e.name==='AbortError')return}}
+   try{await navigator.clipboard.writeText(u);ok.textContent=t.copied}catch(e){prompt(t.copied,u)}};
+  return;
+ }
  $.innerHTML=`${installH()}
- <div class="top-nav">${profBtnH()}${langH()}</div>
- <div class="hero"><div class="app-icon"><span>♠</span><b>24</b></div><h1>${t.title}</h1><p>${t.sub}</p></div>
+ <div class="top-nav"><button id="loc-bk">${t.backBtn}</button>${profBtnH()}</div>
+ <h2>${t.localBtn}</h2>
  <div class="sec-lbl">${t.setLbl}</div>
  <div class="ios-group">
    <div class="ios-row"><label>${t.plCnt}</label><div class="seg" id="ns">${[2,3,4].map(v=>`<button type="button" data-v="${v}" class="${setupN===v?'on':''}">${v}</button>`).join('')}</div></div>
@@ -526,13 +580,10 @@ function setup(){const t=T();
  <div class="sec-lbl">${t.plLbl}</div>
  <div class="ios-group" id="nm"></div>
  <div class="ios-foot">${t.foot}</div>
- <div class="btn-stack">
-   <button id="onl" class="btn-primary">${t.online}</button>
-   <button id="go" class="btn-online">${t.start}</button>
-   <div class="util-row"><button id="rl" class="btn-sec">${t.rules}</button><button id="shr" class="btn-sec">${t.shareApp}</button></div>
- </div>
- <div id="msg"></div><div id="okmsg"></div>`;
- bindLang();const q=x=>$.querySelector(x);if(q('#inst'))q('#inst').onclick=()=>{dip.prompt();dip=null;setup()};
+ <div class="btn-stack"><button id="go" class="btn-primary">${t.start}</button></div>
+ <div id="msg"></div>`;
+ const q=x=>$.querySelector(x);if(q('#inst'))q('#inst').onclick=()=>{dip.prompt();dip=null;setup()};
+ q('#loc-bk').onclick=()=>{localCfg=false;setup()};
  q('#prof-btn').onclick=()=>{msg='';profOpen=true;renderOvl()};
  const nm=()=>{q('#nm').innerHTML=[...Array(setupN)].map((_,i)=>{const dn=pName(P[i],i);return`<div class="ios-row"><span class="avw" data-i="${i}">${avH({av:P[i].av,name:dn})}</span><input type="file" accept="image/*" hidden data-f="${i}"><input class="slot-inp" data-n="${i}" value="${esc(dn)}" maxlength="14"></div>`}).join('');
   $.querySelectorAll('.avw').forEach(e=>e.onclick=()=>q(`[data-f="${e.dataset.i}"]`).click());
@@ -540,15 +591,11 @@ function setup(){const t=T();
   $.querySelectorAll('[data-f]').forEach(e=>e.onchange=()=>{const fl=e.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=64;const m=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,64,64);P[e.dataset.f].av=c.toDataURL('image/jpeg',.7);saveP();nm()};im.src=r.result};r.readAsDataURL(fl)})};
  nm();
  $.querySelectorAll('#ns button').forEach(b=>b.onclick=()=>{setupN=+b.dataset.v;setup()});
- q('#rl').onclick=showRules;q('#onl').onclick=()=>showOnline();
- q('#shr').onclick=async()=>{const u=location.origin+location.pathname,ok=q('#okmsg');ok.textContent='';
-  if(navigator.share){try{await navigator.share({title:t.shareTitle,text:t.shareText,url:u});return}catch(e){if(e&&e.name==='AbortError')return}}
-  try{await navigator.clipboard.writeText(u);ok.textContent=t.copied}catch(e){prompt(t.copied,u)}};
- q('#go').onclick=()=>{const n=setupN;
+ q('#go').onclick=()=>{const n=setupN;recR=0;recEnd=false;
   S=newGame(n,P.slice(0,n).map((p,i)=>pName(p,i)||((lang==='ru'?'Игрок ':'Ойыншы ')+(i+1))),Math.random,P.slice(0,n),0);sel.clear();pairs={};holding=null;msg='';shown=-1;anim='sh';prevDeck=S.deck.length;prevTin=tin();prevTrump=S.trumpSuit;trumpBanner='';resetAnim();render()}}
 const testH=r=>`<div class="box"><b>${T().testsHdr}: ${r.filter(x=>x.ok).length}/${r.length}</b><br>${r.map(x=>`<span class="${x.ok?'':'red'}">${x.ok?'✓':'✗'} ${x.i}. ${x.n} ${x.e}</span>`).join('<br>')}</div>`;
 
-function render(){if(!S)return setup();const t=T(),a=actor(S),TR=S.T,mine=ON.me===undefined||a===ON.me;if(ON.me!==undefined)shown=mine?a:-2;if(anim!=='sh'&&S.deck.length<prevDeck)anim='dw';prevDeck=S.deck.length;
+function render(){if(!S)return setup();trackProgress();const t=T(),a=actor(S),TR=S.T,mine=ON.me===undefined||a===ON.me;if(ON.me!==undefined)shown=mine?a:-2;if(anim!=='sh'&&S.deck.length<prevDeck)anim='dw';prevDeck=S.deck.length;
  let flip=false;
  if(prevTin>0&&tin()===0){flip=true;trumpBanner=prevTrump!==S.trumpSuit?t.tChg(S.trumpSuit):t.tSame(S.trumpSuit);vibe([20,40,20])}
  prevTin=tin();prevTrump=S.trumpSuit;
@@ -574,7 +621,7 @@ ${trumpBanner?`<div class="tban" id="tb">${trumpBanner} ✕</div>`:''}
  prevTblLen=S.table.length;prevWon=S.players.map(p=>p.won.length);if(shown===a||ON.me!==undefined)prevHandIds=new Set(curHand.map(c=>c.id));
  $.querySelectorAll('.hd .c.new').forEach((el,i)=>{el.style.animationDelay=(i*0.04)+'s'});
  const L=$.querySelector('#log');if(L)L.scrollTop=L.scrollHeight;
- const b=id=>$.querySelector(id);b('#rs').onclick=()=>{if(ON.me!==undefined)return leaveRoom();S=null;render()};
+ const b=id=>$.querySelector(id);b('#rs').onclick=()=>{if(ON.me!==undefined)return leaveRoom();S=null;localCfg=false;render()};
  if(b('#ch-btn'))b('#ch-btn').onclick=openChat;
  if(b('#tb'))b('#tb').onclick=()=>{trumpBanner='';render()};
  if(b('#show'))b('#show').onclick=()=>{shown=a;msg='';prevHandIds=new Set();render()};
@@ -598,9 +645,10 @@ const saveRoom=()=>{try{roomCode?localStorage.setItem('k24room',roomCode):localS
 const resetChat=()=>{chatMsgs=[];chatLastId=0;chatUnread=0;chatReady=false;chatOpen=false;chatToast=''};
 async function call(b){try{const r=await sb.functions.invoke('game',{body:{nick:myNick(),...b}});if(r.error)return{error:'Байланыс қатесі. Қайталаңыз.'};return r.data||{error:'Бос жауап'}}catch(e){return{error:'Байланыс қатесі'}}}
 async function initOnline(){if(!cfgOk())return;sb=supabase.createClient(K24.url,K24.key);const r=await sb.auth.getSession();usr=r.data.session?r.data.session.user:null;
- sb.auth.onAuthStateChange((ev,ses)=>{const u=ses?ses.user:null;if((u&&u.id)!==(usr&&usr.id)){usr=u;if(profOpen)renderOvl();if(mode==='online')boot();else if(!S)setup()}});
+ sb.auth.onAuthStateChange((ev,ses)=>{usr=ses?ses.user:null;if(profOpen)renderOvl();if(mode==='online')boot();else if(!S)setup()});
  const L=location.hash.includes('access_token')||location.search.includes('code=');
- if(pendingRoom||L||localStorage.getItem('k24mode')==='online'){mode='online';boot()}}
+ if(pendingRoom||L||localStorage.getItem('k24mode')==='online'){mode='online';boot()}
+ else if(usr&&!S)setup()}
 async function boot(){if(usr&&pendingRoom){const r=await call({action:'join',code:pendingRoom});history.replaceState(null,'',location.pathname);pendingRoom=null;if(r.code){roomCode=r.code;saveRoom();resetChat()}else msg=r.error}
  startSync();showOnline()}
 function stopSync(){clearInterval(pollT);pollT=null;if(chan&&sb){sb.removeChannel(chan);chan=null}}
@@ -626,7 +674,7 @@ async function sync(){if(!sb||!usr||!roomCode||mode!=='online')return;
  if(q.error||!pl)return;
  if(!pl.length){roomCode=null;saveRoom();stopSync();resetChat();S=null;ON.me=undefined;view=null;renderOvl();showOnline();return}
  if(JSON.stringify(pl)!==JSON.stringify(wait)){wait=pl;if(!S)showOnline()}}
-function enterGame(){const same=S&&S.round===view.round;if(!same){prevTin=0;prevTrump='';trumpBanner='';resetAnim()}S=view;ON.me=view.me;sel.clear();pairs={};holding=null;shown=view.me;prevDeck=S.deck.length;anim='';render()}
+function enterGame(){const same=S&&S.round===view.round;if(!same){prevTin=0;prevTrump='';trumpBanner='';resetAnim();if(view.round===1)recEnd=false}S=view;ON.me=view.me;sel.clear();pairs={};holding=null;shown=view.me;prevDeck=S.deck.length;anim='';render()}
 async function onAct(kind,ids,join){msg='';const r=await call({action:kind,code:roomCode,ids,join});if(r.error)msg=r.error;else{sel.clear();pairs={};holding=null}render();sync()}
 async function leaveRoom(){stopSync();await call({action:'leave',code:roomCode});roomCode=null;saveRoom();resetChat();renderOvl();view=null;S=null;ON.me=undefined;wait=[];msg='';resetAnim();startSync();showOnline()}
 function showOnline(){mode='online';try{localStorage.setItem('k24mode','online')}catch(e){}S=null;ON.me=undefined;const t=T();
@@ -636,22 +684,22 @@ function showOnline(){mode='online';try{localStorage.setItem('k24mode','online')
  else if(!roomCode)h+=`<div class="box"><button id="cr" style="width:100%">${t.createRm}</button><div class="t" style="margin-top:10px"><input id="cd" placeholder="${t.rmCode}" maxlength="5" style="text-transform:uppercase"><button id="jn">${t.joinRm}</button></div><div id="msg">${esc(trMsg(msg))}</div></div>`;
  else h+=`<div class="box"><div style="text-align:center;color:var(--mut);font-size:13px">${t.rmCode}</div><div class="code">${esc(roomCode)}</div><div class="t" style="justify-content:center"><button id="sh">${t.share}</button></div></div><div class="box"><b>${t.plLbl} (${wait.length}/4)</b>${wait.map(p=>`<div class="ios-row" style="padding:8px 0">${avH({av:esc(p.avatar),name:esc(p.nick)})}<span style="flex:1;margin-left:10px">${esc(p.nick)}</span></div>`).join('')}<br>${isHost?`<button id="st" style="width:100%;margin-bottom:8px" ${wait.length<2?'disabled':''}>${t.startOnl}</button>`:`<div style="color:var(--mut);margin-bottom:10px">${t.waitHost}</div>`}<button id="lv" style="width:100%">${t.leave}</button><div id="msg">${esc(trMsg(msg))}</div></div>`;
  $.innerHTML=h;const b=id=>$.querySelector(id);
- b('#rl2').onclick=showRules;b('#bk').onclick=()=>{mode='local';try{localStorage.removeItem('k24mode')}catch(e){}stopSync();setup()};
+ b('#rl2').onclick=showRules;b('#bk').onclick=()=>{mode='local';localCfg=false;try{localStorage.removeItem('k24mode')}catch(e){}stopSync();setup()};
  if(b('#prof-btn'))b('#prof-btn').onclick=()=>{msg='';profOpen=true;renderOvl()};
  if(b('#ch-btn'))b('#ch-btn').onclick=openChat;
  if(b('#g'))b('#g').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
  if(b('#ml'))b('#ml').onclick=async()=>{const e=b('#em').value.trim();if(!e)return;const r=await sb.auth.signInWithOtp({email:e,options:{emailRedirectTo:location.origin+location.pathname}});msg=r.error?r.error.message:t.otpSent;showOnline()};
  if(b('#gs'))b('#gs').onclick=async()=>{const n=esc(b('#gn').value.trim())||t.guestDef;try{localStorage.setItem('k24nick',n)}catch(e){}const r=await sb.auth.signInAnonymously({options:{data:{name:n}}});if(r.error){msg=r.error.message;showOnline()}};
- if(b('#cr'))b('#cr').onclick=async()=>{msg='';const r=await call({action:'create'});if(r.code){roomCode=r.code;saveRoom();resetChat();wait=[];startSync()}else msg=r.error||'Қате';showOnline()};
- if(b('#jn'))b('#jn').onclick=async()=>{msg='';const r=await call({action:'join',code:b('#cd').value.trim().toUpperCase()});if(r.code){roomCode=r.code;saveRoom();resetChat();wait=[];startSync()}else msg=r.error||'Қате';showOnline()};
+ if(b('#cr'))b('#cr').onclick=async()=>{msg='';const r=await call({action:'create'});if(r.code){roomCode=r.code;saveRoom();resetChat();recR=0;recEnd=false;wait=[];startSync()}else msg=r.error||'Қате';showOnline()};
+ if(b('#jn'))b('#jn').onclick=async()=>{msg='';const r=await call({action:'join',code:b('#cd').value.trim().toUpperCase()});if(r.code){roomCode=r.code;saveRoom();resetChat();recR=0;recEnd=false;wait=[];startSync()}else msg=r.error||'Қате';showOnline()};
  if(b('#st'))b('#st').onclick=async()=>{msg='';const r=await call({action:'start',code:roomCode});if(r.error){msg=r.error;showOnline()}else sync()};
  if(b('#lv'))b('#lv').onclick=leaveRoom;
  if(b('#sh'))b('#sh').onclick=()=>{const u=location.origin+location.pathname+'?room='+roomCode,tx=(lang==='ru'?'Присоединяйтесь к игре «24»! Код: ':'«24» ойынына қосылыңыз! Код: ')+roomCode;if(navigator.share)navigator.share({title:'«24»',text:tx,url:u}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(u);msg=t.linkCopied;showOnline()}};
  if(usr&&roomCode)sync()}
 const RULES_KK=[["Ойынның мақсаты", "«24» — 2–4 адам ойнайтын карта ойыны. Әр раундта карталарды жинап, ұпайды көп жинау керек. Ұпайы аз ойыншылар «айып» алады. Айыбы 25-ке жеткен ойыншы ойыннан шығады. Соңында қалған соңғы ойыншы жеңеді."], ["Карталар", "Ойында 24 карта бар: 4 масть (♠ Қарға, ♥ Жүрек, ♦ Бубна, ♣ Шыбық), әр мастьта 6 карта.\nҮлкендік реті: 9 < В (валет) < Д (дама) < К (король) < 10 < А (туз).\nКарта ұпайы: 9 = 0, В = 2, Д = 3, К = 4, 10 = 10, А = 11. Барлығы 120 ұпай."], ["Ойынның басы және козырь", "Әр ойыншыға 4 картадан таратылады, қалғаны колодада қалады. Козырь — ерекше күшті масть. Ол колоданың ортасындағы бір картадан анықталады. Сол картаны біреу колодадан тартқанда, келесі картаның масті жаңа козырь болады. Козырь бір-ақ рет ауысады."], ["Кім бірінші жүреді", "Қолында ең кіші козырь картасы бар ойыншы. Ешкімде козырь болмаса, бірінші ойыншы кездейсоқ таңдалады."], ["Жүріс", "Өз кезегінде 1–4 карта жүресіз, бәрі бір мастьтан болуы керек (мысалы ♠К және ♠10). Кемінде 1 карта жүру міндетті."], ["Кесу (жауап беру)", "Келесі ойыншы жүрілген әр картаны бөлек картамен «кеседі». 2 карта жүрілсе, 2 карта керек.\n1) Бір мастьтағы үлкенірек карта кеседі (♠Д картасы ♠9-ды кеседі).\n2) Козырь кез келген козырь емес картаны кеседі.\n3) Козырьды тек одан үлкен козырь кеседі.\n4) Басқа мастьтағы козырь емес карта кеспейді."], ["Кесе алмасаңыз", "Қолыңыздан сонша картаны «жабық» (беті төмен) қоясыз. Оны ешкім көрмейді. Кесе алсаңыз да, қаласаңыз, жабық қоюға болады."], ["Кім жинайды", "Біреу кессе, келесі ойыншы енді соның карталарын кесуге тырысады. Кім соңғы болып сәтті кессе, сол үстелдегі барлық карталарды (жабық карталарды да) жинайды. Ешкім кеспесе, бірінші жүрген ойыншы жинайды. Жинаған ойыншы келесі жүреді."], ["Карта алу және раундтың аяғы", "Әр айналымнан кейін колодадан карта алынады: қолда 4 карта болғанша. Колода бітсе, қолдағы карталарды ойнап бітіресіз. Барлық ойыншының қолы бос болғанда раунд аяқталады. Раунд бойы барлық ойыншыда карта саны бірдей."], ["Раундтың нәтижесі", "Әр ойыншының жинаған карталары барлығына көрсетіледі, ұпай есептеледі. Ең көп ұпайлы — жеңімпаз, ол айып алмайды. Қалғандары айып алады:\n2 ойыншы: 50 және одан көп — 2, 50-ден аз — 4.\n3 ойыншы: 40 және одан көп — 2, 40-тан аз — 4.\n4 ойыншы: 30 және одан көп — 2, 30-дан аз — 4.\nЕшбір карта жинамаса — 6 айып."], ["Сека", "Ең көп ұпайды бірнеше ойыншы бірдей жинаса, бұл — сека (мысалы 2 ойыншыда 60–60, 3 ойыншыда 45–45–30). Секада жеңімпаз жоқ, ең көп жинағандар айып алмайды. Қалғандарына кәдімгі айып жазылады, содан кейін олардан «келесі секаға қосыласыз ба?» деп сұралады. Келіскендер мен секадағы ойыншылар келесі раундты ойнайды, онда айып екі есе болады. Бас тартқан ойыншы сол раундты өткізеді және қосымша айып алмайды."], ["Төрт туз бонусы", "2-раундтан бастап, жеңімпаз төрт тузды (А) түгел жинаса, айыбынан 2 ұпай алынады (0-ден төмен түспейді)."], ["Ойыннан шығу және жеңіс", "Айып 25 немесе одан көп болса, ойыншы ойыннан шығады (24 болса, қалады). Бір ойыншы қалғанда ойын бітеді, сол жеңімпаз."], ["Қысқа мысал (3 ойыншы)", "Аяулым ♠К жүрді. Бота ♠10 арқылы кесті. Сәуле кесе алмады, сондықтан 1 картаны жабық қойды. Соңғы кескен Бота болғандықтан, үстелдегі 3 картаны (К, 10 және жабық карта) жинайды да, келесі жүреді."]];
 const RULES_RU=[["Цель игры", "«24» — карточная игра для 2–4 игроков. В каждом раунде нужно набрать больше очков. Игроки с меньшим числом очков получают штраф. При штрафе 25 и выше игрок выбывает. Последний оставшийся побеждает в партии."], ["Карты и очки", "В колоде 24 карты: 4 масти (♠ Пики, ♥ Черви, ♦ Бубны, ♣ Трефы), по 6 карт.\nСтаршинство: 9 < В < Д < К < 10 < Т (туз).\nОчки: 9 = 0, В = 2, Д = 3, К = 4, 10 = 10, Т = 11 (всего 120 очков)."], ["Начало и козырь", "Каждому раздаётся по 4 карты, остальное — колода. В середине колоды (~40–60%) лежит маркер-карта. Когда её вытягивают, козырем становится масть следующей карты в колоде. Смена козыря происходит ровно один раз."], ["Первый ход", "Первым ходит игрок с самым младшим козырем на руках. Если козырей ни у кого нет — первый игрок выбирается случайно."], ["Ход", "В свой ход можно пойти с 1–4 карт одной масти (например, ♠К и ♠10). Минимум 1 карта обязательна."], ["Бой (ответ)", "Следующий игрок должен побить каждую карту на столе отдельной картой:\n1) Старшая карта той же масти (♠Д бьёт ♠9).\n2) Козырь бьёт любую некозырную карту.\n3) Козырь бьётся только более старшим козырем.\n4) Некозырная карта другой масти не бьёт."], ["Если нечем бить (втёмную)", "Выкладываете столько же карт рубашкой вверх — их никто не видит. Положить карты втёмную можно, даже если у вас есть чем побить."], ["Кто забирает взятку", "Если кто-то побил, следующий игрок пытается побить уже его карты. Все карты со стола (включая закрытые) забирает последний успешно побивший; если никто не побил — забирает ходивший. Он же ходит следующим."], ["Добор и конец раунда", "После взятки все по очереди добирают из колоды до 4 карт. Когда колода пуста, доигрывают карты с рук. Раунд завершается, когда у всех пусто. Число карт у всех игроков всегда одинаковое."], ["Подсчёт и штрафы", "Собранные карты открываются, считаются очки. Победитель раунда штраф не получает. Остальные получают:\n2 игрока: ≥50 очков → 2, <50 → 4.\n3 игрока: ≥40 → 2, <40 → 4.\n4 игрока: ≥30 → 2, <30 → 4.\nНе взял ни одной карты → 6 штрафа."], ["Сека", "Если максимум очков набрали 2 и более игроков (например, 60–60 или 45–45–30) — это сека. Победителя нет, лидеры без штрафа. Остальным записывается обычный штраф и их спрашивают, присоединяются ли к следующей секе. Согласившиеся играют раунд со штрафами ×2; отказавшиеся пропускают раунд без штрафа."], ["Бонус 4 туза", "Со 2-го раунда победитель раунда, собравший все 4 туза, снимает с себя 2 очка штрафа (не ниже 0)."], ["Выбывание и победа", "При штрафе 25 и выше игрок выбывает (24 — остаётся). Когда остаётся один игрок, он объявляется победителем."], ["Короткий пример (3 игрока)", "Алия походила ♠К. Бота побила ♠10. Сауле положила 1 карту втёмную. Так как последней побила Бота, она забирает все 3 карты со стола и ходит следующей."]];
-function showRules(){const rls=lang==='ru'?RULES_RU:RULES_KK;$.innerHTML=`<div class="top-nav"><button id="bk2">${T().backBtn}</button>${langH()}</div><h2>${T().ruleTitle}</h2><div class="box rules">`+rls.map(r=>'<h3>'+r[0]+'</h3><p>'+r[1].split('\n').join('<br>')+'</p>').join('')+`</div><div style="text-align:center;margin-top:8px"><button id="tst" style="background:transparent;color:var(--mut);font-size:12px;min-height:30px;padding:4px 10px">${T().tests} (41)</button></div><div id="tr"></div>`;
- $.querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>{lang=b.dataset.lg;try{localStorage.setItem('k24lang',lang)}catch(e){};showRules()});
+function showRules(){const rls=lang==='ru'?RULES_RU:RULES_KK;$.innerHTML=`<div class="top-nav"><button id="bk2">${T().backBtn}</button>${profBtnH()}</div><h2>${T().ruleTitle}</h2><div class="box rules">`+rls.map(r=>'<h3>'+r[0]+'</h3><p>'+r[1].split('\n').join('<br>')+'</p>').join('')+`</div><div style="text-align:center;margin-top:8px"><button id="tst" style="background:transparent;color:var(--mut);font-size:12px;min-height:30px;padding:4px 10px">${T().tests} (41)</button></div><div id="tr"></div>`;
+ $.querySelector('#prof-btn').onclick=()=>{msg='';profOpen=true;renderOvl()};
  $.querySelector('#tst').onclick=()=>{$.querySelector('#tr').innerHTML=testH(runTests())};
  $.querySelector('#bk2').onclick=()=>{S?render():(mode==='online'?showOnline():setup())}}
 initOnline();
