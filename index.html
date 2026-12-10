@@ -1,88 +1,124 @@
 <!DOCTYPE html>
 <html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1020"><script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta name="theme-color" content="#000000"><script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="24"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>«24» карта ойыны</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0b3d24;color:#fff}
-#app{max-width:1000px;margin:auto;padding:10px}
+:root{
+  --bg:#000000;--panel:#1c1c1e;--panel2:#2c2c2e;--line:rgba(255,255,255,.1);
+  --txt:#ffffff;--mut:#8e8e93;--acc:#0a84ff;--acc2:#30d158;--gold:#ffd60a;--red:#ff453a;
+  --cw:clamp(52px,16.5vw,74px);--ch:calc(var(--cw)*1.45)
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:#000;-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--txt);
+  background:radial-gradient(120% 45% at 50% 0%,#0c2b1e 0%,#000000 68%) fixed;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;overscroll-behavior:none;touch-action:manipulation;
+  min-height:100vh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)
+}
+#app{max-width:540px;margin:auto;padding:12px 16px 28px}
+@media(min-width:700px){#app{padding:24px 16px 36px}}
+h2{margin:8px 0 12px;font-weight:700;letter-spacing:-.4px;font-size:26px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0}
 .bar,.pl,.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.box{background:#14633a;border-radius:10px;padding:8px 10px;margin:6px 0}
-.pl>div{background:#0e4f2e;border-radius:8px;padding:6px 10px;font-size:14px;border:2px solid transparent}
-.pl .on{border-color:#ffd54a}.pl .out{opacity:.4}
-.c{width:46px;height:66px;background:#fff;color:#111;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:18px;cursor:pointer;border:2px solid #999;user-select:none}
-.c.r{color:#c62828}.c.s{transform:translateY(-10px);border-color:#ffd54a}.c.b{background:repeating-linear-gradient(45deg,#1a237e,#1a237e 4px,#283593 4px,#283593 8px);cursor:default}
-.t{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}
-button{background:#ffd54a;border:0;border-radius:6px;padding:8px 14px;font-size:15px;cursor:pointer}button:disabled{opacity:.4}
-#log{height:150px;overflow:auto;font-size:13px;background:#0a2f1c;padding:6px;border-radius:8px}
-#msg{color:#ffb4a8;min-height:20px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #2f8a5a;padding:4px;text-align:center}
-#cur{position:fixed;inset:0;background:#000d;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;z-index:9;font-size:20px;text-align:center}
-.tr{color:#ffd54a;font-size:20px}.red{color:#ff8a80}details{font-size:13px}input,select{padding:6px;border-radius:6px;border:0}
-.av{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#2f8a5a;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
-.pi{display:flex;gap:8px;align-items:center}.pile{position:relative;width:34px;height:46px;margin-left:auto}.pile i,.dk i{position:absolute;inset:0;border-radius:5px;border:2px solid #fff;background:repeating-linear-gradient(45deg,#1a237e,#1a237e 4px,#283593 4px,#283593 8px)}
-.pile i:nth-child(2),.dk i:nth-child(2){transform:translate(2px,-2px)}.pile i:nth-child(3),.dk i:nth-child(3){transform:translate(4px,-4px)}.pile span,.dk span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;text-shadow:0 0 4px #000;z-index:2}
-.mid{display:flex;gap:24px;align-items:center;justify-content:center;padding:14px}.dk{position:relative;width:52px;height:74px}.tc{text-align:center}.tc b{font-size:34px}
+.bar{font-size:13px;justify-content:space-between;padding:10px 14px}
+.t{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+
+/* iOS Басты экран */
+.hero{text-align:center;padding:14px 0 6px}
+.app-icon{
+  width:68px;height:68px;margin:0 auto 10px;border-radius:18px;
+  background:linear-gradient(160deg,#1c3b2b 0%,#0d1f17 100%);
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 10px 26px rgba(0,0,0,.55);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1
+}
+.app-icon span{font-size:26px;color:#fff}
+.app-icon b{font-size:13px;color:var(--gold);letter-spacing:1px;margin-top:2px}
+.hero h1{margin:0;font-size:30px;font-weight:700;letter-spacing:-.6px}
+.hero p{margin:4px 0 0;font-size:14px;color:var(--mut)}
+
+.sec-lbl{font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.4px;text-transform:uppercase;margin:16px 4px 6px}
+.ios-group{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ios-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;min-height:52px}
+.ios-row+.ios-row{border-top:1px solid var(--line)}
+.ios-row label{font-size:15px;font-weight:500;flex:none}
+.ios-foot{font-size:12px;color:var(--mut);margin:6px 6px 0;line-height:1.4}
+
+.seg{display:flex;background:var(--panel2);padding:3px;border-radius:10px;gap:2px;flex:1;max-width:240px}
+.seg button{flex:1;min-height:32px;padding:5px 4px;border-radius:8px;background:transparent;color:var(--txt);font-size:13px;font-weight:500;border:0}
+.seg button.on{background:#636366;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+
+.slot-inp{flex:1;min-width:0;background:transparent;border:0;color:var(--txt);font-size:16px;font-weight:500;padding:6px 4px;outline:none}
+.coin-pill{display:inline-flex;align-items:center;gap:4px;background:rgba(255,214,10,.12);color:var(--gold);padding:4px 9px;border-radius:999px;font-size:13px;font-weight:600;flex:none}
+.coin-ico{width:14px;height:14px;flex:none}
+
+button{background:var(--acc);color:#fff;border:0;border-radius:14px;padding:12px 18px;font-size:16px;font-weight:600;min-height:48px;cursor:pointer;font-family:inherit;transition:opacity .15s,transform .1s}
+button:active{transform:scale(.98);opacity:.88}
+button:disabled{opacity:.35;transform:none}
+.btn-stack{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.btn-primary{width:100%;min-height:52px;font-size:17px;background:var(--acc);color:#fff;box-shadow:0 6px 20px rgba(10,132,255,.28)}
+.btn-online{width:100%;min-height:50px;font-size:16px;background:rgba(48,209,88,.15);color:var(--acc2);border:1px solid rgba(48,209,88,.32)}
+.util-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn-sec{background:var(--panel);color:var(--acc);border:1px solid var(--line);font-weight:500;font-size:15px}
+#rs,#bk,#so,#lv,#bk2,#rl2{background:var(--panel2);color:var(--txt);border:0;border-radius:12px;font-weight:500;min-height:36px;padding:7px 12px;font-size:13px}
+#down,#no{background:var(--panel2);color:var(--txt)}
+input,select{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:16px;min-height:40px;font-family:inherit}
+.t input{flex:1;min-width:0}
+
+/* Аватар және ойыншылар */
+.av{width:38px;height:38px;border-radius:50%;object-fit:cover;background:var(--panel2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;color:var(--acc);flex:none}
+.avw{cursor:pointer}
+.pi{display:flex;gap:8px;align-items:center}
+.pl{display:flex;gap:6px}
+.pl>div{flex:1 1 0;min-width:0;flex-direction:column;text-align:center;font-size:11px;padding:8px 4px;line-height:1.35;justify-content:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.pl .on{border-color:var(--acc);box-shadow:0 0 0 2px rgba(10,132,255,.28)}
+.pl .out{opacity:.4}
+
+/* Үстел және колода */
+.mid{display:flex;gap:28px;align-items:center;justify-content:center;padding:16px;background:radial-gradient(90% 120% at 50% 0%,#123d2a 0%,#091f16 80%);border:1px solid rgba(48,209,88,.2);box-shadow:inset 0 0 36px rgba(0,0,0,.45)}
+.dk{position:relative;width:52px;height:74px}
+.tc{text-align:center;font-size:13px;color:#b8e6cc}.tc b{font-size:32px;display:block;margin-top:2px}
+.pile{position:relative;width:34px;height:46px;margin:6px auto 0;flex:none}.pile:empty{display:none}
+.pile i,.dk i{position:absolute;inset:0;border-radius:6px;border:2px solid #fbfbfd;background:repeating-linear-gradient(45deg,#1d3557,#1d3557 4px,#2b4c7e 4px,#2b4c7e 8px)}
+.pile i:nth-child(2),.dk i:nth-child(2){transform:translate(2px,-2px)}.pile i:nth-child(3),.dk i:nth-child(3){transform:translate(4px,-4px)}
+.pile span,.dk span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;text-shadow:0 1px 4px #000;z-index:2}
 @keyframes sh{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg) translateX(-8px)}75%{transform:rotate(10deg) translateX(8px)}}.dk.sh{animation:sh .6s 3}
 @keyframes fl{from{transform:translate(0,0);opacity:1}to{transform:translate(0,110px) scale(.7);opacity:0}}.dk i.fl{animation:fl .6s forwards;z-index:3}
-.tgw{position:relative;width:46px;height:66px;margin-right:16px;margin-bottom:12px}.tg{outline:2px dashed #ffd54a}.ov{position:absolute;left:14px;top:16px;z-index:2;box-shadow:0 2px 6px #000}.hd .c{touch-action:none}
-.slot{display:flex;gap:8px;align-items:center;margin:4px 0}.avw{cursor:pointer}
 
-/* ===== телефонға бейімдеу ===== */
-:root{--cw:clamp(40px,14.5vw,62px);--ch:calc(var(--cw)*1.43)}
-html{-webkit-text-size-adjust:100%}
-body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;min-height:100vh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-#app{padding:8px}h2{margin:6px 0}
-.c{width:var(--cw);height:var(--ch);font-size:calc(var(--cw)*.4)}
-.tgw{width:var(--cw);height:var(--ch)}.ov{left:calc(var(--cw)*.3);top:calc(var(--cw)*.35)}
-.hd{flex-wrap:nowrap;justify-content:center;gap:calc(var(--cw)*.1)}
-.pl{display:flex;gap:5px}.pl>div{flex:1 1 0;min-width:0;flex-direction:column;text-align:center;font-size:11px;padding:6px 3px;line-height:1.3;justify-content:flex-start}.pl .pile{margin:6px auto 0;flex:none}#rs{min-height:34px;font-size:13px;padding:4px 10px}
-.av{width:38px;height:38px}
-.bar{font-size:13px;gap:6px}.box{padding:8px}
-button{min-height:44px;font-size:16px}input,select{font-size:16px;min-height:38px}
-table{font-size:12px}.row .c{width:calc(var(--cw)*.72);height:calc(var(--ch)*.72);font-size:calc(var(--cw)*.28)}
-#log{height:110px}.inst{background:#1b5e20;display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:14px}
-.mid{padding:8px}.tc b{font-size:28px}
-@media (min-width:700px){#app{padding:16px}}
-.code{font-size:40px;letter-spacing:8px;font-weight:700;color:#ffd54a;text-align:center}.t input{flex:1;min-width:0}
-
-/* ===== жаңа стиль: қараңғы минимализм ===== */
-:root{--bg:#0b1020;--panel:#141a38;--line:#262f5a;--txt:#e8ecff;--mut:#8f9ac6;--acc:#7c9cff;--acc2:#5eead4;--cw:clamp(52px,16.5vw,76px);--ch:calc(var(--cw)*1.45)}
-body{background:radial-gradient(120% 70% at 50% 0%,#1d2658 0%,var(--bg) 62%) fixed;color:var(--txt);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-h2{font-weight:600;letter-spacing:.2px}
-.box{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:20px}
-.felt,.mid{background:radial-gradient(90% 120% at 50% 0%,#2a3a8f 0%,#1a2358 70%);border:0;box-shadow:inset 0 0 40px rgba(0,0,0,.35)}
-.mid{justify-content:center}
-button{background:linear-gradient(135deg,var(--acc),#a78bfa);color:#0b1020;border:0;border-radius:999px;font-weight:600;padding:10px 20px}
-button:disabled{opacity:.35}
-#rs,#bk,#so,#lv,#bk2{background:transparent;color:var(--mut);border:1px solid var(--line);font-weight:500}
-input,select{background:#0e1430;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
-.pl>div{background:var(--panel);border:1px solid var(--line);border-radius:18px}
-.pl .on{border-color:var(--acc);box-shadow:0 0 0 2px rgba(124,156,255,.35)}
-.av{border-radius:14px;background:#2b3570}
-.tr{color:var(--acc2)}.red{color:#fb7185}
-.tg{outline:2px dashed var(--acc2);outline-offset:3px}
-.inst{background:var(--panel)}
-.code{color:var(--acc2)}
-#log{background:rgba(255,255,255,.04);color:var(--mut);border-radius:14px;font-size:12px}
-#msg{color:#fda4af}
-table{color:var(--txt)}td,th{border:1px solid var(--line)}th{background:var(--panel)}
-#cur{background:rgba(5,8,20,.94)}
-.c{display:block;position:relative;background:#fbfbfd;color:#111827;border:0;border-radius:calc(var(--cw)*.14);box-shadow:0 0 0 1px rgba(0,0,0,.1),0 3px 8px rgba(0,0,0,.4);font-weight:600;flex:none}
+/* Карталар */
+.c{width:var(--cw);height:var(--ch);display:block;position:relative;background:#fbfbfd;color:#111827;border:0;border-radius:calc(var(--cw)*.14);box-shadow:0 0 0 1px rgba(0,0,0,.1),0 4px 10px rgba(0,0,0,.42);font-weight:600;flex:none;cursor:pointer;user-select:none}
 .c.r{color:#e11d48}
 .c .k{position:absolute;left:calc(var(--cw)*.1);top:calc(var(--cw)*.06);font-size:calc(var(--cw)*.3);line-height:1.05;text-align:center}
 .c .k i{display:block;font-style:normal;font-size:.85em}
 .c .m{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:calc(var(--cw)*.62);padding:calc(var(--cw)*.16) 0 0 calc(var(--cw)*.12);opacity:.95}
-.c.b{background:repeating-linear-gradient(45deg,#2a3475,#2a3475 5px,#3d4aa6 5px,#3d4aa6 10px);box-shadow:0 0 0 2px #fbfbfd,0 3px 8px rgba(0,0,0,.4)}
-.c.s{transform:translateY(-16px);box-shadow:0 0 0 2px var(--acc2),0 10px 18px rgba(0,0,0,.5)}
-.pile i,.dk i{background:repeating-linear-gradient(45deg,#2a3475,#2a3475 4px,#3d4aa6 4px,#3d4aa6 8px);border:2px solid #fbfbfd}
-.hd{padding-left:calc(var(--cw)*.1);gap:0;margin-top:34px;margin-bottom:6px}
-.hd .c{margin-left:calc(var(--cw)*-.1);transition:transform .15s}
+.c.b{background:repeating-linear-gradient(45deg,#1d3557,#1d3557 5px,#2b4c7e 5px,#2b4c7e 10px);box-shadow:0 0 0 2px #fbfbfd,0 3px 8px rgba(0,0,0,.4);cursor:default}
+.c.s{transform:translateY(-16px);box-shadow:0 0 0 2.5px var(--acc),0 10px 20px rgba(0,0,0,.5)}
+.tgw{position:relative;width:var(--cw);height:var(--ch);margin-right:16px;margin-bottom:12px}
+.tg{outline:2px dashed var(--acc2);outline-offset:3px}
+.ov{position:absolute;left:calc(var(--cw)*.3);top:calc(var(--cw)*.35);z-index:2;box-shadow:0 4px 12px rgba(0,0,0,.55)}
+.hd{flex-wrap:nowrap;justify-content:center;padding-left:calc(var(--cw)*.1);gap:0;margin-top:34px;margin-bottom:8px}
+.hd .c{touch-action:none;margin-left:calc(var(--cw)*-.1);transition:transform .15s}
 .hd .c:nth-child(1){transform:rotate(-8deg) translateY(5px)}.hd .c:nth-child(2){transform:rotate(-3deg)}.hd .c:nth-child(3){transform:rotate(3deg)}.hd .c:nth-child(4){transform:rotate(8deg) translateY(5px)}
 .hd .c.s{transform:translateY(-18px) rotate(0)!important;z-index:3}
-.row .c{margin-left:0}.pile:empty{display:none}html{background:#0b1020}
-.slot{color:var(--txt)}
-.rules h3{margin:14px 0 4px;color:var(--acc2);font-size:15px}.rules p{margin:0;font-size:14px;line-height:1.5;color:#d6dcff}
+.row .c{width:calc(var(--cw)*.72);height:calc(var(--ch)*.72);font-size:calc(var(--cw)*.28);margin-left:0}
+
+/* Мәтін, лог, кесте */
+.tr{color:var(--acc2);font-weight:600;font-size:15px}.red{color:var(--red)}
+.tban{background:rgba(255,214,10,.14);border:1px solid rgba(255,214,10,.35);color:var(--gold);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:600;text-align:center;margin:8px 0}
+.inst{background:var(--panel);display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:14px}
+.inst button{min-height:36px;padding:6px 14px;font-size:14px;border-radius:10px}
+.code{font-size:38px;letter-spacing:8px;font-weight:700;color:var(--acc2);text-align:center;margin:4px 0}
+#log{height:110px;overflow:auto;background:var(--panel);border:1px solid var(--line);color:var(--mut);padding:10px 12px;border-radius:14px;font-size:12px;line-height:1.45;margin-top:10px}
+#msg{color:var(--red);min-height:20px;font-size:14px;margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+td,th{border:1px solid var(--line);padding:6px 4px;text-align:center}
+th{background:var(--panel2);font-weight:600}
+#cur{position:fixed;inset:0;background:rgba(0,0,0,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center;z-index:9;font-size:20px;text-align:center;padding:20px}
+.rules h3{margin:16px 0 4px;color:var(--acc2);font-size:16px}.rules p{margin:0;font-size:14px;line-height:1.55;color:#d1d1d6}
 </style></head><body><div id="app"></div>
 <script>
 /* ===== ОЙЫН ЛОГИКАСЫ (интерфейссіз) ===== */
@@ -105,7 +141,7 @@ function newGame(n,names,rnd=Math.random,prof=[],stake=0){const S={stake,pot:sta
 function dealRound(S){const act=active(S),rnd=S.rnd;S.deck=shuffleDeck(createDeck(),rnd);S.table=[];
  S.players.forEach(p=>{p.hand=[];p.won=[];p.bonus=false;p.played=!p.out&&!p.sit;if(!p.played){p.roundPts=0;p.roundPen=0}});
  for(let k=0;k<4;k++)act.forEach(i=>S.players[i].hand.push(S.deck.shift()));
- const L=S.deck.length,lo=Math.max(1,Math.round(L*.4)),hi=Math.min(L-2,Math.round(L*.6)),k=lo+Math.floor(rnd()*(hi-lo+1)); // колоданың ортасы // колодада бірінші де, соңғы да емес
+ const L=S.deck.length,lo=Math.max(1,Math.round(L*.4)),hi=Math.min(L-2,Math.round(L*.6)),k=lo+Math.floor(rnd()*(hi-lo+1));
  S.trumpId=S.deck[k].id;S.trumpSuit=S.deck[k].s;log(S,`— ${S.round}-раунд. Козыр: ${SUITS[S.trumpSuit]} ${SN[S.trumpSuit]}`);
  const st=determineStarter(S);S.T={leader:st};S.phase='lead';validateState(S)}
 function determineTrump(){}
@@ -120,7 +156,7 @@ function take(S,p,ids){const h=S.players[p].hand;if(new Set(ids).size!==ids.leng
 function remove(S,p,cs){S.players[p].hand=S.players[p].hand.filter(c=>!cs.includes(c))}
 function playCards(S,p,ids){if(S.phase!=='lead'||p!==S.T.leader)return{err:'Қазір сіздің кезегіңіз емес.'};
  const cs=take(S,p,ids);if(!cs||!cs.length)return{err:'Кемінде 1 карта таңдаңыз.'};
- if(CFG.LEAD_SAME_SUIT&&new Set(cs.map(c=>c.s)).size>1)return{err:'Сека болса, секадағы ойыншыларға айып жоқ, қалғандарына кәдімгі айып жазылады (карта алмаса — 6) және олардан келесі секаға қосылатыны сұралады. Келесі раундты секадағы және келіскен ойыншылар ойнайды, айып екі еселенеді; бас тартқан раундты өткізеді, қосымша айып алмайды. Бір жүріспен тек бір мастьтағы карталарды жүруге болады.'};
+ if(CFG.LEAD_SAME_SUIT&&new Set(cs.map(c=>c.s)).size>1)return{err:'Бір жүріспен тек бір мастьтағы карталарды жүруге болады.'};
  const mx=maxLead(S,p);if(cs.length>mx)return{err:`Қарсыластардың қолында карта аз: ең көбі ${mx} карта жүре аласыз.`};
  remove(S,p,cs);S.table.push({p,kind:'lead',cards:cs});S.T.lead=cs;S.T.target=cs;S.T.lastCutter=null;
  S.T.queue=order(S,p).slice(1).filter(i=>S.players[i].hand.length>0);S.T.qi=0;
@@ -246,10 +282,11 @@ let dip=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;if(!S)setup()});
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 const isIos=()=>/iphone|ipad|ipod/i.test(navigator.userAgent);
-const installH=()=>standalone()?'':dip?'<div class="box inst"><span>📲 Ойынды телефонға орнатыңыз</span><button id="inst">Орнату</button></div>':isIos()?'<div class="box inst"><span>📲 iPhone: Safari-де «Бөлісу» ⬆ → «Басты экранға қосу»</span></div>':'';
+const installH=()=>standalone()?'':dip?'<div class="box inst"><span>Телефонға орнатуға болады</span><button id="inst">Орнату</button></div>':isIos()?'<div class="box inst"><span>iPhone: Safari → «Бөлісу» ⬆ → «Басты экранға қосу»</span></div>':'';
+const COIN='<svg class="coin-ico" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10" opacity=".25"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">₸</text></svg>';
 const ON={};
 const tin=()=>S.trumpIn!==undefined?S.trumpIn:(S.trumpId?S.deck.findIndex(c=>c.id===S.trumpId)+1:0);
-let S=null,sel=new Set(),msg='',shown=-1,pairs={},holding=null,anim='',prevDeck=0;
+let S=null,sel=new Set(),msg='',shown=-1,pairs={},holding=null,anim='',prevDeck=0,setupN=2,setupSk=100,prevTin=0,prevTrump='',trumpBanner='';
 const P=(()=>{try{return JSON.parse(localStorage.getItem('k24p'))}catch(e){}})()||[0,1,2,3].map(i=>({name:'Ойыншы '+(i+1),av:'',coins:1000}));
 const saveP=()=>{try{localStorage.setItem('k24p',JSON.stringify(P))}catch(e){}};
 const avH=p=>p.av?`<img class="av" src="${p.av}">`:`<div class="av">${(p.name||'?')[0]}</div>`;
@@ -262,30 +299,49 @@ function startDrag(ev,id,el){ev.preventDefault();let mv=0;const g=el.cloneNode(t
  addEventListener('pointermove',m);addEventListener('pointerup',up)}const $=document.getElementById('app');
 const cardH=(c,x='')=>`<div class="c ${isRed(c)?'r':''} ${x}" data-id="${c.id}"><span class="k">${RANKS[c.r]}<i>${SUITS[c.s]}</i></span><span class="m">${SUITS[c.s]}</span></div>`;
 function setup(){P.forEach(p=>{if(p.coins<50)p.coins=500});
- $.innerHTML=`${installH()}<h2>«24» карта ойыны</h2><div class="box">Ойыншылар: <select id="n"><option>2</option><option>3</option><option>4</option></select> Тігу: <select id="sk"><option value="0">Тігусіз</option><option value="50">50</option><option value="100" selected>100</option><option value="200">200</option></select>
- <div id="nm"></div><button id="go">Бастау</button> <button id="rl">Ережелер</button> <button id="onl">🌐 Онлайн</button> <button id="tst">Тестілер</button><div id="msg"></div><small>Фотоны басып таңдаңыз. Ақша осы құрылғыда сақталады.</small></div><div id="tr"></div>${rules()}`;
+ $.innerHTML=`${installH()}
+ <div class="hero"><div class="app-icon"><span>♠</span><b>24</b></div><h1>«24» карта ойыны</h1><p>Қазақтың дәстүрлі карта ойыны</p></div>
+ <div class="sec-lbl">Ойын баптаулары</div>
+ <div class="ios-group">
+   <div class="ios-row"><label>Ойыншы</label><div class="seg" id="ns">${[2,3,4].map(v=>`<button type="button" data-v="${v}" class="${setupN===v?'on':''}">${v}</button>`).join('')}</div></div>
+   <div class="ios-row"><label>Тігу</label><div class="seg" id="sks">${[[0,'Жоқ'],[50,'50'],[100,'100'],[200,'200']].map(([v,t])=>`<button type="button" data-v="${v}" class="${setupSk===v?'on':''}">${t}</button>`).join('')}</div></div>
+ </div>
+ <div class="sec-lbl">Ойыншылар</div>
+ <div class="ios-group" id="nm"></div>
+ <div class="ios-foot">Фотоны ауыстыру үшін дөңгелек белгішені басыңыз. Ұпай осы құрылғыда сақталады.</div>
+ <div class="btn-stack">
+   <button id="go" class="btn-primary">Ойынды бастау</button>
+   <button id="onl" class="btn-online">Онлайн ойнау</button>
+   <div class="util-row"><button id="rl" class="btn-sec">Ережелер</button><button id="tst" class="btn-sec">Тестілер</button></div>
+ </div>
+ <div id="msg"></div><div id="tr"></div>`;
  const q=x=>$.querySelector(x);if(q('#inst'))q('#inst').onclick=()=>{dip.prompt();dip=null;setup()};
- const nm=()=>{q('#nm').innerHTML=[...Array(+q('#n').value)].map((_,i)=>`<div class="slot"><span class="avw" data-i="${i}">${avH(P[i])}</span><input type="file" accept="image/*" hidden data-f="${i}"><input data-n="${i}" value="${P[i].name}" maxlength="14"><span>🪙 ${P[i].coins}</span></div>`).join('');
+ const nm=()=>{q('#nm').innerHTML=[...Array(setupN)].map((_,i)=>`<div class="ios-row"><span class="avw" data-i="${i}">${avH(P[i])}</span><input type="file" accept="image/*" hidden data-f="${i}"><input class="slot-inp" data-n="${i}" value="${P[i].name}" maxlength="14"><span class="coin-pill">${COIN}${P[i].coins}</span></div>`).join('');
   $.querySelectorAll('.avw').forEach(e=>e.onclick=()=>q(`[data-f="${e.dataset.i}"]`).click());
   $.querySelectorAll('[data-n]').forEach(e=>e.oninput=()=>{P[e.dataset.n].name=e.value;saveP()});
   $.querySelectorAll('[data-f]').forEach(e=>e.onchange=()=>{const fl=e.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=64;const m=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,64,64);P[e.dataset.f].av=c.toDataURL('image/jpeg',.7);saveP();nm()};im.src=r.result};r.readAsDataURL(fl)})};
- nm();q('#n').onchange=nm;q('#rl').onclick=showRules;q('#onl').onclick=()=>showOnline();q('#tst').onclick=()=>{q('#tr').innerHTML=testH(runTests())};
- q('#go').onclick=()=>{const n=+q('#n').value,sk=+q('#sk').value,low=P.slice(0,n).find(p=>p.coins<sk);if(low){q('#msg').textContent=low.name+': ақша жетпейді, тігуді азайтыңыз.';return}
-  P.slice(0,n).forEach(p=>{p.name=p.name||'Ойыншы'});S=newGame(n,P.slice(0,n).map(p=>p.name),Math.random,P.slice(0,n),sk);sel.clear();pairs={};holding=null;msg='';shown=-1;anim='sh';prevDeck=S.deck.length;render()}}
+ nm();
+ $.querySelectorAll('#ns button').forEach(b=>b.onclick=()=>{setupN=+b.dataset.v;setup()});
+ $.querySelectorAll('#sks button').forEach(b=>b.onclick=()=>{setupSk=+b.dataset.v;setup()});
+ q('#rl').onclick=showRules;q('#onl').onclick=()=>showOnline();q('#tst').onclick=()=>{q('#tr').innerHTML=testH(runTests())};
+ q('#go').onclick=()=>{const n=setupN,sk=setupSk,low=P.slice(0,n).find(p=>p.coins<sk);if(low){q('#msg').textContent=low.name+': монета жетпейді, тігуді азайтыңыз.';return}
+  P.slice(0,n).forEach(p=>{p.name=p.name||'Ойыншы'});S=newGame(n,P.slice(0,n).map(p=>p.name),Math.random,P.slice(0,n),sk);sel.clear();pairs={};holding=null;msg='';shown=-1;anim='sh';prevDeck=S.deck.length;prevTin=tin();prevTrump=S.trumpSuit;trumpBanner='';render()}}
 const testH=r=>`<div class="box"><b>Тестілер: ${r.filter(x=>x.ok).length}/${r.length}</b><br>${r.map(x=>`<span class="${x.ok?'':'red'}">${x.ok?'✓':'✗'} ${x.i}. ${x.n} ${x.e}</span>`).join('<br>')}</div>`;
-const rules=()=>'';
 function render(){if(!S)return setup();const a=actor(S),T=S.T,mine=ON.me===undefined||a===ON.me;if(ON.me!==undefined)shown=mine?a:-2;if(anim!=='sh'&&S.deck.length<prevDeck)anim='dw';prevDeck=S.deck.length;
- if(S.phase==='gameEnd'&&!S.saved&&ON.me===undefined){S.saved=1;S.players.forEach((p,i)=>{P[i].coins=p.coins});saveP()}let h=`<div class="bar box"><span>Раунд ${S.round}</span>${S.pot?`<span>🏦 Банк: ${S.pot}</span>`:''}<span class="tr">Козыр: <span class="${S.trumpSuit==='H'||S.trumpSuit==='D'?'red':''}">${SUITS[S.trumpSuit]} ${SN[S.trumpSuit]}</span></span><span>Колода: ${S.deck.length}${tin()?` · козыр ауысуына: ${tin()} карта`:' · козыр ауыспайды'}</span>${S.doublePending?'<span class="red">Келесі айып ×2</span>':''}<button id="rs">${ON.me!==undefined?'Бөлмеден шығу':'Қайта бастау'}</button></div>
-<div class="pl">${S.players.map((p,i)=>`<div class="pi ${i===a?'on':''} ${p.out?'out':''}">${avH(p)}<div><b>${i===a?'▶ ':''}${p.name}</b><br>қол: ${p.hand.length}<br>айып: ${p.pen}${p.out?' · шықты':''}${p.sit?' · өткізеді':''}${S.stake||ON.me===undefined?`<br>🪙 ${p.coins}`:''}</div><div class="pile" title="жиналған карталар">${p.won.length?`<i></i><i></i><i></i><span>${p.won.length}</span>`:''}</div></div>`).join('')}</div>
-<div class="box mid"><div class="dk ${anim}">${S.deck.length?'<i></i><i></i><i></i>':''}${anim==='dw'?'<i class="fl"></i>':''}<span>${S.deck.length}</span></div><div class="tc">Козыр<br><b class="${S.trumpSuit==='H'||S.trumpSuit==='D'?'red':''}">${SUITS[S.trumpSuit]}</b></div></div>
-<div class="box"><b>Үстел</b>${visibleTable(S).map(t=>`<div class="t"><span>${S.players[t.p].name} ${t.kind==='lead'?'жүрді':t.kind==='cover'?'кесті':'жабық қойды'}:</span>${t.kind==='down'?[...Array(t.n)].map(()=>'<div class="c b"></div>').join(''):t.cards.map(c=>cardH(c)).join('')}</div>`).join('')||' бос'}</div>`;
+ if(prevTin>0&&tin()===0){trumpBanner=prevTrump!==S.trumpSuit?`Козыр ауысты! Жаңа козыр: ${SUITS[S.trumpSuit]} ${SN[S.trumpSuit]}`:`Козыр картасы алынды — козыр ${SUITS[S.trumpSuit]} ${SN[S.trumpSuit]} болып қалды`}
+ prevTin=tin();prevTrump=S.trumpSuit;
+ if(S.phase==='gameEnd'&&!S.saved&&ON.me===undefined){S.saved=1;S.players.forEach((p,i)=>{P[i].coins=p.coins});saveP()}let h=`<div class="bar box"><span>Раунд ${S.round}</span>${S.pot?`<span>Банк: ${S.pot}</span>`:''}<span class="tr">Козыр: <span class="${S.trumpSuit==='H'||S.trumpSuit==='D'?'red':''}">${SUITS[S.trumpSuit]} ${SN[S.trumpSuit]}</span></span><span>Колода: ${S.deck.length}${tin()?` · ауысуына: ${tin()}`:' · козыр ауысты'}</span>${S.doublePending?'<span class="red">Айып ×2</span>':''}<button id="rs">${ON.me!==undefined?'Шығу':'Аяқтау'}</button></div>
+${trumpBanner?`<div class="tban">${trumpBanner}</div>`:''}
+<div class="pl">${S.players.map((p,i)=>`<div class="pi ${i===a?'on':''} ${p.out?'out':''}">${avH(p)}<div><b>${i===a?'▶ ':''}${p.name}</b><br>қол: ${p.hand.length}<br>айып: ${p.pen}${p.out?' · шықты':''}${p.sit?' · өткізеді':''}${S.stake||ON.me===undefined?`<br>${COIN} ${p.coins}`:''}</div><div class="pile" title="жиналған карталар">${p.won.length?`<i></i><i></i><i></i><span>${p.won.length}</span>`:''}</div></div>`).join('')}</div>
+<div class="box mid"><div class="dk ${anim}">${S.deck.length?'<i></i><i></i><i></i>':''}${anim==='dw'?'<i class="fl"></i>':''}<span>${S.deck.length}</span></div><div class="tc">Козыр<b class="${S.trumpSuit==='H'||S.trumpSuit==='D'?'red':''}">${SUITS[S.trumpSuit]}</b></div></div>
+<div class="box"><b>Үстел</b>${visibleTable(S).map(t=>`<div class="t"><span>${S.players[t.p].name} ${t.kind==='lead'?'жүрді':t.kind==='cover'?'кесті':'жабық қойды'}:</span>${t.kind==='down'?[...Array(t.n)].map(()=>'<div class="c b"></div>').join(''):t.cards.map(c=>cardH(c)).join('')}</div>`).join('')||' — бос'}</div>`;
  if(S.phase==='lead'||S.phase==='respond'){const p=S.players[ON.me!==undefined?ON.me:a];
   if(ON.me===undefined&&shown!==a)h+=`<div id="cur"><div>Құрылғыны беріңіз:<br><b>${p.name}</b></div><button id="show">Карталарымды көру</button></div>`;
   h+=`<div class="box">${mine?`<b>${p.name}</b> — ${S.phase==='lead'?`жүріңіз (1–${maxLead(S,a)} карта)`:`${T.target.length} картаны кесіңіз`}`:`Күтіңіз: <b>${S.players[a].name}</b> ойнап жатыр`}${S.phase==='respond'?`<div class="t" style="margin-top:8px">Кесілетін (өз картаңызды үстіне апарыңыз):</div><div class="t">${T.target.map(c=>{const pc=p.hand.find(x=>x.id===pairs[c.id]);return `<div class="tgw">${cardH(c,'tg')}${pc?cardH(pc,'ov'):''}</div>`}).join('')}</div>`:''}
   <div class="t hd" style="margin-top:14px">${(shown===a||ON.me!==undefined)?p.hand.filter(c=>!Object.values(pairs).includes(c.id)).map(c=>cardH(c,sel.has(c.id)?'s':'')).join(''):''}</div>
-  ${!mine?'':S.phase==='lead'?'<button id="play">Жүру</button>':'<button id="cut">Кесу</button> <button id="down">Жабық қою</button>'}<div id="msg">${msg}</div></div>`}
- else if(S.phase==='sekaAsk'){const d=S.pending,q=d.list[d.i];h+=`<div class="box"><b>СЕКА!</b><p><b>${S.players[q].name}</b>, келесі раундтағы секаға қосыласыз ба?<br><small>Қосылсаңыз, келесі раундта айыбыңыз екі еселенеді. Бас тартсаңыз, раундты өткізесіз және қосымша айып жазылмайды (қазіргі айып сақталады).</small></p>${ON.me===undefined||q===ON.me?'<button id="yes">Иә, қосыламын</button> <button id="no">Жоқ</button>':'<i>Жауапты күтіңіз…</i>'}</div>`}
- else{const res=S.phase==='gameEnd';h+=`<div class="box"><b>${res?'Ойын аяқталды. Жеңімпаз: '+S.champ.name:'Раунд нәтижесі'}</b><table><tr><th>Ойыншы</th><th>Ұпай</th><th>Раунд айыбы</th><th>Жалпы айып</th><th>Жеңіс</th></tr>${S.players.map(p=>`<tr><td>${p.name}${p.out?' (шықты)':''}</td><td>${p.played?p.roundPts:'—'}</td><td>${p.played?p.roundPen:'—'}${p.bonus?' (−2 туз)':''}</td><td>${p.pen}</td><td>${p.wins}</td></tr>`).join('')}</table>${S.players.filter(p=>p.played).map(p=>`<div style="margin-top:10px"><b>${p.name}</b>: ${p.won.length} карта, ${p.won.reduce((a,c)=>a+pts(c),0)} ұпай<div class="row" style="margin-top:4px">${p.won.slice().sort((x,y)=>x.s.localeCompare(y.s)||x.r-y.r).map(c=>cardH(c)).join('')||'—'}</div></div>`).join('')}<br>${res?'':'<button id="nx">Келесі раунд</button>'}</div>`}
+  ${!mine?'':S.phase==='lead'?'<button id="play" style="width:100%">Жүру</button>':'<div class="util-row"><button id="cut">Кесу</button><button id="down">Жабық қою</button></div>'}<div id="msg">${msg}</div></div>`}
+ else if(S.phase==='sekaAsk'){const d=S.pending,q=d.list[d.i];h+=`<div class="box"><b>СЕКА!</b><p><b>${S.players[q].name}</b>, келесі раундтағы секаға қосыласыз ба?<br><small>Қосылсаңыз, келесі раундта айыбыңыз екі еселенеді. Бас тартсаңыз, раундты өткізесіз және қосымша айып жазылмайды.</small></p>${ON.me===undefined||q===ON.me?'<div class="util-row"><button id="yes">Қосыламын</button><button id="no">Жоқ</button></div>':'<i>Жауапты күтіңіз…</i>'}</div>`}
+ else{const res=S.phase==='gameEnd';h+=`<div class="box"><b>${res?'Ойын аяқталды. Жеңімпаз: '+S.champ.name:'Раунд нәтижесі'}</b><table><tr><th>Ойыншы</th><th>Ұпай</th><th>Айып</th><th>Жалпы</th><th>Жеңіс</th></tr>${S.players.map(p=>`<tr><td>${p.name}${p.out?' (шықты)':''}</td><td>${p.played?p.roundPts:'—'}</td><td>${p.played?p.roundPen:'—'}${p.bonus?' (−2 туз)':''}</td><td>${p.pen}</td><td>${p.wins}</td></tr>`).join('')}</table>${S.players.filter(p=>p.played).map(p=>`<div style="margin-top:10px"><b>${p.name}</b>: ${p.won.length} карта, ${p.won.reduce((a,c)=>a+pts(c),0)} ұпай<div class="row" style="margin-top:4px">${p.won.slice().sort((x,y)=>x.s.localeCompare(y.s)||x.r-y.r).map(c=>cardH(c)).join('')||'—'}</div></div>`).join('')}<br>${res?'':'<button id="nx" style="width:100%">Келесі раунд</button>'}</div>`}
  h+=`<div id="log">${S.log.map(x=>'<div>'+x+'</div>').join('')}</div>`;$.innerHTML=h;const L=$.querySelector('#log');L.scrollTop=L.scrollHeight;
  const b=id=>$.querySelector(id);b('#rs').onclick=()=>{if(ON.me!==undefined)return leaveRoom();S=null;render()};
  if(b('#show'))b('#show').onclick=()=>{shown=a;msg='';render()};
@@ -296,7 +352,7 @@ function render(){if(!S)return setup();const a=actor(S),T=S.T,mine=ON.me===undef
  const ids=f===coverCards?S.T.target.map(c=>pairs[c.id]):[...sel];if(ids.includes(undefined)){msg='Әр карта үшін кесетін картаны апарып қойыңыз.';return render()}const r=f(S,a,ids);if(r.err)msg=r.err;else{msg='';sel.clear();pairs={};holding=null}render()};
  if(b('#play'))b('#play').onclick=go(playCards);if(b('#cut'))b('#cut').onclick=go(coverCards);if(b('#down'))b('#down').onclick=go(putDown);
  if(b('#yes'))b('#yes').onclick=()=>{if(ON.me!==undefined)return onAct('seka',[],true);answerSeka(S,true);render()};if(b('#no'))b('#no').onclick=()=>{if(ON.me!==undefined)return onAct('seka',[],false);answerSeka(S,false);render()};
- if(b('#nx'))b('#nx').onclick=()=>{if(ON.me!==undefined)return onAct('next');startNextRound(S);sel.clear();pairs={};holding=null;shown=-1;anim='sh';prevDeck=S.deck.length;render()}}
+ if(b('#nx'))b('#nx').onclick=()=>{if(ON.me!==undefined)return onAct('next');startNextRound(S);sel.clear();pairs={};holding=null;shown=-1;anim='sh';prevDeck=S.deck.length;prevTin=tin();prevTrump=S.trumpSuit;trumpBanner='';render()}}
 
 /* ===== ОНЛАЙН ===== */
 let sb=null,usr=null,roomCode=localStorage.getItem('k24room')||null,view=null,pollT=null,chan=null,wait=[],mode='local',pendingRoom=new URLSearchParams(location.search).get('room');
@@ -323,15 +379,15 @@ async function sync(){if(!sb||!usr||!roomCode||mode!=='online')return;
  if(q.error||!pl)return;
  if(!pl.length){roomCode=null;saveRoom();stopSync();S=null;ON.me=undefined;view=null;showOnline();return}
  if(JSON.stringify(pl)!==JSON.stringify(wait)){wait=pl;if(!S)showOnline()}}
-function enterGame(){S=view;ON.me=view.me;sel.clear();pairs={};holding=null;shown=view.me;prevDeck=S.deck.length;anim='';render()}
+function enterGame(){const same=S&&S.round===view.round;if(!same){prevTin=0;prevTrump='';trumpBanner=''}S=view;ON.me=view.me;sel.clear();pairs={};holding=null;shown=view.me;prevDeck=S.deck.length;anim='';render()}
 async function onAct(kind,ids,join){msg='';const r=await call({action:kind,code:roomCode,ids,join});if(r.error)msg=r.error;else{sel.clear();pairs={};holding=null}render();sync()}
 async function leaveRoom(){stopSync();await call({action:'leave',code:roomCode});roomCode=null;saveRoom();view=null;S=null;ON.me=undefined;wait=[];msg='';startSync();showOnline()}
 function showOnline(){mode='online';try{localStorage.setItem('k24mode','online')}catch(e){}S=null;ON.me=undefined;
- const isHost=wait[0]&&usr&&wait[0].user_id===usr.id;let h=installH()+'<h2>🌐 Онлайн ойын</h2><button id="bk">← Бастапқы бет</button> <button id="rl2">Ережелер</button>';
- if(!cfgOk())h+='<div class="box">Онлайн режим әлі бапталмаған: config.js ішіне Supabase мекенжайы мен кілтін жазыңыз (README).</div>';
- else if(!usr)h+=`<div class="box"><button id="g">Google арқылы кіру</button><div class="t" style="margin-top:8px"><input id="em" type="email" placeholder="Email"><button id="ml">Сілтеме жіберу</button></div><div class="t"><input id="gn" placeholder="Ник" maxlength="14" value="${nick0()||''}"><button id="gs">Қонақ ретінде кіру</button></div><div id="msg">${esc(msg)}</div></div>`;
- else if(!roomCode)h+=`<div class="box"><div class="pi">${avH({av:esc(um().avatar_url||um().picture||''),name:myNick()})}<input id="nn" maxlength="14" value="${myNick()}"><button id="so">Шығу</button></div></div><div class="box"><button id="cr">Бөлме құру</button><div class="t" style="margin-top:8px"><input id="cd" placeholder="Бөлме коды" maxlength="5" style="text-transform:uppercase"><button id="jn">Қосылу</button></div><div id="msg">${esc(msg)}</div></div>`;
- else h+=`<div class="box"><div style="text-align:center">Бөлме коды</div><div class="code">${esc(roomCode)}</div><div class="t" style="justify-content:center"><button id="sh">Сілтемені бөлісу</button></div></div><div class="box"><b>Ойыншылар (${wait.length}/4)</b>${wait.map(p=>`<div class="slot">${avH({av:esc(p.avatar),name:esc(p.nick)})}<span>${esc(p.nick)}</span></div>`).join('')}<br>${isHost?`<button id="st" ${wait.length<2?'disabled':''}>Ойынды бастау</button>`:'<i>Бөлме иесі бастауын күтіңіз…</i>'} <button id="lv">Шығу</button><div id="msg">${esc(msg)}</div></div>`;
+ const isHost=wait[0]&&usr&&wait[0].user_id===usr.id;let h=installH()+'<div class="bar" style="padding:0;margin-bottom:8px"><button id="bk">← Бастапқы бет</button><button id="rl2">Ережелер</button></div><h2>Онлайн ойын</h2>';
+ if(!cfgOk())h+='<div class="box">Онлайн режим әлі бапталмаған: <b>config.js</b> ішіне Supabase мекенжайы мен кілтін жазыңыз.</div>';
+ else if(!usr)h+=`<div class="box"><button id="g" style="width:100%">Google арқылы кіру</button><div class="t" style="margin-top:10px"><input id="em" type="email" placeholder="Email"><button id="ml">Сілтеме жіберу</button></div><div class="t"><input id="gn" placeholder="Ник" maxlength="14" value="${nick0()||''}"><button id="gs">Қонақ ретінде</button></div><div id="msg">${esc(msg)}</div></div>`;
+ else if(!roomCode)h+=`<div class="box"><div class="pi">${avH({av:esc(um().avatar_url||um().picture||''),name:myNick()})}<input id="nn" class="slot-inp" maxlength="14" value="${myNick()}"><button id="so">Шығу</button></div></div><div class="box"><button id="cr" style="width:100%">Бөлме құру</button><div class="t" style="margin-top:10px"><input id="cd" placeholder="Бөлме коды" maxlength="5" style="text-transform:uppercase"><button id="jn">Қосылу</button></div><div id="msg">${esc(msg)}</div></div>`;
+ else h+=`<div class="box"><div style="text-align:center;color:var(--mut);font-size:13px">Бөлме коды</div><div class="code">${esc(roomCode)}</div><div class="t" style="justify-content:center"><button id="sh">Сілтемені бөлісу</button></div></div><div class="box"><b>Ойыншылар (${wait.length}/4)</b>${wait.map(p=>`<div class="ios-row" style="padding:8px 0">${avH({av:esc(p.avatar),name:esc(p.nick)})}<span style="flex:1;margin-left:10px">${esc(p.nick)}</span></div>`).join('')}<br>${isHost?`<button id="st" style="width:100%;margin-bottom:8px" ${wait.length<2?'disabled':''}>Ойынды бастау</button>`:'<div style="color:var(--mut);margin-bottom:10px">Бөлме иесі бастауын күтіңіз…</div>'}<button id="lv" style="width:100%">Шығу</button><div id="msg">${esc(msg)}</div></div>`;
  $.innerHTML=h;const b=id=>$.querySelector(id);
  b('#rl2').onclick=showRules;b('#bk').onclick=()=>{mode='local';try{localStorage.removeItem('k24mode')}catch(e){}stopSync();setup()};
  if(b('#g'))b('#g').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
