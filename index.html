@@ -368,8 +368,9 @@ const TX={
   start:'Бастау',localBtn:'Бір телефонда ойнау',online:'Онлайн ойнау',rules:'Ережелер',shareApp:'Бөлісу',tests:'Тестілер',
   shareTitle:'«24» — онлайн карта ойыны',shareText:'«24» ойнап көр! Сілтемені ашып, достарыңмен телефоннан онлайн ойна ♠♥',copied:'Сілтеме көшірілді! Енді WhatsApp-қа жібере аласыз.',
   testsHdr:'Тестілер',prof:'Профиль',login:'Кіру',accType:(g)=>g?'Қонақ аккаунты':'Google / Email аккаунты',langLbl:'Тіл',
+  needAuthSt:'Онлайн статистика мен жетістіктер аккаунтқа кірген соң ашылады.',
   stGames:'Ойын',stWins:'Жеңіс',stRounds:'Раунд',achLbl:'Жетістіктер',
-  ach:[['🎮','Алғашқы ойын','1 ойын ойнау',s=>s.games>=1],['🏆','Алғашқы жеңіс','1 жеңіске жету',s=>s.wins>=1],['👑','Шебер','5 рет жеңу',s=>s.wins>=5],['🂡','Төрт туз','4 туз бонусы',s=>s.aces>=1],['🛡️','Таза жеңіс','0 айыппен жеңу',s=>s.cleanWin>=1],['🌐','Онлайн шебер','Онлайн ойын бітіру',s=>s.online>=1]],
+  ach:[['🎮','Алғашқы ойын','1 онлайн ойын',s=>s.games>=1],['🏆','Алғашқы жеңіс','1 рет жеңу',s=>s.wins>=1],['👑','Шебер','5 рет жеңу',s=>s.wins>=5],['🂡','Төрт туз','4 туз бонусы',s=>s.aces>=1],['🛡️','Таза жеңіс','0 айыппен жеңу',s=>s.cleanWin>=1],['🌐','Онлайн шебер','Онлайн ойын бітіру',s=>s.online>=1]],
   trump:'Козыр',changed:'ауысты',deck:'Колода',leave:'Шығу',end:'Аяқтау',
   tChg:(s)=>`Козыр ауысты! Жаңа козыр: ${SUITS[s]} ${sName(s)}`,
   tSame:(s)=>`Козыр картасы алынды — козыр ${SUITS[s]} ${sName(s)} болып қалды`,
@@ -396,8 +397,9 @@ const TX={
   start:'Начать игру',localBtn:'На одном телефоне',online:'Играть онлайн',rules:'Правила',shareApp:'Поделиться',tests:'Тесты',
   shareTitle:'«24» — карточная онлайн-игра',shareText:'Сыграем в «24»! Открывай ссылку и играй с друзьями онлайн прямо с телефона ♠♥',copied:'Ссылка скопирована! Можете отправить в WhatsApp.',
   testsHdr:'Тесты',prof:'Профиль',login:'Войти',accType:(g)=>g?'Гостевой аккаунт':'Google / Email аккаунт',langLbl:'Язык',
+  needAuthSt:'Онлайн-статистика и достижения откроются после входа в аккаунт.',
   stGames:'Игр',stWins:'Побед',stRounds:'Раундов',achLbl:'Достижения',
-  ach:[['🎮','Первая партия','Сыграть 1 игру',s=>s.games>=1],['🏆','Первая победа','Победить 1 раз',s=>s.wins>=1],['👑','Мастер','5 побед в игре',s=>s.wins>=5],['🂡','Четыре туза','Бонус 4 тузов',s=>s.aces>=1],['🛡️','Чистая победа','Победа с 0 штрафа',s=>s.cleanWin>=1],['🌐','Онлайн-боец','Завершить онлайн-игру',s=>s.online>=1]],
+  ach:[['🎮','Первая партия','1 онлайн-игра',s=>s.games>=1],['🏆','Первая победа','Победить 1 раз',s=>s.wins>=1],['👑','Мастер','5 побед в игре',s=>s.wins>=5],['🂡','Четыре туза','Бонус 4 тузов',s=>s.aces>=1],['🛡️','Чистая победа','Победа с 0 штрафа',s=>s.cleanWin>=1],['🌐','Онлайн-боец','Завершить онлайн-игру',s=>s.online>=1]],
   trump:'Козырь',changed:'сменился',deck:'Колода',leave:'Выйти',end:'Завершить',
   tChg:(s)=>`Козырь сменился! Новый козырь: ${SUITS[s]} ${sName(s)}`,
   tSame:(s)=>`Вытянута карта козыря — козырь остался ${SUITS[s]} ${sName(s)}`,
@@ -474,23 +476,34 @@ const isIos=()=>/iphone|ipad|ipod/i.test(navigator.userAgent);
 const installH=()=>standalone()?'':dip?`<div class="box inst"><span>${T().inst}</span><button id="inst">${T().instBtn}</button></div>`:isIos()?`<div class="box inst"><span>${T().iosInst}</span></div>`:'';
 const ON={};
 const tin=()=>S.trumpIn!==undefined?S.trumpIn:(S.trumpId?S.deck.findIndex(c=>c.id===S.trumpId)+1:0);
-let S=null,sel=new Set(),msg='',shown=-1,pairs={},holding=null,anim='',prevDeck=0,setupN=2,localCfg=false,prevTin=0,prevTrump='',trumpBanner='',prevTblLen=0,prevHandIds=new Set(),prevWon=[],recR=0,recEnd=false;
+let S=null,sel=new Set(),msg='',shown=-1,pairs={},holding=null,anim='',prevDeck=0,setupN=2,localCfg=false,prevTin=0,prevTrump='',trumpBanner='',prevTblLen=0,prevHandIds=new Set(),prevWon=[];
 let profOpen=false,chatOpen=false,chatMsgs=[],chatLastId=0,chatUnread=0,chatReady=false,chatToast='',toastT=null;
 const P=(()=>{try{return JSON.parse(localStorage.getItem('k24p'))}catch(e){}})()||[0,1,2,3].map(i=>({name:'Ойыншы '+(i+1),av:''}));
 const saveP=()=>{try{localStorage.setItem('k24p',JSON.stringify(P))}catch(e){}};
 const DEF_ST=()=>({games:0,wins:0,rounds:0,aces:0,cleanWin:0,online:0});
-const stKey=()=>'k24st_'+(usr?usr.id:'loc');
-function getSt(){let a=DEF_ST();try{a={...a,...JSON.parse(localStorage.getItem(stKey())||'{}')}}catch(e){}
+const stKey=()=>'k24st_'+(usr?usr.id:'none');
+function getSt(){if(!usr)return DEF_ST();let a=DEF_ST();try{a={...a,...JSON.parse(localStorage.getItem(stKey())||'{}')}}catch(e){}
  const ms=um().k24s;if(ms&&typeof ms==='object')for(const k in a)if(typeof ms[k]==='number')a[k]=Math.max(a[k],ms[k]);return a}
-function saveSt(st){try{localStorage.setItem(stKey(),JSON.stringify(st))}catch(e){}
- if(sb&&usr)sb.auth.updateUser({data:{k24s:st}}).catch(()=>{})}
-function trackProgress(){if(!S)return;if(S.round===1&&S.phase==='lead'){recR=0;recEnd=false}
- const meIdx=ON.me!==undefined?ON.me:0,meP=S.players[meIdx];if(!meP)return;
- if(S.phase==='roundEnd'&&recR!==S.round&&meP.played){recR=S.round;const st=getSt();
+function saveSt(st){if(!usr)return;try{localStorage.setItem(stKey(),JSON.stringify(st))}catch(e){}
+ if(sb)sb.auth.updateUser({data:{k24s:st}}).catch(()=>{})}
+const getRec=()=>{try{return JSON.parse(localStorage.getItem('k24rec'))||{}}catch(e){return{}}};
+const setRec=o=>{try{localStorage.setItem('k24rec',JSON.stringify(o))}catch(e){}};
+function trackProgress(){if(!S||ON.me===undefined||!usr||!roomCode)return;
+ const meP=S.players[ON.me];if(!meP)return;
+ let rc=getRec();if(rc.code!==roomCode)rc={code:roomCode,r:0,end:false};
+ if(S.round===1&&S.phase==='lead'&&(rc.r||rc.end)){rc={code:roomCode,r:0,end:false};setRec(rc)}
+ if((S.phase==='roundEnd'||S.phase==='gameEnd')&&rc.r<S.round&&meP.played){
+  rc.r=S.round;setRec(rc);const st=getSt();
   const rw=meP.roundPen===0&&S.players.filter(x=>x.played&&x.roundPen===0).length===1;
-  if(rw)st.rounds++;if(meP.bonus)st.aces++;saveSt(st)}
- if(S.phase==='gameEnd'&&!recEnd){recEnd=true;const st=getSt();st.games++;if(ON.me!==undefined)st.online++;
-  if(!meP.out){st.wins++;if(meP.pen===0)st.cleanWin++}saveSt(st)}}
+  if(rw)st.rounds++;if(meP.bonus)st.aces++;
+  if(S.phase==='gameEnd'&&!rc.end){rc.end=true;setRec(rc);st.games++;st.online++;if(!meP.out){st.wins++;if(meP.pen===0)st.cleanWin++}}
+  saveSt(st);
+ }else if(S.phase==='gameEnd'&&!rc.end){
+  rc.end=true;setRec(rc);const st=getSt();st.games++;st.online++;
+  if(!meP.out){st.wins++;if(meP.pen===0)st.cleanWin++}
+  saveSt(st);
+ }
+}
 
 const avH=p=>p.av?`<img class="av" src="${esc(p.av)}">`:`<div class="av">${esc((p.name||'?')[0])}</div>`;
 const profBtnH=()=>`<button type="button" class="prof-pill" id="prof-btn">${usr?avH({av:um().avatar_url||um().picture||'',name:myNick()}):'<div class="av">👤</div>'}<span>${usr?myNick():T().login}</span></button>`;
@@ -518,7 +531,7 @@ function renderOvl(){
    <div class="ach-list">${t.ach.map(([ic,nm,ds,fn])=>`<div class="ach ${fn(st)?'ok':''}"><div class="ach-i">${ic}</div><div class="ach-t"><b>${nm}</b><span>${ds}</span></div></div>`).join('')}</div>`;
   h+=`<div class="mod-bg" id="mod-bg"><div class="mod"><div class="mod-hd"><b>${t.prof}</b><button type="button" class="mod-x" id="mod-x">✕</button></div><div class="mod-body">`;
   if(!cfgOk())h+=`<p style="font-size:14px;color:var(--mut)">${t.notCfg}</p>`;
-  else if(!usr)h+=`<button id="pg" style="width:100%">${t.gLogin}</button><div class="t" style="margin-top:10px"><input id="pem" type="email" placeholder="Email"><button id="pml">${t.sendLink}</button></div><div class="t"><input id="pgn" placeholder="${t.nick}" maxlength="14" value="${nick0()||''}"><button id="pgs">${t.guest}</button></div><div id="pmsg" style="color:var(--red);font-size:13px;margin-top:6px">${esc(trMsg(msg))}</div><div class="ios-group" style="margin-top:12px"><div class="ios-row"><label>${t.langLbl}</label>${langH()}</div></div>${achH}`;
+  else if(!usr)h+=`<button id="pg" style="width:100%">${t.gLogin}</button><div class="t" style="margin-top:10px"><input id="pem" type="email" placeholder="Email"><button id="pml">${t.sendLink}</button></div><div class="t"><input id="pgn" placeholder="${t.nick}" maxlength="14" value="${nick0()||''}"><button id="pgs">${t.guest}</button></div><div id="pmsg" style="color:var(--red);font-size:13px;margin-top:6px">${esc(trMsg(msg))}</div><div class="ios-group" style="margin-top:12px"><div class="ios-row"><label>${t.langLbl}</label>${langH()}</div></div><p style="font-size:12px;color:var(--mut);margin:10px 4px 0;text-align:center">${t.needAuthSt}</p>`;
   else h+=`<div class="pi" style="margin-bottom:10px">${avH({av:um().avatar_url||um().picture||'',name:myNick()})}<div><div style="font-weight:600">${myNick()}</div><div style="font-size:12px;color:var(--mut)">${esc(usr.email||t.accType(usr.is_anonymous))}</div></div></div>
    <div class="ios-group"><div class="ios-row"><label>${t.nick}</label><input id="pnn" class="slot-inp" style="text-align:right" maxlength="14" value="${myNick()}"></div><div class="ios-row"><label>${t.langLbl}</label>${langH()}</div></div>
    ${achH}
@@ -591,7 +604,7 @@ function setup(){const t=T();
   $.querySelectorAll('[data-f]').forEach(e=>e.onchange=()=>{const fl=e.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=64;const m=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,64,64);P[e.dataset.f].av=c.toDataURL('image/jpeg',.7);saveP();nm()};im.src=r.result};r.readAsDataURL(fl)})};
  nm();
  $.querySelectorAll('#ns button').forEach(b=>b.onclick=()=>{setupN=+b.dataset.v;setup()});
- q('#go').onclick=()=>{const n=setupN;recR=0;recEnd=false;
+ q('#go').onclick=()=>{const n=setupN;
   S=newGame(n,P.slice(0,n).map((p,i)=>pName(p,i)||((lang==='ru'?'Игрок ':'Ойыншы ')+(i+1))),Math.random,P.slice(0,n),0);sel.clear();pairs={};holding=null;msg='';shown=-1;anim='sh';prevDeck=S.deck.length;prevTin=tin();prevTrump=S.trumpSuit;trumpBanner='';resetAnim();render()}}
 const testH=r=>`<div class="box"><b>${T().testsHdr}: ${r.filter(x=>x.ok).length}/${r.length}</b><br>${r.map(x=>`<span class="${x.ok?'':'red'}">${x.ok?'✓':'✗'} ${x.i}. ${x.n} ${x.e}</span>`).join('<br>')}</div>`;
 
@@ -674,7 +687,7 @@ async function sync(){if(!sb||!usr||!roomCode||mode!=='online')return;
  if(q.error||!pl)return;
  if(!pl.length){roomCode=null;saveRoom();stopSync();resetChat();S=null;ON.me=undefined;view=null;renderOvl();showOnline();return}
  if(JSON.stringify(pl)!==JSON.stringify(wait)){wait=pl;if(!S)showOnline()}}
-function enterGame(){const same=S&&S.round===view.round;if(!same){prevTin=0;prevTrump='';trumpBanner='';resetAnim();if(view.round===1)recEnd=false}S=view;ON.me=view.me;sel.clear();pairs={};holding=null;shown=view.me;prevDeck=S.deck.length;anim='';render()}
+function enterGame(){const same=S&&S.round===view.round;if(!same){prevTin=0;prevTrump='';trumpBanner='';resetAnim()}S=view;ON.me=view.me;sel.clear();pairs={};holding=null;shown=view.me;prevDeck=S.deck.length;anim='';render()}
 async function onAct(kind,ids,join){msg='';const r=await call({action:kind,code:roomCode,ids,join});if(r.error)msg=r.error;else{sel.clear();pairs={};holding=null}render();sync()}
 async function leaveRoom(){stopSync();await call({action:'leave',code:roomCode});roomCode=null;saveRoom();resetChat();renderOvl();view=null;S=null;ON.me=undefined;wait=[];msg='';resetAnim();startSync();showOnline()}
 function showOnline(){mode='online';try{localStorage.setItem('k24mode','online')}catch(e){}S=null;ON.me=undefined;const t=T();
@@ -690,8 +703,8 @@ function showOnline(){mode='online';try{localStorage.setItem('k24mode','online')
  if(b('#g'))b('#g').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
  if(b('#ml'))b('#ml').onclick=async()=>{const e=b('#em').value.trim();if(!e)return;const r=await sb.auth.signInWithOtp({email:e,options:{emailRedirectTo:location.origin+location.pathname}});msg=r.error?r.error.message:t.otpSent;showOnline()};
  if(b('#gs'))b('#gs').onclick=async()=>{const n=esc(b('#gn').value.trim())||t.guestDef;try{localStorage.setItem('k24nick',n)}catch(e){}const r=await sb.auth.signInAnonymously({options:{data:{name:n}}});if(r.error){msg=r.error.message;showOnline()}};
- if(b('#cr'))b('#cr').onclick=async()=>{msg='';const r=await call({action:'create'});if(r.code){roomCode=r.code;saveRoom();resetChat();recR=0;recEnd=false;wait=[];startSync()}else msg=r.error||'Қате';showOnline()};
- if(b('#jn'))b('#jn').onclick=async()=>{msg='';const r=await call({action:'join',code:b('#cd').value.trim().toUpperCase()});if(r.code){roomCode=r.code;saveRoom();resetChat();recR=0;recEnd=false;wait=[];startSync()}else msg=r.error||'Қате';showOnline()};
+ if(b('#cr'))b('#cr').onclick=async()=>{msg='';const r=await call({action:'create'});if(r.code){roomCode=r.code;saveRoom();resetChat();setRec({code:r.code,r:0,end:false});wait=[];startSync()}else msg=r.error||'Қате';showOnline()};
+ if(b('#jn'))b('#jn').onclick=async()=>{msg='';const r=await call({action:'join',code:b('#cd').value.trim().toUpperCase()});if(r.code){roomCode=r.code;saveRoom();resetChat();wait=[];startSync()}else msg=r.error||'Қате';showOnline()};
  if(b('#st'))b('#st').onclick=async()=>{msg='';const r=await call({action:'start',code:roomCode});if(r.error){msg=r.error;showOnline()}else sync()};
  if(b('#lv'))b('#lv').onclick=leaveRoom;
  if(b('#sh'))b('#sh').onclick=()=>{const u=location.origin+location.pathname+'?room='+roomCode,tx=(lang==='ru'?'Присоединяйтесь к игре «24»! Код: ':'«24» ойынына қосылыңыз! Код: ')+roomCode;if(navigator.share)navigator.share({title:'«24»',text:tx,url:u}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(u);msg=t.linkCopied;showOnline()}};
